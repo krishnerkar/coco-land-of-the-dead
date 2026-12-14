@@ -126,14 +126,7 @@
               <svg class="icon chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" /></svg>
             </summary>
             <div class="menu">
-              <a href="#world" class="visual-only"><span>01</span>Why build Luz?</a
-              ><a href="#windows" class="visual-only"><span>02</span>The cable car</a
-              ><a href="#shadow" class="visual-only"><span>03</span>Light in the shadows</a
-              ><a href="#depth" class="visual-only"><span>04</span>Haze and bloom</a
-              ><a href="#close" class="visual-only"><span>05</span>Marigolds and wax</a
-              ><a href="#camera" class="visual-only"><span>06</span>Motion blur</a
-              ><a href="#fireworks" class="visual-only"><span>07</span>Fireworks</a
-              ><a href="#relight" class="visual-only"
+              <a href="#relight" class="visual-only"
                 ><span
                   ><svg
                     class="flower"
@@ -194,6 +187,14 @@
                     />
                     <circle r="3" /></svg></span
                 >Relight the city</a
+              >
+              <a href="#world" class="visual-only"><span>01</span>Why build Luz?</a
+              ><a href="#windows" class="visual-only"><span>02</span>The cable car</a
+              ><a href="#shadow" class="visual-only"><span>03</span>Light in the shadows</a
+              ><a href="#depth" class="visual-only"><span>04</span>Haze and bloom</a
+              ><a href="#close" class="visual-only"><span>05</span>Marigolds and wax</a
+              ><a href="#camera" class="visual-only"><span>06</span>Motion blur</a
+              ><a href="#fireworks" class="visual-only"><span>07</span>Fireworks</a
               ><a href="#luz" class="technical-only"><span>01</span>Why build Luz?</a
               ><a href="#lens" class="technical-only"><span>02</span>Camera inspector</a
               ><a href="#passes" class="technical-only"><span>03</span>A frame in Luz</a
@@ -249,21 +250,181 @@
                 <path d="M12 2v13m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
             ></a>
           </div>
-          <p class="lede visual-only">
-            In the opening 23½ seconds of <i>El hilo de oro</i>, the camera flies from a bridge of marigolds to
-            the balcony of a moving cable car. A light that starts out smaller than a pixel ends up lighting two
-            faces and a guitar.
-          </p>
           <p class="lede technical-only">
             <strong>Luz</strong> is a custom 3D renderer written in C++ for <i>El hilo de oro</i>. It runs the
             film’s lighting shaders on Metal and Vulkan.
           </p>
         </header>
         <div class="visual-only" id="story">
+          <section class="chapter try-light">
+            <h2 class="assist">Relight the city</h2>
+            <figure class="wide" id="relight" aria-label="Relight the city">
+              <div class="lighting-board">
+                <div class="stage">
+                  <div class="compare single" style="--pos: 50%">
+                    <div class="frames">
+                      <img
+                        class="layer after"
+                        loading="eager"
+                        decoding="async"
+                        width="1280"
+                        height="536"
+                        src="/studies/base-439-1280.webp"
+                        srcset="/studies/base-439-1280.webp 1280w, /studies/base-439-2560.webp 2560w"
+                        sizes="(min-width:1650px) 1550px, 96vw"
+                        alt="The viaduct with all five effects."
+                      />
+                      <div class="cutout">
+                        <img
+                          class="layer before"
+                          fetchpriority="high"
+                          loading="eager"
+                          decoding="async"
+                          width="1280"
+                          height="536"
+                          src="/studies/base-439-1280.webp"
+                          srcset="/studies/base-439-1280.webp 1280w, /studies/base-439-2560.webp 2560w"
+                          sizes="(min-width:1650px) 1550px, 96vw"
+                          alt="The cable car above the iron viaduct."
+                        />
+                      </div>
+                    </div>
+                    <span class="flag a" aria-hidden="true">Your lighting</span
+                    ><span class="flag b" aria-hidden="true">Film</span>
+                    <div class="track">
+                      <span
+                        ><svg class="icon drag" aria-hidden="true" viewBox="0 0 24 24">
+                          <path d="m8.5 7.7-4.3 4.3 4.3 4.3m7-8.6 4.3 4.3-4.3 4.3" /></svg
+                      ></span>
+                    </div>
+                    <input
+                      class="wipe"
+                      disabled
+                      type="range"
+                      aria-label="Compare lighting. Percentage of the left image"
+                      min="0"
+                      max="100"
+                      step="1"
+                      value="50"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    class="expand-view"
+                    title="Enlarge and compare"
+                    aria-label="Enlarge and compare"
+                  >
+                    <svg class="icon expand" aria-hidden="true" viewBox="0 0 24 24">
+                      <path d="M3.5 9V3.5H9m6 0h5.5V9m0 6v5.5H15m-6 0H3.5V15" />
+                    </svg>
+                  </button>
+                  <span id="load-light" role="status" hidden>Loading…</span>
+                </div>
+                <div class="controls">
+                  <div class="pick-view">
+                    <label class="scene-pick"
+                      ><span id="view-name" aria-hidden="true">The viaduct</span
+                      ><svg class="icon chevron" aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M5 9l7 7 7-7" /></svg
+                      ><select id="lighting-view" aria-label="Camera view">
+                        <option value="161">The skyline</option>
+                        <option value="221">Rooftops</option>
+                        <option value="439" selected>The viaduct</option>
+                        <option value="532">The cable car</option>
+                      </select></label
+                    >
+                    <div class="shot-arrows">
+                      <button type="button" id="earlier" aria-label="Previous view">
+                        <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24">
+                          <path d="M2.5 12h18m-7.4-7.5 7.5 7.5-7.5 7.5" />
+                        </svg></button
+                      ><button type="button" id="later" aria-label="Next view">
+                        <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24">
+                          <path d="M2.5 12h18m-7.4-7.5 7.5 7.5-7.5 7.5" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="switches" role="group" aria-label="Lighting effects">
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked="true"
+                      data-layer="8"
+                      title="Air between the buildings"
+                    >
+                      <span>Haze</span><i aria-hidden="true"></i></button
+                    ><button
+                      type="button"
+                      role="switch"
+                      aria-checked="true"
+                      data-layer="1"
+                      title="Bulbs and motes"
+                    >
+                      <span>Light points</span><i aria-hidden="true"></i></button
+                    ><button
+                      type="button"
+                      role="switch"
+                      aria-checked="true"
+                      data-layer="2"
+                      title="Lamps shining on surfaces"
+                    >
+                      <span>Direct light</span><i aria-hidden="true"></i></button
+                    ><button
+                      type="button"
+                      role="switch"
+                      aria-checked="true"
+                      data-layer="4"
+                      title="Color stored in the 3D light grid"
+                    >
+                      <span>Bounce light</span><i aria-hidden="true"></i></button
+                    ><button
+                      type="button"
+                      role="switch"
+                      aria-checked="true"
+                      data-layer="16"
+                      title="Halos around the highlights"
+                    >
+                      <span>Bloom</span><i aria-hidden="true"></i>
+                    </button>
+                  </div>
+                  <div class="light-tools">
+                    <button type="button" id="clear-lights">All off</button>
+                    <button type="button" id="compare-lights" aria-pressed="false">
+                      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M12 2v20M9 5H3v14h6M15 5h6v14h-6" /></svg
+                      >Compare
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <figcaption>
+                <span id="light-note" aria-live="polite"
+                  >Turn off the haze and look at the arch behind the cable car.</span
+                >
+                <div class="light-links">
+                  <button type="button" class="line-link" id="copy-lights">
+                    <svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24">
+                      <rect x="8" y="8" width="12" height="13" rx="1.7" />
+                      <path d="M5 16H3V3h12v2" /></svg
+                    ><span>Copy link</span>
+                  </button>
+                </div>
+              </figcaption>
+              <div id="link-feedback" role="status"></div>
+            </figure>
+          </section>
+          <div class="prose intro-text">
+            <p class="lede">
+              In the opening 23½ seconds of <i>El hilo de oro</i>, the camera flies from a bridge of marigolds
+              to the balcony of a moving cable car. A light that starts out smaller than a pixel ends up
+              lighting two faces and a guitar.
+            </p>
+          </div>
           <figure class="wide print vista">
             <img
-              fetchpriority="high"
-              loading="eager"
+              fetchpriority="auto"
+              loading="lazy"
               decoding="async"
               width="1280"
               height="536"
@@ -614,169 +775,6 @@
                 is.
               </p>
             </div>
-          </section>
-          <section class="chapter try-light">
-            <div class="prose">
-              <h2>Relight the city</h2>
-              <p>
-                The five switches below cover 32 combinations for each of four views. Luz rendered each one
-                separately, so when a bulb goes dark its halo disappears with it.
-              </p>
-            </div>
-            <figure class="wide" id="relight" aria-label="Relight the city">
-              <div class="lighting-board">
-                <div class="stage">
-                  <div class="compare single" style="--pos: 50%">
-                    <div class="frames">
-                      <img
-                        class="layer after"
-                        loading="eager"
-                        decoding="async"
-                        width="1280"
-                        height="536"
-                        src="/studies/base-439-1280.webp"
-                        srcset="/studies/base-439-1280.webp 1280w, /studies/base-439-2560.webp 2560w"
-                        sizes="(min-width:1650px) 1550px, 96vw"
-                        alt="The viaduct with all five effects."
-                      />
-                      <div class="cutout">
-                        <img
-                          class="layer before"
-                          loading="eager"
-                          decoding="async"
-                          width="1280"
-                          height="536"
-                          src="/studies/base-439-1280.webp"
-                          srcset="/studies/base-439-1280.webp 1280w, /studies/base-439-2560.webp 2560w"
-                          sizes="(min-width:1650px) 1550px, 96vw"
-                          alt="The cable car above the iron viaduct."
-                        />
-                      </div>
-                    </div>
-                    <span class="flag a" aria-hidden="true">Your lighting</span
-                    ><span class="flag b" aria-hidden="true">Film</span>
-                    <div class="track">
-                      <span
-                        ><svg class="icon drag" aria-hidden="true" viewBox="0 0 24 24">
-                          <path d="m8.5 7.7-4.3 4.3 4.3 4.3m7-8.6 4.3 4.3-4.3 4.3" /></svg
-                      ></span>
-                    </div>
-                    <input
-                      class="wipe"
-                      disabled
-                      type="range"
-                      aria-label="Compare lighting. Percentage of the left image"
-                      min="0"
-                      max="100"
-                      step="1"
-                      value="50"
-                    />
-                  </div>
-                  <button
-                    type="button"
-                    class="expand-view"
-                    title="Enlarge and compare"
-                    aria-label="Enlarge and compare"
-                  >
-                    <svg class="icon expand" aria-hidden="true" viewBox="0 0 24 24">
-                      <path d="M3.5 9V3.5H9m6 0h5.5V9m0 6v5.5H15m-6 0H3.5V15" />
-                    </svg>
-                  </button>
-                  <span id="load-light" role="status" hidden>Loading…</span>
-                </div>
-                <div class="controls">
-                  <div class="pick-view">
-                    <label class="scene-pick"
-                      ><span id="view-name" aria-hidden="true">The viaduct</span
-                      ><svg class="icon chevron" aria-hidden="true" viewBox="0 0 24 24">
-                        <path d="M5 9l7 7 7-7" /></svg
-                      ><select id="lighting-view" aria-label="Camera view">
-                        <option value="161">The skyline</option>
-                        <option value="221">Rooftops</option>
-                        <option value="439" selected>The viaduct</option>
-                        <option value="532">The cable car</option>
-                      </select></label
-                    >
-                    <div class="shot-arrows">
-                      <button type="button" id="earlier" aria-label="Previous view">
-                        <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24">
-                          <path d="M2.5 12h18m-7.4-7.5 7.5 7.5-7.5 7.5" />
-                        </svg></button
-                      ><button type="button" id="later" aria-label="Next view">
-                        <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24">
-                          <path d="M2.5 12h18m-7.4-7.5 7.5 7.5-7.5 7.5" />
-                        </svg>
-                      </button>
-                    </div>
-                  </div>
-                  <div class="switches" role="group" aria-label="Lighting effects">
-                    <button
-                      type="button"
-                      role="switch"
-                      aria-checked="true"
-                      data-layer="8"
-                      title="Air between the buildings"
-                    >
-                      <span>Haze</span><i aria-hidden="true"></i></button
-                    ><button
-                      type="button"
-                      role="switch"
-                      aria-checked="true"
-                      data-layer="1"
-                      title="Bulbs and motes"
-                    >
-                      <span>Light points</span><i aria-hidden="true"></i></button
-                    ><button
-                      type="button"
-                      role="switch"
-                      aria-checked="true"
-                      data-layer="2"
-                      title="Lamps shining on surfaces"
-                    >
-                      <span>Direct light</span><i aria-hidden="true"></i></button
-                    ><button
-                      type="button"
-                      role="switch"
-                      aria-checked="true"
-                      data-layer="4"
-                      title="Color stored in the 3D light grid"
-                    >
-                      <span>Bounce light</span><i aria-hidden="true"></i></button
-                    ><button
-                      type="button"
-                      role="switch"
-                      aria-checked="true"
-                      data-layer="16"
-                      title="Halos around the highlights"
-                    >
-                      <span>Bloom</span><i aria-hidden="true"></i>
-                    </button>
-                  </div>
-                  <div class="light-tools">
-                    <button type="button" id="clear-lights">All off</button>
-                    <button type="button" id="compare-lights" aria-pressed="false">
-                      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                        <path d="M12 2v20M9 5H3v14h6M15 5h6v14h-6" /></svg
-                      >Compare
-                    </button>
-                  </div>
-                </div>
-              </div>
-              <figcaption>
-                <span id="light-note" aria-live="polite"
-                  >Turn off the haze and look at the arch behind the cable car.</span
-                >
-                <div class="light-links">
-                  <button type="button" class="line-link" id="copy-lights">
-                    <svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24">
-                      <rect x="8" y="8" width="12" height="13" rx="1.7" />
-                      <path d="M5 16H3V3h12v2" /></svg
-                    ><span>Copy link</span>
-                  </button>
-                </div>
-              </figcaption>
-              <div id="link-feedback" role="status"></div>
-            </figure>
           </section>
         </div>
         <div class="lab appendix technical-only" id="engineering">

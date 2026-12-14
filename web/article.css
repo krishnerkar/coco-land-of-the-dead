@@ -800,7 +800,7 @@ html:has(.essay) {
 .lighting .menu a {
   min-height: 42px;
 }
-.lighting:not(.reading-tech) .menu a[href="#relight"] {
+.lighting:not(.reading-tech) .menu a[href="#fireworks"] {
   border-bottom: 0;
 }
 .lighting .bar .menu a:focus-visible {
@@ -968,7 +968,12 @@ html:has(.essay) {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 #story .try-light {
-  margin-top: clamp(64px, 7vw, 100px);
+  margin-top: 0;
+  padding: 0;
+  border: 0;
+}
+#story .intro-text {
+  margin-top: clamp(28px, 3.2vw, 50px);
 }
 #story .try-light .prose {
   border-top: 1px solid var(--line);
