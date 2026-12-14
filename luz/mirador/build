@@ -1,0 +1,44 @@
+#!/bin/zsh
+# Build the native flight viewer locally. No Developer ID required.
+set -euo pipefail
+cd "${0:A:h:h}"
+export COPYFILE_DISABLE=1
+[[ -r ../web/media/film.mp4 ]] || { print -u2 "Fetch the screening copy first with python3 ../media.py"; exit 1; }
+command -v magick >/dev/null || { print -u2 "Install ImageMagick to prepare the stills."; exit 1; }
+mkdir -p cut.nosync
+dir="$(mktemp -d "$PWD/cut.nosync/viewer.XXXXXX")"
+app="$dir/Bundle.nosync"
+res="$app/Contents/Resources"
+mkdir -p "$res" "$app/Contents/MacOS" "$dir/Mirador.iconset"
+opts=(-Isrc -Iimpressions -mmacosx-version-min=14.0 -O3 -g0)
+./compile "${opts[@]}" -framework UniformTypeIdentifiers mirador/Lens.mm mirador/main.mm -o "$app/Contents/MacOS/Mirador"
+./compile -O1 -g0 mirador/mark.mm -o "$dir/emblem"
+"$dir/emblem" "$dir/Mirador.iconset"
+iconutil --convert icns "$dir/Mirador.iconset" -o "$res/Mirador.icns"
+cp mirador/Info.plist "$app/Contents/"
+cp mirador/cut/* "$res/"
+cp ../web/media/film.mp4 "$res/Film.mp4"
+cp ../CREDITS.txt "$res/Credits.txt"
+python3 -c 'from pathlib import Path
+from cera import workbench
+from material import cenote
+s = cenote(workbench(Path("cut.nosync")))
+print(s.read_text())
+print(Path("mirador/clay.metal").read_text(), end="")' > "$res/Mirador.metal"
+for n in {01..16}; do
+  magick ../web/plates/${n}-thumb.webp -quality 91 "$res/$n-mini.jpg"
+  magick ../web/plates/${n}-final-1920.webp -quality 95 "$res/$n-light.jpg"
+done
+./compile "${opts[@]}" mirador/probe.mm -o "$dir/probe"
+"$dir/probe" "$res" "$dir" test 960
+codesign --force --sign - --timestamp=none "$app"
+codesign --verify --strict --deep --verbose=2 "$app"
+python3 mirador/install.py "$app" "$dir/Mirador.app"
+python3 - "$app" <<'PY'
+from pathlib import Path
+import shutil,sys
+p=Path(sys.argv[1])
+if p.name=='Bundle.nosync' and p.parent.name.startswith('viewer.') and p.resolve().parent.parent==Path('cut.nosync').resolve() and not p.is_symlink():
+    shutil.rmtree(p)
+PY
+print -r -- "Ready: $dir/Mirador.app"

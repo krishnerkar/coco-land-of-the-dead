@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://coco.krish.sh/sitemap.xml

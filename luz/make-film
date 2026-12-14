@@ -1,0 +1,41 @@
+#!/bin/zsh
+# Native build for the film and the controlled lighting tests.
+set -euo pipefail
+cd "${0:A:h}"
+export PYTHONPATH="$PWD/impressions:$PWD${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=2
+mkdir -p cut.nosync
+task="${1:-help}"
+if (( $# )); then shift; fi
+
+build_camera() {
+    ./compile -Isrc impressions/project.mm -o cut.nosync/project-next
+    mv -f cut.nosync/project-next cut.nosync/project
+}
+case "$task" in
+  build) build_camera ;;
+  frame|tests|scout|render)
+    if [[ ! -x cut.nosync/project ]] || [[ -n "$(find src impressions -type f \( -name '*.hpp' -o -name '*.inc' -o -name '*.mm' \) -newer cut.nosync/project -print -quit)" ]]; then
+        build_camera
+    fi
+    case "$task" in
+       render) python3 negative.py "$@" ;;
+       frame) python3 frame.py "$@" ;;
+       tests) python3 switches.py "$@" ;;
+       scout) python3 impressions/reel.py "$@" ;;
+    esac ;;
+  cameras) python3 impressions/reel.py --list ;;
+  player) zsh mirador/build ;;
+  study) zsh mirador/study "$@" ;;
+  shaders)
+    python3 -c 'from pathlib import Path
+from cera import workbench
+from material import cenote
+p = Path("impressions")
+workbench(p)
+cenote(p / "rushes.metal")' ;;
+  *)
+    print 'Commands: build, frame NUMBER, render SHOT, tests [CASE...], scout [SHOT...], cameras, shaders, study, player'
+    [[ "$task" == help ]] ;;
+esac

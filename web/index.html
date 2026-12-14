@@ -1,0 +1,930 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#101011" />
+    <title>Land of the Dead — A Coco fan film by Krish Nerkar</title>
+    <meta
+      name="description"
+      content="A 90-second flight through a city built in 3D. Watch El hilo de oro, explore the Blender scenes, and see how the lights work."
+    />
+    <meta name="author" content="Krish Nerkar" />
+    <link rel="canonical" href="https://coco.krish.sh/" />
+    <meta property="og:url" content="https://coco.krish.sh/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Land of the Dead" />
+    <meta property="og:title" content="Land of the Dead — A Coco fan film by Krish Nerkar" />
+    <meta
+      property="og:description"
+      content="A 90-second flight through a city built in 3D. Watch El hilo de oro, explore the Blender scenes, and see how the lights work."
+    />
+    <meta property="og:image" content="https://coco.krish.sh/share/cover.jpg" />
+    <meta property="og:image:secure_url" content="https://coco.krish.sh/share/cover.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Miguel and Dante on the marigold bridge overlooking the Land of the Dead."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@krishnerkar" />
+    <meta name="twitter:title" content="Land of the Dead — A Coco fan film by Krish Nerkar" />
+    <meta
+      name="twitter:description"
+      content="A 90-second flight through a city built in 3D. Watch El hilo de oro, explore the Blender scenes, and see how the lights work."
+    />
+    <meta name="twitter:image" content="https://coco.krish.sh/share/cover-x.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="Miguel and Dante on the marigold bridge overlooking the Land of the Dead."
+    />
+    <link rel="icon" href="/flower.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-tight.woff2" crossorigin />
+    <link rel="stylesheet" href="/site.css" />
+
+    <script src="/film.js" defer></script>
+  </head>
+  <body class="home">
+    <a class="skip" href="#film">Skip to the film notes</a>
+    <header class="hero" id="top">
+      <picture>
+        <source
+          media="(max-aspect-ratio: 3/5)"
+          srcset="/media/bridge-mobile-820.webp 820w, /media/bridge-mobile-1300.webp 1300w"
+          sizes="100vw"
+        />
+        <source media="(max-aspect-ratio: 4/5)" srcset="/media/bridge-tablet.webp" />
+        <img
+          class="cover"
+          src="/media/bridge-1600.webp"
+          srcset="/media/bridge-1600.webp 1600w, /media/bridge-2560.webp 2560w, /media/bridge-3840.webp 3840w"
+          sizes="(max-aspect-ratio: 16/9) 178vh, 100vw"
+          fetchpriority="high"
+          alt="Miguel and Dante stand on a bridge of marigolds facing the illuminated city."
+          width="2560"
+          height="1440"
+        />
+      </picture>
+      <div class="hero-top">
+        <a href="/" class="brand" aria-label="Land of the Dead homepage"
+          ><svg
+            class="flower"
+            width="32"
+            height="32"
+            aria-hidden="true"
+            fill="currentColor"
+            viewBox="-17 -17 34 34"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              transform="rotate(0)"
+              d="M-.54-4.1C-1.54-7.16-3.1-10.46-3.13-13.12Q-3.12-15.22-1.23-15.1L0-16.3 1.23-15.1Q3.12-15.22 3.13-13.12C3.1-10.46 1.54-7.16.54-4.1Z"
+            />
+            <path
+              transform="rotate(30)"
+              d="M-.54-4.1C-1.54-7.16-3.1-10.46-3.13-13.12Q-3.12-15.22-1.23-15.1L0-16.3 1.23-15.1Q3.12-15.22 3.13-13.12C3.1-10.46 1.54-7.16.54-4.1Z"
+            />
+            <path
+              transform="rotate(60)"
+              d="M-.54-4.1C-1.54-7.16-3.1-10.46-3.13-13.12Q-3.12-15.22-1.23-15.1L0-16.3 1.23-15.1Q3.12-15.22 3.13-13.12C3.1-10.46 1.54-7.16.54-4.1Z"
+            />
+            <path
+              transform="rotate(90)"
+              d="M-.54-4.1C-1.54-7.16-3.1-10.46-3.13-13.12Q-3.12-15.22-1.23-15.1L0-16.3 1.23-15.1Q3.12-15.22 3.13-13.12C3.1-10.46 1.54-7.16.54-4.1Z"
+            />
+            <path
+              transform="rotate(120)"
+              d="M-.54-4.1C-1.54-7.16-3.1-10.46-3.13-13.12Q-3.12-15.22-1.23-15.1L0-16.3 1.23-15.1Q3.12-15.22 3.13-13.12C3.1-10.46 1.54-7.16.54-4.1Z"
+            />
+            <path
+              transform="rotate(150)"
+              d="M-.54-4.1C-1.54-7.16-3.1-10.46-3.13-13.12Q-3.12-15.22-1.23-15.1L0-16.3 1.23-15.1Q3.12-15.22 3.13-13.12C3.1-10.46 1.54-7.16.54-4.1Z"
+            />
+            <path
+              transform="rotate(180)"
+              d="M-.54-4.1C-1.54-7.16-3.1-10.46-3.13-13.12Q-3.12-15.22-1.23-15.1L0-16.3 1.23-15.1Q3.12-15.22 3.13-13.12C3.1-10.46 1.54-7.16.54-4.1Z"
+            />
+            <path
+              transform="rotate(210)"
+              d="M-.54-4.1C-1.54-7.16-3.1-10.46-3.13-13.12Q-3.12-15.22-1.23-15.1L0-16.3 1.23-15.1Q3.12-15.22 3.13-13.12C3.1-10.46 1.54-7.16.54-4.1Z"
+            />
+            <path
+              transform="rotate(240)"
+              d="M-.54-4.1C-1.54-7.16-3.1-10.46-3.13-13.12Q-3.12-15.22-1.23-15.1L0-16.3 1.23-15.1Q3.12-15.22 3.13-13.12C3.1-10.46 1.54-7.16.54-4.1Z"
+            />
+            <path
+              transform="rotate(270)"
+              d="M-.54-4.1C-1.54-7.16-3.1-10.46-3.13-13.12Q-3.12-15.22-1.23-15.1L0-16.3 1.23-15.1Q3.12-15.22 3.13-13.12C3.1-10.46 1.54-7.16.54-4.1Z"
+            />
+            <path
+              transform="rotate(300)"
+              d="M-.54-4.1C-1.54-7.16-3.1-10.46-3.13-13.12Q-3.12-15.22-1.23-15.1L0-16.3 1.23-15.1Q3.12-15.22 3.13-13.12C3.1-10.46 1.54-7.16.54-4.1Z"
+            />
+            <path
+              transform="rotate(330)"
+              d="M-.54-4.1C-1.54-7.16-3.1-10.46-3.13-13.12Q-3.12-15.22-1.23-15.1L0-16.3 1.23-15.1Q3.12-15.22 3.13-13.12C3.1-10.46 1.54-7.16.54-4.1Z"
+            />
+            <circle r="3" /></svg
+          ><span>Coco</span></a
+        >
+        <nav aria-label="Main">
+          <a class="line-link" href="/lighting/">Lighting breakdown</a
+          ><a
+            class="line-link"
+            href="https://github.com/krishnerkar/coco-land-of-the-dead"
+            rel="noopener"
+            target="_blank"
+            >GitHub<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg
+          ></a>
+        </nav>
+      </div>
+      <div class="hero-title">
+        <h1>Land of<br />the Dead</h1>
+        <p>
+          A short film by
+          <a class="byline" href="https://x.com/krishnerkar" target="_blank" rel="noopener">Krish Nerkar</a>
+        </p>
+      </div>
+      <div class="hero-bottom">
+        <a class="watch" href="/media/film.mp4" data-play="film"
+          ><span class="disc"
+            ><svg class="icon play" aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                fill="currentColor"
+                stroke="none"
+                d="M5.9 4.08c0-.94 1.04-1.52 1.83-1.02L21 11.02a1.15 1.15 0 0 1 0 1.96L7.73 20.94c-.79.5-1.83-.08-1.83-1.02Z"
+              /></svg></span
+          >Watch film <span>01:30</span></a
+        >
+        <a class="further" href="#film" aria-label="Explore the film"
+          ><svg class="icon down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v19M4 13l8 8 8-8" /></svg
+        ></a>
+        <span class="folio" lang="es">El hilo de oro</span>
+      </div>
+    </header>
+    <main id="film" class="container">
+      <section class="lead">
+        <h2>El hilo de oro<span>The Golden Thread</span></h2>
+        <div>
+          <p>
+            Miguel and Héctor share a cable car high above the city. When we see them again in a photograph, one
+            of them is fading.
+          </p>
+          <p>
+            I wanted to fly through the Land of the Dead from <i>Coco</i>. I built the city in 3D and wrote a
+            renderer called Luz to light it. The first 23½ seconds are one continuous camera move, from the
+            flowers under Miguel’s feet to the guitar in his hands.
+          </p>
+          <div class="links">
+            <a
+              class="line-link"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/releases/download/v1.0.0/El_hilo_de_oro_5K.mp4"
+              >Download 5K<svg class="icon download" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M12 2v13m-5-5 5 5 5-5M4 16v4h16v-4" /></svg></a
+            ><a
+              class="line-link"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/releases/download/v1.0.0/El_hilo_de_oro_Blender.zip"
+              >Blender project<svg class="icon download" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M12 2v13m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+      <section class="gallery unit" id="frames" aria-labelledby="gallery-title">
+        <div class="section-intro">
+          <h2 id="gallery-title">Inside Blender</h2>
+          <p>
+            Drag the line to compare the model with the finished shot. Choose a frame below to move through the
+            film.
+          </p>
+        </div>
+        <div class="exhibit" data-collection="plates" data-index="2">
+          <script type="application/json" class="choices">
+            [
+              {
+                "key": "01",
+                "title": "The marigold bridge",
+                "n": 52,
+                "tc": "00:02:03",
+                "watch": "Dante turns to Miguel as the first notes ring across the bridge.",
+                "left": "01-view",
+                "right": "01-final",
+                "test": "Blender",
+                "after": "Final render",
+                "lens": 27.8,
+                "x": 0.5,
+                "y": 0.5,
+                "zoom": 2.25
+              },
+              {
+                "key": "02",
+                "title": "City of light",
+                "n": 161,
+                "tc": "00:06:16",
+                "watch": "Above the marigolds, another city comes into view.",
+                "left": "02-view",
+                "right": "02-final",
+                "test": "Blender",
+                "after": "Final render",
+                "lens": 21.6,
+                "x": 0.5,
+                "y": 0.5,
+                "zoom": 2.25
+              },
+              {
+                "key": "03",
+                "title": "El Mirador",
+                "n": 532,
+                "tc": "00:22:03",
+                "watch": "Miguel looks up from his guitar. Héctor is already looking back.",
+                "left": "03-view",
+                "right": "03-final",
+                "test": "Blender",
+                "after": "Final render",
+                "lens": 25.0,
+                "x": 0.5,
+                "y": 0.5,
+                "zoom": 2.25
+              },
+              {
+                "key": "04",
+                "title": "La fotografía",
+                "n": 596,
+                "tc": "00:24:19",
+                "watch": "For a moment, the two of them hold still.",
+                "left": "04-view",
+                "right": "04-final",
+                "test": "Blender",
+                "after": "Final render",
+                "lens": 47.9,
+                "x": 0.5,
+                "y": 0.5,
+                "zoom": 2.25
+              },
+              {
+                "key": "05",
+                "title": "El tranvía",
+                "n": 652,
+                "tc": "00:27:03",
+                "watch": "The last tram rolls past the lights of the plaza.",
+                "left": "05-view",
+                "right": "05-final",
+                "test": "Blender",
+                "after": "Final render",
+                "lens": 34.3,
+                "x": 0.5,
+                "y": 0.5,
+                "zoom": 2.25
+              },
+              {
+                "key": "06",
+                "title": "La alberca",
+                "n": 912,
+                "tc": "00:37:23",
+                "watch": "The last frame over the pool.",
+                "left": "06-view",
+                "right": "06-final",
+                "test": "Blender",
+                "after": "Final render",
+                "lens": 22.9,
+                "x": 0.5,
+                "y": 0.5,
+                "zoom": 2.25
+              },
+              {
+                "key": "07",
+                "title": "La guitarra",
+                "n": 913,
+                "tc": "00:38:00",
+                "watch": "One frame later, the water becomes wood and the strings begin to move.",
+                "left": "07-view",
+                "right": "07-final",
+                "test": "Blender",
+                "after": "Final render",
+                "lens": 22.9,
+                "x": 0.5,
+                "y": 0.5,
+                "zoom": 2.25
+              },
+              {
+                "key": "08",
+                "title": "Portrait by candlelight",
+                "n": 1036,
+                "tc": "00:43:03",
+                "watch": "The paper catches the light. One face starts to disappear.",
+                "left": "08-view",
+                "right": "08-final",
+                "test": "Blender",
+                "after": "Final render",
+                "lens": 40.8,
+                "x": 0.5,
+                "y": 0.5,
+                "zoom": 2.25
+              },
+              {
+                "key": "09",
+                "title": "The window",
+                "n": 1138,
+                "tc": "00:47:09",
+                "watch": "Miguel turns from the window. The chair beside him is empty.",
+                "left": "09-view",
+                "right": "09-final",
+                "test": "Blender",
+                "after": "Final render",
+                "lens": 40.1,
+                "x": 0.5,
+                "y": 0.5,
+                "zoom": 2.25
+              },
+              {
+                "key": "10",
+                "title": "Una flor",
+                "n": 1242,
+                "tc": "00:51:17",
+                "watch": "The first notes of the verse bring a petal to his palm.",
+                "left": "10-view",
+                "right": "10-final",
+                "test": "Blender",
+                "after": "Final render",
+                "lens": 45.3,
+                "x": 0.5,
+                "y": 0.5,
+                "zoom": 2.25
+              },
+              {
+                "key": "11",
+                "title": "El cenote",
+                "n": 1291,
+                "tc": "00:53:18",
+                "watch": "Follow the petal to the opening in the ceiling.",
+                "left": "11-view",
+                "right": "11-final",
+                "test": "Blender",
+                "after": "Final render",
+                "lens": 20.0,
+                "x": 0.5,
+                "y": 0.5,
+                "zoom": 2.25
+              },
+              {
+                "key": "12",
+                "title": "La guardiana",
+                "n": 1333,
+                "tc": "00:55:12",
+                "watch": "Pepita spreads her wings above the rooftops.",
+                "left": "12-view",
+                "right": "12-final",
+                "test": "Blender",
+                "after": "Final render",
+                "lens": 33.3,
+                "x": 0.5,
+                "y": 0.5,
+                "zoom": 2.25
+              },
+              {
+                "key": "13",
+                "title": "The coliseum",
+                "n": 1427,
+                "tc": "00:59:10",
+                "watch": "Over the last ridge, the stadium opens beneath her.",
+                "left": "13-view",
+                "right": "13-final",
+                "test": "Blender",
+                "after": "Final render",
+                "lens": 23.9,
+                "x": 0.5,
+                "y": 0.5,
+                "zoom": 2.25
+              },
+              {
+                "key": "14",
+                "title": "Una voz",
+                "n": 1529,
+                "tc": "01:03:16",
+                "watch": "One singer steps into the light.",
+                "left": "14-view",
+                "right": "14-final",
+                "test": "Blender",
+                "after": "Final render",
+                "lens": 31.6,
+                "x": 0.5,
+                "y": 0.5,
+                "zoom": 2.25
+              },
+              {
+                "key": "15",
+                "title": "El regreso",
+                "n": 1628,
+                "tc": "01:07:19",
+                "watch": "At the workbench, the photograph is whole again.",
+                "left": "15-view",
+                "right": "15-final",
+                "test": "Blender",
+                "after": "Final render",
+                "lens": 45.6,
+                "x": 0.5,
+                "y": 0.5,
+                "zoom": 2.25
+              },
+              {
+                "key": "16",
+                "title": "Fuegos",
+                "n": 1844,
+                "tc": "01:16:19",
+                "watch": "The sky fills with light above the bridge.",
+                "left": "16-view",
+                "right": "16-final",
+                "test": "Blender",
+                "after": "Final render",
+                "lens": 21.6,
+                "x": 0.5,
+                "y": 0.5,
+                "zoom": 2.25
+              }
+            ]
+          </script>
+          <div class="stage">
+            <div class="compare" style="--pos: 43%">
+              <div class="frames">
+                <img
+                  class="layer after"
+                  loading="lazy"
+                  decoding="async"
+                  width="960"
+                  height="402"
+                  src="/plates/03-final-960.webp"
+                  srcset="/plates/03-final-960.webp 960w, /plates/03-final-1920.webp 1920w"
+                  sizes="(min-width:1650px) 1550px, 96vw"
+                  alt="Miguel looks up from his guitar. Héctor is already looking back."
+                />
+                <div class="cutout">
+                  <img
+                    class="layer before"
+                    loading="lazy"
+                    decoding="async"
+                    width="960"
+                    height="402"
+                    src="/plates/03-view-960.webp"
+                    srcset="/plates/03-view-960.webp 960w, /plates/03-view-1920.webp 1920w"
+                    sizes="(min-width:1650px) 1550px, 96vw"
+                    alt="The cable car in the Blender viewport."
+                  />
+                </div>
+              </div>
+              <span class="flag a" aria-hidden="true">Blender</span
+              ><span class="flag b" aria-hidden="true">Final render</span>
+              <div class="track">
+                <span
+                  ><svg class="icon drag" aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="m8.5 7.7-4.3 4.3 4.3 4.3m7-8.6 4.3 4.3-4.3 4.3" /></svg
+                ></span>
+              </div>
+              <input
+                class="wipe"
+                type="range"
+                aria-label="Blender and the finished frame. Percentage of the left image"
+                min="0"
+                max="100"
+                step="1"
+                value="43"
+              />
+            </div>
+            <button
+              class="expand-view"
+              type="button"
+              title="Enlarge comparison"
+              aria-label="Enlarge comparison"
+            >
+              <svg class="icon expand" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3.5 9V3.5H9m6 0h5.5V9m0 6v5.5H15m-6 0H3.5V15" />
+              </svg>
+            </button>
+          </div>
+          <div class="plate-controls">
+            <div class="arrows">
+              <button class="prev move" aria-label="Previous picture">
+                <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M2.5 12h18m-7.4-7.5 7.5 7.5-7.5 7.5" />
+                </svg></button
+              ><span class="fraction"><b>03</b> / 16</span
+              ><button class="next move" aria-label="Next picture">
+                <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M2.5 12h18m-7.4-7.5 7.5 7.5-7.5 7.5" />
+                </svg>
+              </button>
+            </div>
+            <div class="captions" aria-live="polite" aria-atomic="true">
+              <h3 class="shot-name">El Mirador</h3>
+              <p class="look">Miguel looks up from his guitar. Héctor is already looking back.</p>
+            </div>
+            <a
+              href="/media/film.mp4#t=22.125"
+              class="where"
+              aria-label="00:22:03"
+              data-play="film"
+              data-frame="532"
+              ><svg class="icon play" aria-hidden="true" viewBox="0 0 24 24">
+                <path
+                  fill="currentColor"
+                  stroke="none"
+                  d="M5.9 4.08c0-.94 1.04-1.52 1.83-1.02L21 11.02a1.15 1.15 0 0 1 0 1.96L7.73 20.94c-.79.5-1.83-.08-1.83-1.02Z"
+                /></svg
+              ><span>00:22:03</span></a
+            >
+          </div>
+          <div class="thumbs" aria-label="Film stills">
+            <button
+              class="thumb"
+              aria-pressed="false"
+              aria-label="1. The marigold bridge"
+              title="The marigold bridge"
+              data-swap="0"
+            >
+              <img src="/plates/01-thumb.webp" width="360" height="151" loading="lazy" alt="" /></button
+            ><button
+              class="thumb"
+              aria-pressed="false"
+              aria-label="2. City of light"
+              title="City of light"
+              data-swap="1"
+            >
+              <img src="/plates/02-thumb.webp" width="360" height="151" loading="lazy" alt="" /></button
+            ><button
+              class="thumb"
+              aria-pressed="true"
+              aria-label="3. El Mirador"
+              title="El Mirador"
+              data-swap="2"
+            >
+              <img src="/plates/03-thumb.webp" width="360" height="151" loading="lazy" alt="" /></button
+            ><button
+              class="thumb"
+              aria-pressed="false"
+              aria-label="4. La fotografía"
+              title="La fotografía"
+              data-swap="3"
+            >
+              <img src="/plates/04-thumb.webp" width="360" height="151" loading="lazy" alt="" /></button
+            ><button
+              class="thumb"
+              aria-pressed="false"
+              aria-label="5. El tranvía"
+              title="El tranvía"
+              data-swap="4"
+            >
+              <img src="/plates/05-thumb.webp" width="360" height="151" loading="lazy" alt="" /></button
+            ><button
+              class="thumb"
+              aria-pressed="false"
+              aria-label="6. La alberca"
+              title="La alberca"
+              data-swap="5"
+            >
+              <img src="/plates/06-thumb.webp" width="360" height="151" loading="lazy" alt="" /></button
+            ><button
+              class="thumb"
+              aria-pressed="false"
+              aria-label="7. La guitarra"
+              title="La guitarra"
+              data-swap="6"
+            >
+              <img src="/plates/07-thumb.webp" width="360" height="151" loading="lazy" alt="" /></button
+            ><button
+              class="thumb"
+              aria-pressed="false"
+              aria-label="8. Portrait by candlelight"
+              title="Portrait by candlelight"
+              data-swap="7"
+            >
+              <img src="/plates/08-thumb.webp" width="360" height="151" loading="lazy" alt="" /></button
+            ><button
+              class="thumb"
+              aria-pressed="false"
+              aria-label="9. The window"
+              title="The window"
+              data-swap="8"
+            >
+              <img src="/plates/09-thumb.webp" width="360" height="151" loading="lazy" alt="" /></button
+            ><button
+              class="thumb"
+              aria-pressed="false"
+              aria-label="10. Una flor"
+              title="Una flor"
+              data-swap="9"
+            >
+              <img src="/plates/10-thumb.webp" width="360" height="151" loading="lazy" alt="" /></button
+            ><button
+              class="thumb"
+              aria-pressed="false"
+              aria-label="11. El cenote"
+              title="El cenote"
+              data-swap="10"
+            >
+              <img src="/plates/11-thumb.webp" width="360" height="151" loading="lazy" alt="" /></button
+            ><button
+              class="thumb"
+              aria-pressed="false"
+              aria-label="12. La guardiana"
+              title="La guardiana"
+              data-swap="11"
+            >
+              <img src="/plates/12-thumb.webp" width="360" height="151" loading="lazy" alt="" /></button
+            ><button
+              class="thumb"
+              aria-pressed="false"
+              aria-label="13. The coliseum"
+              title="The coliseum"
+              data-swap="12"
+            >
+              <img src="/plates/13-thumb.webp" width="360" height="151" loading="lazy" alt="" /></button
+            ><button class="thumb" aria-pressed="false" aria-label="14. Una voz" title="Una voz" data-swap="13">
+              <img src="/plates/14-thumb.webp" width="360" height="151" loading="lazy" alt="" /></button
+            ><button
+              class="thumb"
+              aria-pressed="false"
+              aria-label="15. El regreso"
+              title="El regreso"
+              data-swap="14"
+            >
+              <img src="/plates/15-thumb.webp" width="360" height="151" loading="lazy" alt="" /></button
+            ><button class="thumb" aria-pressed="false" aria-label="16. Fuegos" title="Fuegos" data-swap="15">
+              <img src="/plates/16-thumb.webp" width="360" height="151" loading="lazy" alt="" />
+            </button>
+          </div>
+        </div>
+        <div class="shot-note">
+          <p>
+            Each pair shares a lens, pose and moment in the film. The stills use a shorter shutter to hold fine
+            detail.
+          </p>
+          <a
+            class="line-link"
+            href="https://github.com/krishnerkar/coco-land-of-the-dead/releases/download/v1.0.0/El_hilo_de_oro_Stills.zip"
+            >5K stills and Blender views<svg class="icon download" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M12 2v13m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+          ></a>
+        </div>
+      </section>
+      <section class="feature unit" id="lighting">
+        <div>
+          <h2>How I lit <br />the city</h2>
+          <p>
+            What makes a bridge look a mile away? Turn off the haze, the lamps and the glow, one at a time, to
+            see what each adds to the picture.
+          </p>
+          <a class="line-link" href="/lighting/"
+            >Read the lighting breakdown<svg class="icon right" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M2.5 12h18m-7.4-7.5 7.5 7.5-7.5 7.5" /></svg
+          ></a>
+        </div>
+        <a
+          class="reel"
+          href="/media/first-light.mp4"
+          data-play="study"
+          aria-label="Watch First light, a 23.5-second lighting study"
+        >
+          <img
+            loading="lazy"
+            decoding="async"
+            width="1920"
+            height="804"
+            src="/media/first-light.webp"
+            alt="The same viaduct with its yellow lamps on the left and the gray model on the right."
+          />
+          <span class="disc"
+            ><svg class="icon play" aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                fill="currentColor"
+                stroke="none"
+                d="M5.9 4.08c0-.94 1.04-1.52 1.83-1.02L21 11.02a1.15 1.15 0 0 1 0 1.96L7.73 20.94c-.79.5-1.83-.08-1.83-1.02Z"
+              /></svg
+          ></span>
+          <span class="study-title">First light</span><span class="length">00:24</span>
+        </a>
+      </section>
+      <section id="wallpapers" class="unit">
+        <div class="section-intro">
+          <h2>Wallpapers</h2>
+          <p>I moved the camera for each phone version so you can see above the rooftops.</p>
+        </div>
+        <div class="walls">
+          <figure>
+            <a
+              class="open-wall"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/releases/download/v1.0.0/Marigolds_Desktop.png"
+              aria-label="Download Cempasúchil, desktop"
+              ><img
+                src="/media/wall-desktop-1.webp"
+                width="940"
+                height="529"
+                loading="lazy"
+                alt="A shower of petals on the bridge"
+            /></a>
+            <figcaption>
+              <h3>Cempasúchil</h3>
+              <div class="links">
+                <a
+                  class="line-link"
+                  href="https://github.com/krishnerkar/coco-land-of-the-dead/releases/download/v1.0.0/Marigolds_Desktop.png"
+                  >Desktop<svg class="icon download" aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M12 2v13m-5-5 5 5 5-5M4 16v4h16v-4" /></svg></a
+                ><a
+                  class="line-link"
+                  href="https://github.com/krishnerkar/coco-land-of-the-dead/releases/download/v1.0.0/Marigolds_Phone.png"
+                  >Phone<svg class="icon download" aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M12 2v13m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+                ></a>
+              </div>
+            </figcaption>
+          </figure>
+          <figure>
+            <a
+              class="open-wall"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/releases/download/v1.0.0/Mirador_Desktop.png"
+              aria-label="Download El Mirador, desktop"
+              ><img
+                src="/media/wall-desktop-2.webp"
+                width="940"
+                height="529"
+                loading="lazy"
+                alt="A cable car passing the viaduct"
+            /></a>
+            <figcaption>
+              <h3>El Mirador</h3>
+              <div class="links">
+                <a
+                  class="line-link"
+                  href="https://github.com/krishnerkar/coco-land-of-the-dead/releases/download/v1.0.0/Mirador_Desktop.png"
+                  >Desktop<svg class="icon download" aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M12 2v13m-5-5 5 5 5-5M4 16v4h16v-4" /></svg></a
+                ><a
+                  class="line-link"
+                  href="https://github.com/krishnerkar/coco-land-of-the-dead/releases/download/v1.0.0/Mirador_Phone.png"
+                  >Phone<svg class="icon download" aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M12 2v13m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+                ></a>
+              </div>
+            </figcaption>
+          </figure>
+          <figure>
+            <a
+              class="open-wall"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/releases/download/v1.0.0/Fireworks_Desktop.png"
+              aria-label="Download Fuegos, desktop"
+              ><img
+                src="/media/wall-desktop-3.webp"
+                width="940"
+                height="529"
+                loading="lazy"
+                alt="The fireworks above the city"
+            /></a>
+            <figcaption>
+              <h3>Fuegos</h3>
+              <div class="links">
+                <a
+                  class="line-link"
+                  href="https://github.com/krishnerkar/coco-land-of-the-dead/releases/download/v1.0.0/Fireworks_Desktop.png"
+                  >Desktop<svg class="icon download" aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M12 2v13m-5-5 5 5 5-5M4 16v4h16v-4" /></svg></a
+                ><a
+                  class="line-link"
+                  href="https://github.com/krishnerkar/coco-land-of-the-dead/releases/download/v1.0.0/Fireworks_Phone.png"
+                  >Phone<svg class="icon download" aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M12 2v13m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+                ></a>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="sources unit" id="files">
+        <h2>Project files</h2>
+        <div class="list">
+          <a
+            href="https://github.com/krishnerkar/coco-land-of-the-dead/releases/download/v1.0.0/El_hilo_de_oro_5K.mp4"
+            ><span>Film master</span><span>5K · 24 fps · HEVC</span
+            ><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M12 2v13m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+          ></a>
+          <a
+            href="https://github.com/krishnerkar/coco-land-of-the-dead/releases/download/v1.0.0/El_hilo_de_oro_HD.mp4"
+            ><span>Screening copy</span><span>HD · H.264</span
+            ><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M12 2v13m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+          ></a>
+          <a
+            href="https://github.com/krishnerkar/coco-land-of-the-dead/releases/download/v1.0.0/El_hilo_de_oro_Blender.zip"
+            ><span>Blender project</span><span>World, cameras and edit</span
+            ><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M12 2v13m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+          ></a>
+          <a
+            href="https://github.com/krishnerkar/coco-land-of-the-dead/releases/download/v1.0.0/El_hilo_de_oro_Score.flac"
+            ><span>Score</span><span>Stereo · FLAC</span
+            ><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M12 2v13m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+          ></a>
+          <a href="https://github.com/krishnerkar/coco-land-of-the-dead" rel="noopener" target="_blank"
+            ><span>Source code</span><span>Renderer and film viewer</span
+            ><svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg
+          ></a>
+        </div>
+      </section>
+    </main>
+    <footer class="footer container">
+      <div>
+        <p>An independent fan film inspired by Disney and Pixar’s <i>Coco</i> (2017).</p>
+        <p>
+          No affiliation with Disney or Pixar. <a href="/credits/" class="underline">Film and sound credits</a>
+        </p>
+      </div>
+      <div class="footer-links">
+        <a class="line-link" href="https://x.com/krishnerkar" rel="noopener" target="_blank"
+          >Krish Nerkar<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg></a
+        ><a
+          class="line-link"
+          href="https://github.com/krishnerkar/coco-land-of-the-dead"
+          rel="noopener"
+          target="_blank"
+          >GitHub<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg></a
+        ><a href="#top" class="to-top" aria-label="Back to top"
+          ><svg class="icon down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v19M4 13l8 8 8-8" /></svg
+        ></a>
+      </div>
+    </footer>
+    <dialog id="screening" class="overlay" aria-labelledby="screen-title">
+      <div class="cinema">
+        <div class="cinema-top">
+          <h2 id="screen-title">El hilo de oro</h2>
+          <button class="round dismiss" data-close aria-label="Close player">
+            <svg class="icon close" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M5 5l14 14M5 19 19 5" />
+            </svg>
+          </button>
+        </div>
+        <video
+          controls
+          playsinline
+          preload="none"
+          id="player"
+          aria-label="Film player"
+          width="1920"
+          height="804"
+        ></video>
+        <div class="transport">
+          <div class="readout">
+            <output id="counter" aria-label="Film timecode" aria-live="off">00:00:00</output
+            ><span id="take"></span>
+          </div>
+          <div class="stepper">
+            <button id="prev-frame" aria-label="Previous frame" title="Previous frame (comma)">
+              <svg class="icon step" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="m5 5 10 7-10 7zM18 5v14" />
+              </svg></button
+            ><button id="next-frame" aria-label="Next frame" title="Next frame (period)">
+              <svg class="icon step" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="m5 5 10 7-10 7zM18 5v14" />
+              </svg>
+            </button>
+          </div>
+          <button id="share-frame" class="line-link" aria-label="Copy frame link" title="Copy frame link">
+            <span>Copy frame link</span
+            ><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24">
+              <rect x="8" y="8" width="12" height="13" rx="1.7" />
+              <path d="M5 16H3V3h12v2" />
+            </svg>
+          </button>
+        </div>
+        <p id="player-msg" role="status"></p>
+      </div>
+    </dialog>
+    <dialog id="detail" class="overlay" aria-labelledby="detail-title">
+      <div class="detail-content">
+        <div class="cinema-top">
+          <h2 id="detail-title">Compare frames</h2>
+          <button class="round dismiss" data-close aria-label="Close comparison">
+            <svg class="icon close" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M5 5l14 14M5 19 19 5" />
+            </svg>
+          </button>
+        </div>
+        <div id="large"></div>
+        <div class="detail-tools">
+          <button class="line-link" id="zoom">
+            <svg class="icon detail" aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="10" cy="10" r="6.6" />
+              <path d="m15 15 6.3 6.3M7 10h6M10 7v6" /></svg
+            ><span>See detail</span>
+          </button>
+          <span id="zoom-help">Drag the divider to compare</span>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

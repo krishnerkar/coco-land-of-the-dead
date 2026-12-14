@@ -1,0 +1,53 @@
+El hilo de oro    /    The Golden Thread
+Land of the Dead    /    An independent 90-second short by Krish Nerkar
+
+An independent fan film inspired by Disney and Pixar’s Coco (2017).
+The characters, story and original designs belong to their respective
+owners. There is no official affiliation with Disney or Pixar.
+
+Luz rendered the original 5K master with new geometry, animation
+and lighting. Apple Metal rendered the first 564 frames. Vulkan on
+two NVIDIA RTX GPUs rendered the other 1,596. The picture and sound
+contain no extracted movie frames, dialogue or soundtrack recordings.
+
+Music
+
+The first guitar phrase begins at 00:00.202. Miguel picks out
+the melody on the balcony at 00:18.908. A rest divides it across
+the fading portrait at 00:38.127. The complete first verse begins
+at 00:51.646, as the petal comes to rest in Miguel’s hand. Listen for
+the lone voice at 01:03.686, the return of the picture at 01:07.816
+and the quiet reprise on the bridge at 01:24.403.
+
+“Remember Me” was written by Kristen Anderson-Lopez and Robert Lopez.
+All five passages were performed for this film. The score combines nylon
+guitar, sampled instruments and a synthesized wordless vocal line.
+
+Sound recordings
+
+Crowd recordings from “Free Crowd Cheering Sounds” by Gregor Quendel
+(www.gregorquendel.com)
+https://opengameart.org/content/free-crowd-cheering-sounds
+CC BY 4.0   https://creativecommons.org/licenses/by/4.0/
+Edited, filtered, retimed, layered and mixed in stereo for the short film.
+
+“Applause in a large hall or church” by eXpl0it3r
+https://opengameart.org/content/applause-in-a-large-hall-or-church
+“Sea and river wave sounds” by RandomMind
+https://opengameart.org/content/sea-and-river-wave-sounds
+“25 CC0 bang / firework SFX” by rubberduck
+https://opengameart.org/content/25-cc0-bang-firework-sfx
+These three sound sets were released under CC0. Excerpts were trimmed,
+resampled, filtered, positioned and mixed with procedural effects.
+
+Instrument samples
+
+Meta Open Sound, Nylon Guitar and Piano
+https://github.com/facebookincubator/Meta-open-sound
+Versilian Studios Chamber Orchestra 2 Community Edition, Sam Gossner
+and contributors, including Simon Dalzell / Ivy Audio
+https://github.com/sgossner/VSCO-2-CE
+CC0   https://creativecommons.org/publicdomain/zero/1.0/
+
+The sound licenses concern those recordings only. They do not confer rights
+to the film’s underlying characters, music or designs.

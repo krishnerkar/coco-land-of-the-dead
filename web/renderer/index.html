@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#101011" />
+    <title>Inside Luz — Land of the Dead</title>
+    <meta
+      name="description"
+      content="Engineering notes on the Metal and Vulkan renderer, with camera telemetry, light transport calculations and shot settings for El hilo de oro."
+    />
+    <meta name="author" content="Krish Nerkar" />
+    <link rel="canonical" href="https://coco.krish.sh/renderer/" />
+    <meta property="og:url" content="https://coco.krish.sh/renderer/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Land of the Dead" />
+    <meta property="og:title" content="Inside Luz — Land of the Dead" />
+    <meta
+      property="og:description"
+      content="Engineering notes on the Metal and Vulkan renderer, with camera telemetry, light transport calculations and shot settings for El hilo de oro."
+    />
+    <meta property="og:image" content="https://coco.krish.sh/share/lighting.jpg" />
+    <meta property="og:image:secure_url" content="https://coco.krish.sh/share/lighting.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Miguel and Héctor share a red cable car above a violet city. How I lit the city."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@krishnerkar" />
+    <meta name="twitter:title" content="Inside Luz — Land of the Dead" />
+    <meta
+      name="twitter:description"
+      content="Engineering notes on the Metal and Vulkan renderer, with camera telemetry, light transport calculations and shot settings for El hilo de oro."
+    />
+    <meta name="twitter:image" content="https://coco.krish.sh/share/lighting-x.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="Miguel and Héctor share a red cable car above a violet city. How I lit the city."
+    />
+    <link rel="icon" href="/flower.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-tight.woff2" crossorigin />
+    <link rel="stylesheet" href="/site.css" />
+    <link rel="stylesheet" href="/article.css" />
+    <script src="/article.js" defer></script>
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="stylesheet" href="/renderer/lab.css" />
+    <script defer src="/renderer/lab.js"></script>
+
+    <script src="/film.js" defer></script>
+  </head>
+  <body class="essay renderer" id="top">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="bar">
+      <div class="container">
+        <a href="/" class="brand" aria-label="Land of the Dead homepage"
+          ><svg
+            class="flower"
+            width="32"
+            height="32"
+            aria-hidden="true"
+            fill="currentColor"
+            viewBox="-17 -17 34 34"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              transform="rotate(0)"
+              d="M-.54-4.1C-1.54-7.16-3.1-10.46-3.13-13.12Q-3.12-15.22-1.23-15.1L0-16.3 1.23-15.1Q3.12-15.22 3.13-13.12C3.1-10.46 1.54-7.16.54-4.1Z"
+            />
+            <path
+              transform="rotate(30)"
+              d="M-.54-4.1C-1.54-7.16-3.1-10.46-3.13-13.12Q-3.12-15.22-1.23-15.1L0-16.3 1.23-15.1Q3.12-15.22 3.13-13.12C3.1-10.46 1.54-7.16.54-4.1Z"
+            />
+            <path
+              transform="rotate(60)"
+              d="M-.54-4.1C-1.54-7.16-3.1-10.46-3.13-13.12Q-3.12-15.22-1.23-15.1L0-16.3 1.23-15.1Q3.12-15.22 3.13-13.12C3.1-10.46 1.54-7.16.54-4.1Z"
+            />
+            <path
+              transform="rotate(90)"
+              d="M-.54-4.1C-1.54-7.16-3.1-10.46-3.13-13.12Q-3.12-15.22-1.23-15.1L0-16.3 1.23-15.1Q3.12-15.22 3.13-13.12C3.1-10.46 1.54-7.16.54-4.1Z"
+            />
+            <path
+              transform="rotate(120)"
+              d="M-.54-4.1C-1.54-7.16-3.1-10.46-3.13-13.12Q-3.12-15.22-1.23-15.1L0-16.3 1.23-15.1Q3.12-15.22 3.13-13.12C3.1-10.46 1.54-7.16.54-4.1Z"
+            />
+            <path
+              transform="rotate(150)"
+              d="M-.54-4.1C-1.54-7.16-3.1-10.46-3.13-13.12Q-3.12-15.22-1.23-15.1L0-16.3 1.23-15.1Q3.12-15.22 3.13-13.12C3.1-10.46 1.54-7.16.54-4.1Z"
+            />
+            <path
+              transform="rotate(180)"
+              d="M-.54-4.1C-1.54-7.16-3.1-10.46-3.13-13.12Q-3.12-15.22-1.23-15.1L0-16.3 1.23-15.1Q3.12-15.22 3.13-13.12C3.1-10.46 1.54-7.16.54-4.1Z"
+            />
+            <path
+              transform="rotate(210)"
+              d="M-.54-4.1C-1.54-7.16-3.1-10.46-3.13-13.12Q-3.12-15.22-1.23-15.1L0-16.3 1.23-15.1Q3.12-15.22 3.13-13.12C3.1-10.46 1.54-7.16.54-4.1Z"
+            />
+            <path
+              transform="rotate(240)"
+              d="M-.54-4.1C-1.54-7.16-3.1-10.46-3.13-13.12Q-3.12-15.22-1.23-15.1L0-16.3 1.23-15.1Q3.12-15.22 3.13-13.12C3.1-10.46 1.54-7.16.54-4.1Z"
+            />
+            <path
+              transform="rotate(270)"
+              d="M-.54-4.1C-1.54-7.16-3.1-10.46-3.13-13.12Q-3.12-15.22-1.23-15.1L0-16.3 1.23-15.1Q3.12-15.22 3.13-13.12C3.1-10.46 1.54-7.16.54-4.1Z"
+            />
+            <path
+              transform="rotate(300)"
+              d="M-.54-4.1C-1.54-7.16-3.1-10.46-3.13-13.12Q-3.12-15.22-1.23-15.1L0-16.3 1.23-15.1Q3.12-15.22 3.13-13.12C3.1-10.46 1.54-7.16.54-4.1Z"
+            />
+            <path
+              transform="rotate(330)"
+              d="M-.54-4.1C-1.54-7.16-3.1-10.46-3.13-13.12Q-3.12-15.22-1.23-15.1L0-16.3 1.23-15.1Q3.12-15.22 3.13-13.12C3.1-10.46 1.54-7.16.54-4.1Z"
+            />
+            <circle r="3" /></svg
+          ><span>Land of the Dead</span></a
+        >
+        <nav aria-label="Page">
+          <details class="contents">
+            <summary>
+              Contents
+              <svg class="icon chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" /></svg>
+            </summary>
+            <div class="menu">
+              <a href="#camera"><span>01</span>Camera inspector</a
+              ><a href="#passes"><span>02</span>A frame in Luz</a
+              ><a href="#local"><span>03</span>Lamp selection</a
+              ><a href="#volume"><span>04</span>Indirect light</a
+              ><a href="#air"><span>05</span>Air integration</a
+              ><a href="#ray"><span>06</span>Local ray queries</a
+              ><a href="#grade"><span>07</span>Lens and grade</a
+              ><a href="#edit"><span>08</span>The 5K render</a>
+            </div>
+          </details>
+          <a href="/media/film.mp4" class="line-link" aria-label="Watch film" data-play="film" data-frame="0"
+            ><svg class="icon play" aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                fill="currentColor"
+                stroke="none"
+                d="M5.9 4.08c0-.94 1.04-1.52 1.83-1.02L21 11.02a1.15 1.15 0 0 1 0 1.96L7.73 20.94c-.79.5-1.83-.08-1.83-1.02Z"
+              /></svg
+            ><span>Watch film</span></a
+          ><a
+            class="line-link"
+            href="https://github.com/krishnerkar/coco-land-of-the-dead"
+            rel="noopener"
+            target="_blank"
+            >GitHub<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg
+          ></a>
+        </nav>
+      </div>
+      <div id="progress"></div>
+    </header>
+    <main id="main" class="lab">
+      <article>
+        <header class="headline">
+          <p class="eyebrow">Rendering notes · El hilo de oro</p>
+          <h1>Inside Luz</h1>
+          <p class="lede">
+            The renderer behind 2,160 frames of the Land of the Dead. Start at the cable car, read the camera
+            settings and follow a sample all the way to the display.
+          </p>
+          <div class="links">
+            <a class="line-link" href="/lighting/"
+              >Lighting breakdown<svg class="icon right" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M2.5 12h18m-7.4-7.5 7.5 7.5-7.5 7.5" /></svg></a
+            ><a
+              class="line-link"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/tree/main/luz"
+              rel="noopener"
+              target="_blank"
+              >Source code<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg
+            ></a>
+          </div>
+        </header>
+        <section id="camera" class="engine-section">
+          <span class="number">01</span>
+          <h2>Inspect any frame</h2>
+          <p>
+            Scrub the lens trace or use the arrow keys. The picture comes from the HD movie. The numbers come
+            from the original camera track, evaluated at the center of the shutter interval. Frame 1 is the
+            first image at time zero.
+          </p>
+          <div id="inspector">
+            <div class="lens-frame">
+              <video
+                id="scope"
+                playsinline
+                muted
+                preload="none"
+                width="1920"
+                height="804"
+                src="/media/film.mp4"
+                poster="cable-car.webp"
+                aria-label="Silent film picture for the selected frame"
+              ></video>
+              <span class="lens-id">Frame <output id="chosen">532</output></span>
+            </div>
+            <div class="scope-timing">
+              <button class="prev move" id="minus" aria-label="Previous frame">
+                <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M2.5 12h18m-7.4-7.5 7.5 7.5-7.5 7.5" />
+                </svg>
+              </button>
+              <span id="scope-shot">vuelo</span><span id="frame-tc">00:22:03</span>
+              <button class="move" id="plus" aria-label="Next frame">
+                <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M2.5 12h18m-7.4-7.5 7.5 7.5-7.5 7.5" />
+                </svg>
+              </button>
+            </div>
+            <div class="chart-wrap">
+              <svg
+                id="lens-chart"
+                viewBox="0 0 1000 100"
+                preserveAspectRatio="none"
+                role="img"
+                aria-label="Focal length over the full 90 seconds"
+              >
+                <g id="bounds"></g>
+                <path id="lens-line" />
+                <line id="cursor" x1="246" x2="246" y1="0" y2="100" />
+              </svg>
+              <input type="range" min="1" max="2160" value="532" step="1" aria-label="Film frame" id="scan" />
+            </div>
+            <div class="chart-labels"><span>Lens · 17–81 mm</span><span>01:30</span></div>
+            <dl id="camera-readings">
+              <div>
+                <dt>Lens</dt>
+                <dd>—</dd>
+              </div>
+              <div>
+                <dt>Focus</dt>
+                <dd>—</dd>
+              </div>
+              <div>
+                <dt>Aperture</dt>
+                <dd>—</dd>
+              </div>
+              <div>
+                <dt>Exposure</dt>
+                <dd>—</dd>
+              </div>
+              <div>
+                <dt>Mist</dt>
+                <dd>—</dd>
+              </div>
+              <div>
+                <dt>Bloom</dt>
+                <dd>—</dd>
+              </div>
+              <div>
+                <dt>Shutter</dt>
+                <dd>—</dd>
+              </div>
+              <div>
+                <dt>Samples</dt>
+                <dd>—</dd>
+              </div>
+            </dl>
+            <div class="camera-foot">
+              <p id="location"></p>
+              <a class="line-link" id="inspect-film" href="/?frame=532" data-play="film" data-frame="532"
+                >Watch from here<svg class="icon play" aria-hidden="true" viewBox="0 0 24 24">
+                  <path
+                    fill="currentColor"
+                    stroke="none"
+                    d="M5.9 4.08c0-.94 1.04-1.52 1.83-1.02L21 11.02a1.15 1.15 0 0 1 0 1.96L7.73 20.94c-.79.5-1.83-.08-1.83-1.02Z"
+                  /></svg
+              ></a>
+            </div>
+            <p class="assist" id="scope-status" role="status"></p>
+          </div>
+          <p>
+            The lens uses a 36 mm horizontal sensor. A focal length of 24.96 mm gives a horizontal field of view
+            of roughly 71.6°. The focus distance, aperture and image-space jitter are independent. Exposure,
+            mist and bloom are renderer controls. Exposure is a linear gain.
+          </p>
+          <div class="links sources-link">
+            <a
+              class="line-link"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/mirador/cut/cameras.tsv"
+              rel="noopener"
+              target="_blank"
+              >All 2,160 camera samples<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg></a
+            ><a
+              class="line-link"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/impressions/vuelo.py"
+              rel="noopener"
+              target="_blank"
+              >Flight path<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg></a
+            ><a
+              class="line-link"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/impressions/reel.py"
+              rel="noopener"
+              target="_blank"
+              >Timing<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg
+            ></a>
+          </div>
+        </section>
+        <section id="passes" class="engine-section">
+          <span class="number">02</span>
+          <h2>One shutter sample</h2>
+          <p>
+            Static scene setup allocates the meshes, the spatial index and two light volumes. For each new
+            shutter sample, the camera, animation, visible instances and moving lamps are evaluated again.
+          </p>
+          <ol class="steps">
+            <li>
+              <strong>Rasterize.</strong> Two surface textures and the depth buffer record the visible material,
+              normal and depth. The lighting kernel reconstructs world position from depth and the camera ray.
+            </li>
+            <li>
+              <strong>Integrate air.</strong> A lower-resolution 3D texture holds cumulative radiance and
+              transmission from the camera to each depth slice.
+            </li>
+            <li>
+              <strong>Shade surfaces.</strong> A compute pass gathers lamps, diffuse fill, occlusion, material
+              response and selected ray queries. It composites the air up to the surface.
+            </li>
+            <li>
+              <strong>Draw glass and points.</strong> Transparent layers and bright points read the same air
+              volume, so distant bulbs lose contrast across the valley.
+            </li>
+            <li>
+              <strong>Accumulate.</strong> Update the running mean with a weight of 1 / (j + 1), where j is the
+              zero-based sample number. Run bloom and grading once after the last sample.
+            </li>
+          </ol>
+          <p>
+            Time, lens and pixel samples are intentionally decorrelated. The time indices are stratified and
+            permuted. The lens sequence uses a golden-angle spiral with radius proportional to √u. Radical
+            inverses in bases 2 and 3 jitter the pixel center.
+          </p>
+          <div class="links sources-link">
+            <a
+              class="line-link"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/metal.hpp#L208-L263"
+              rel="noopener"
+              target="_blank"
+              >Metal frame loop<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg></a
+            ><a
+              class="line-link"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/impressions/rtx/sequence.inl"
+              rel="noopener"
+              target="_blank"
+              >Vulkan passes<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg></a
+            ><a
+              class="line-link"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/impressions/project.mm"
+              rel="noopener"
+              target="_blank"
+              >Camera driver<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg
+            ></a>
+          </div>
+        </section>
+        <section id="local" class="engine-section">
+          <span class="number">03</span>
+          <h2>A sparse list of lamps</h2>
+          <p>
+            The base build logged 21,973,953 bulb points and 704,693 fixed lights. Adding the foreground sets
+            brought the fixed-light count to 705,054. The point pass draws bright marks. Only light records
+            enter the spatial index.
+          </p>
+          <p>
+            Fixed lights overlap a 288 × 256 × 88 lattice with 14 m cells. Test each sphere against the cell
+            bounds, count overlaps, prefix-sum the counts and fill a contiguous list of indices. At a surface,
+            two consecutive offsets give the range to walk. In this build 285,982 populated cells held about
+            4.88 million references. The occupied mean was 17.1 and the maximum was 189.
+          </p>
+          <pre class="math" tabindex="0"><code>d² = dot(lightPosition − P, lightPosition − P)
+t  = clamp(1 − d² / radius², 0, 1)
+E  = flux × t² / (1 + k × d²)</code></pre>
+          <p>
+            The quadratic cutoff brings both the contribution and its slope to zero at the radius. A separate
+            view-dependent list ranks animated lamps by visibility, square root of peak flux, radius and
+            distance. It keeps at most 32 and fades contributions near the cutoff.
+          </p>
+          <div class="links sources-link">
+            <a
+              class="line-link"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/space.hpp#L3-L30"
+              rel="noopener"
+              target="_blank"
+              >LightMap<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg></a
+            ><a
+              class="line-link"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L63-L66"
+              rel="noopener"
+              target="_blank"
+              >Falloff<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg></a
+            ><a
+              class="line-link"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/metal.hpp#L172-L206"
+              rel="noopener"
+              target="_blank"
+              >Mobile lights<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg
+            ></a>
+          </div>
+        </section>
+        <section id="volume" class="engine-section">
+          <span class="number">04</span>
+          <h2>Six steps of color transport</h2>
+          <p>
+            The diffuse grid has 384 × 416 × 224 cells at 3 m spacing. Each RGBA16F level-zero texture costs
+            exactly 273 MiB. The propagation pass alternates between two such textures. The retained field also
+            has a mip chain. An RGBA8 volume stores blocker color and fractional occupancy.
+          </p>
+          <p>
+            At injection, nearby lamps contribute to a cell with a material-dependent tint. RGB is capped at 25
+            per channel. At every iteration, each cell reads its own color and its six face neighbors from the
+            previous grid.
+          </p>
+          <pre class="math" tabindex="0"><code>T = mix(1, 0.72 × wall.rgb + 0.07, wall.a)
+C′ = 0.495 × C + 0.505 × T × mean6(C)
+α′ = mix(mix(α, mean6(α), 0.56), wall.a, 0.12)</code></pre>
+          <figure class="lattice">
+            <canvas
+              id="slice"
+              width="840"
+              height="390"
+              role="img"
+              aria-label="Cross section of two colored light sources spreading through a grid and across a partial wall"
+            ></canvas>
+            <div class="lab-controls">
+              <label for="gi-passes">Pass <output id="pass-number">6</output> / 6</label
+              ><input type="range" id="gi-passes" min="0" max="6" step="1" value="6" /><label
+                ><input type="checkbox" id="wall" checked />Wall</label
+              >
+            </div>
+            <figcaption>
+              A slice through a 29 × 13 × 13 test volume with two synthetic sources. The browser computes all
+              six neighbors in 3D. Switch off the wall to see the transmission term at work.
+            </figcaption>
+          </figure>
+          <p>
+            The diagram uses 32-bit floats and compresses intensity for display. Its starting colors stand in
+            for the lamp injection. The film uses half precision for the diffusion step. Six iterations can
+            carry a signal at most six cell boundaries, or 18 m along an axis after injection. The method trades
+            high-frequency visibility for a broad, stable fill.
+          </p>
+          <div class="links sources-link">
+            <a
+              class="line-link"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/space.hpp#L31-L58"
+              rel="noopener"
+              target="_blank"
+              >Blocker grid<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg></a
+            ><a
+              class="line-link"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L84-L106"
+              rel="noopener"
+              target="_blank"
+              >Inject and diffuse<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg></a
+            ><a
+              class="line-link"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/metal.hpp#L101-L120"
+              rel="noopener"
+              target="_blank"
+              >Textures and dispatch<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg
+            ></a>
+          </div>
+        </section>
+        <section id="air" class="engine-section">
+          <span class="number">05</span>
+          <h2>A separate grid for air</h2>
+          <p>
+            At 5120 × 2144 the volume uses floor(width / 6) × floor(height / 6) × 104 samples. That is 853 × 357
+            × 104, about 241.6 MiB in RGBA16F. It lives in camera space, unlike the city’s 3 m grid. The
+            boundary at normalized slice u is z = 1800u³ meters. The first half of the slices cover just 225
+            meters.
+          </p>
+          <pre class="math" tabindex="0"><code>Δs = (zᵢ − zᵢ₋₁) × length(cameraRay)
+A  = exp(−density × Δs)
+L  = L + T × ((1 − A) × tint + emission)
+T  = T × A
+C  = surfaceRGB × T + L</code></pre>
+          <p>
+            Start with L = 0 and T = 1. Store the running pair after each interval. For the extra light term,
+            Luz uses gathered illumination × Δs × 0.0049 × mist gain × (0.44 + 0.72f). The noise factor f is a
+            saturated mix of two drifting samples from a 128³ texture. This empirical term can keep low street
+            light visible through thick mist.
+          </p>
+          <p>
+            The haze switch writes (0, 0, 0, 1) into the air volume. The scattering switch drops only the extra
+            illumination term. They answer different questions about depth loss and color.
+          </p>
+          <div class="links sources-link">
+            <a
+              class="line-link"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L673-L708"
+              rel="noopener"
+              target="_blank"
+              >Depth and density<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg></a
+            ><a
+              class="line-link"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L881-L885"
+              rel="noopener"
+              target="_blank"
+              >Accumulation<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg></a
+            ><a
+              class="line-link"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/switches.py#L30-L49"
+              rel="noopener"
+              target="_blank"
+              >Isolation tests<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg
+            ></a>
+          </div>
+        </section>
+        <section id="ray" class="engine-section">
+          <span class="number">06</span>
+          <h2>Short rays at the camera</h2>
+          <p>
+            The light loop retains the two strongest eligible candidates. Power thresholds of 0.0075 and 0.015
+            gate two stochastic shadow tests. Their contribution fades with
+            <code>1 − smoothstep(104, 220, z)</code>. The ray origin is offset along the normal, using a bias
+            capped at 0.18 m.
+          </p>
+          <p>
+            With tracing at level two, a hemispherical ray can find a nearby surface within 7.8 m. The incoming
+            color is capped per channel and attenuated with distance. Selected glossy materials also trace a
+            perturbed reflection up to 88 m. That term fades at camera depths between 23 and 102 m.
+          </p>
+          <p>
+            The Metal path updates the ray acceleration structure on the first sample of each exposure.
+            Rasterized motion continues throughout the exposure, so rapidly moving geometry and its ray
+            visibility can disagree slightly. This is a hybrid estimate of indirect light.
+          </p>
+          <div class="links sources-link">
+            <a
+              class="line-link"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L1743-L1840"
+              rel="noopener"
+              target="_blank"
+              >Surface shading<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg></a
+            ><a
+              class="line-link"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/rays.hpp"
+              rel="noopener"
+              target="_blank"
+              >Acceleration structures<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg
+            ></a>
+          </div>
+        </section>
+        <section id="grade" class="engine-section">
+          <span class="number">07</span>
+          <h2>The last nine levels</h2>
+          <p>
+            A bright pass weights the peak channel with a smooth transition from 0.115 to 0.84 in linear space.
+            At 5K there are nine downsampled levels. On the way back up, the finer two additions have weight
+            0.93 and the rest 0.84.
+          </p>
+          <pre class="math" tabindex="0"><code>P = 0.71 × sharp + 0.29 × soft + 0.157 × glow × bloom
+P = P × 0.818 × exposure × (1 − 0.165 × dot(q, q))</code></pre>
+          <p>
+            Here q runs from −1 to 1 across the frame on each axis. Four off-center samples supply soft. The red
+            and blue channels use opposite radial offsets. The final pass applies a highlight shoulder, a slight
+            lift in the shadows, saturation, a display power and dither.
+          </p>
+          <div class="links sources-link">
+            <a
+              class="line-link"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L2222-L2274"
+              rel="noopener"
+              target="_blank"
+              >Grade shader<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg></a
+            ><a
+              class="line-link"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/metal.hpp#L228-L241"
+              rel="noopener"
+              target="_blank"
+              >Bloom pyramid<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg
+            ></a>
+          </div>
+        </section>
+        <section id="edit" class="engine-section">
+          <span class="number">08</span>
+          <h2>Twenty segments, eighteen takes</h2>
+          <p>
+            The GPU schedule splits two continuous moves across segment boundaries. The guitar and portrait
+            share take 7. The fireworks and return share take 18. Choose any segment to inspect its middle frame
+            above.
+          </p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Frame ranges and samples">
+            <table>
+              <thead>
+                <tr>
+                  <th>Segment</th>
+                  <th>Take</th>
+                  <th>Frames</th>
+                  <th>Shutter</th>
+                  <th>Samples</th>
+                  <th>Evaluations</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-end="564">
+                  <th scope="row"><a href="#camera" data-goto="282">vuelo</a></th>
+                  <td>01</td>
+                  <td>1–564</td>
+                  <td>52.56°</td>
+                  <td>68</td>
+                  <td>38,352</td>
+                </tr>
+                <tr data-end="612">
+                  <th scope="row"><a href="#camera" data-goto="588">doble</a></th>
+                  <td>02</td>
+                  <td>565–612</td>
+                  <td>95.40°</td>
+                  <td>89</td>
+                  <td>4,272</td>
+                </tr>
+                <tr data-end="732">
+                  <th scope="row"><a href="#camera" data-goto="672">train</a></th>
+                  <td>03</td>
+                  <td>613–732</td>
+                  <td>65.16°</td>
+                  <td>62</td>
+                  <td>7,440</td>
+                </tr>
+                <tr data-end="804">
+                  <th scope="row"><a href="#camera" data-goto="768">crown</a></th>
+                  <td>04</td>
+                  <td>733–804</td>
+                  <td>79.56°</td>
+                  <td>57</td>
+                  <td>4,104</td>
+                </tr>
+                <tr data-end="840">
+                  <th scope="row"><a href="#camera" data-goto="822">party</a></th>
+                  <td>05</td>
+                  <td>805–840</td>
+                  <td>85.68°</td>
+                  <td>61</td>
+                  <td>2,196</td>
+                </tr>
+                <tr data-end="912">
+                  <th scope="row"><a href="#camera" data-goto="876">pool</a></th>
+                  <td>06</td>
+                  <td>841–912</td>
+                  <td>74.88°</td>
+                  <td>57</td>
+                  <td>4,104</td>
+                </tr>
+                <tr data-end="968">
+                  <th scope="row"><a href="#camera" data-goto="940">guitar</a></th>
+                  <td>07</td>
+                  <td>913–968</td>
+                  <td>109.44°</td>
+                  <td>104</td>
+                  <td>5,824</td>
+                </tr>
+                <tr data-end="1076">
+                  <th scope="row"><a href="#camera" data-goto="1022">photo</a></th>
+                  <td>07</td>
+                  <td>969–1076</td>
+                  <td>102.24°</td>
+                  <td>147</td>
+                  <td>15,876</td>
+                </tr>
+                <tr data-end="1140">
+                  <th scope="row"><a href="#camera" data-goto="1108">window</a></th>
+                  <td>08</td>
+                  <td>1077–1140</td>
+                  <td>92.88°</td>
+                  <td>176</td>
+                  <td>11,264</td>
+                </tr>
+                <tr data-end="1177">
+                  <th scope="row"><a href="#camera" data-goto="1159">reunion</a></th>
+                  <td>09</td>
+                  <td>1141–1177</td>
+                  <td>89.64°</td>
+                  <td>76</td>
+                  <td>2,812</td>
+                </tr>
+                <tr data-end="1254">
+                  <th scope="row"><a href="#camera" data-goto="1216">gift</a></th>
+                  <td>10</td>
+                  <td>1178–1254</td>
+                  <td>63.72°</td>
+                  <td>133</td>
+                  <td>10,241</td>
+                </tr>
+                <tr data-end="1302">
+                  <th scope="row"><a href="#camera" data-goto="1278">moon</a></th>
+                  <td>11</td>
+                  <td>1255–1302</td>
+                  <td>47.88°</td>
+                  <td>77</td>
+                  <td>3,696</td>
+                </tr>
+                <tr data-end="1358">
+                  <th scope="row"><a href="#camera" data-goto="1330">wings</a></th>
+                  <td>12</td>
+                  <td>1303–1358</td>
+                  <td>57.60°</td>
+                  <td>68</td>
+                  <td>3,808</td>
+                </tr>
+                <tr data-end="1431">
+                  <th scope="row"><a href="#camera" data-goto="1395">dive</a></th>
+                  <td>13</td>
+                  <td>1359–1431</td>
+                  <td>61.20°</td>
+                  <td>63</td>
+                  <td>4,599</td>
+                </tr>
+                <tr data-end="1524">
+                  <th scope="row"><a href="#camera" data-goto="1478">arena</a></th>
+                  <td>14</td>
+                  <td>1432–1524</td>
+                  <td>87.12°</td>
+                  <td>57</td>
+                  <td>5,301</td>
+                </tr>
+                <tr data-end="1584">
+                  <th scope="row"><a href="#camera" data-goto="1554">singer</a></th>
+                  <td>15</td>
+                  <td>1525–1584</td>
+                  <td>104.40°</td>
+                  <td>66</td>
+                  <td>3,960</td>
+                </tr>
+                <tr data-end="1644">
+                  <th scope="row"><a href="#camera" data-goto="1614">answer</a></th>
+                  <td>16</td>
+                  <td>1585–1644</td>
+                  <td>90.00°</td>
+                  <td>174</td>
+                  <td>10,440</td>
+                </tr>
+                <tr data-end="1776">
+                  <th scope="row"><a href="#camera" data-goto="1710">stars</a></th>
+                  <td>17</td>
+                  <td>1645–1776</td>
+                  <td>94.68°</td>
+                  <td>60</td>
+                  <td>7,920</td>
+                </tr>
+                <tr data-end="1944">
+                  <th scope="row"><a href="#camera" data-goto="1860">skull</a></th>
+                  <td>18</td>
+                  <td>1777–1944</td>
+                  <td>87.84°</td>
+                  <td>60</td>
+                  <td>10,080</td>
+                </tr>
+                <tr data-end="2160">
+                  <th scope="row"><a href="#camera" data-goto="2052">home</a></th>
+                  <td>18</td>
+                  <td>1945–2160</td>
+                  <td>103.32°</td>
+                  <td>61</td>
+                  <td>13,176</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th>Total</th>
+                  <td>18</td>
+                  <td>2,160</td>
+                  <td></td>
+                  <td></td>
+                  <td>169,465</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <p>
+            The first 564 frames ran on an Apple M3 Max via Metal. The next 1,596 ran on two NVIDIA RTX PRO 6000
+            Blackwell GPUs via Vulkan. The Mac exported the procedural geometry once so differences in compilers
+            could not rearrange the city. Small shading and edge differences between the two backends are still
+            possible.
+          </p>
+          <p>
+            The encoder received 16-bit RGBA. The final master is 10-bit HEVC, Rec. 709 at 24 fps. The 20
+            encoded segments were joined without re-encoding their picture. SHA-256 comparisons of decoded
+            frames matched the assembled master to its segments. The HD and 5K movies decode to identical stereo
+            audio.
+          </p>
+          <p>
+            Evaluation counts here are samples per frame multiplied by frame count. They describe the film
+            render only. They exclude tests, stills, failed jobs and the cost of individual ray queries.
+          </p>
+          <div class="links sources-link">
+            <a
+              class="line-link"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/impressions/rtx/freeze.hpp"
+              rel="noopener"
+              target="_blank"
+              >Scene transfer<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg></a
+            ><a
+              class="line-link"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/impressions/rtx/worker.py"
+              rel="noopener"
+              target="_blank"
+              >Vulkan jobs<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg></a
+            ><a
+              class="line-link"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/README.md"
+              rel="noopener"
+              target="_blank"
+              >Run Luz<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg
+            ></a>
+          </div>
+        </section>
+      </article>
+    </main>
+    <footer class="footer container">
+      <div>
+        <p>An independent fan film inspired by Disney and Pixar’s <i>Coco</i> (2017).</p>
+        <p>
+          No affiliation with Disney or Pixar. <a href="/credits/" class="underline">Film and sound credits</a>
+        </p>
+      </div>
+      <div class="footer-links">
+        <a class="line-link" href="https://x.com/krishnerkar" rel="noopener" target="_blank"
+          >Krish Nerkar<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg></a
+        ><a
+          class="line-link"
+          href="https://github.com/krishnerkar/coco-land-of-the-dead"
+          rel="noopener"
+          target="_blank"
+          >GitHub<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg></a
+        ><a href="#top" class="to-top" aria-label="Back to top"
+          ><svg class="icon down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v19M4 13l8 8 8-8" /></svg
+        ></a>
+      </div>
+    </footer>
+    <dialog id="screening" class="overlay" aria-labelledby="screen-title">
+      <div class="cinema">
+        <div class="cinema-top">
+          <h2 id="screen-title">El hilo de oro</h2>
+          <button class="round dismiss" data-close aria-label="Close player">
+            <svg class="icon close" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M5 5l14 14M5 19 19 5" />
+            </svg>
+          </button>
+        </div>
+        <video
+          controls
+          playsinline
+          preload="none"
+          id="player"
+          aria-label="Film player"
+          width="1920"
+          height="804"
+        ></video>
+        <div class="transport">
+          <div class="readout">
+            <output id="counter" aria-label="Film timecode" aria-live="off">00:00:00</output
+            ><span id="take"></span>
+          </div>
+          <div class="stepper">
+            <button id="prev-frame" aria-label="Previous frame" title="Previous frame (comma)">
+              <svg class="icon step" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="m5 5 10 7-10 7zM18 5v14" />
+              </svg></button
+            ><button id="next-frame" aria-label="Next frame" title="Next frame (period)">
+              <svg class="icon step" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="m5 5 10 7-10 7zM18 5v14" />
+              </svg>
+            </button>
+          </div>
+          <button id="share-frame" class="line-link" aria-label="Copy frame link" title="Copy frame link">
+            <span>Copy frame link</span
+            ><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24">
+              <rect x="8" y="8" width="12" height="13" rx="1.7" />
+              <path d="M5 16H3V3h12v2" />
+            </svg>
+          </button>
+        </div>
+        <p id="player-msg" role="status"></p>
+      </div>
+    </dialog>
+    <dialog id="detail" class="overlay" aria-labelledby="detail-title">
+      <div class="detail-content">
+        <div class="cinema-top">
+          <h2 id="detail-title">Compare frames</h2>
+          <button class="round dismiss" data-close aria-label="Close comparison">
+            <svg class="icon close" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M5 5l14 14M5 19 19 5" />
+            </svg>
+          </button>
+        </div>
+        <div id="large"></div>
+        <div class="detail-tools">
+          <button class="line-link" id="zoom">
+            <svg class="icon detail" aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="10" cy="10" r="6.6" />
+              <path d="m15 15 6.3 6.3M7 10h6M10 7v6" /></svg
+            ><span>See detail</span>
+          </button>
+          <span id="zoom-help">Drag the divider to compare</span>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

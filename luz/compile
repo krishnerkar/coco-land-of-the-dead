@@ -1,0 +1,3 @@
+#!/bin/zsh
+set -e
+clang++ -std=c++20 -fobjc-arc -O3 -gline-tables-only -ffast-math -fno-math-errno -Wno-deprecated-declarations -Wno-deprecated-enum-enum-conversion -framework Foundation -framework Metal -framework CoreGraphics -framework ImageIO -framework Cocoa -framework MetalKit -framework AVFoundation -framework CoreVideo -framework CoreMedia -framework QuartzCore "$@"

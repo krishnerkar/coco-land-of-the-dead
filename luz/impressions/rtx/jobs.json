@@ -1,0 +1,443 @@
+{
+  "jobs": {
+    "vuelo_0000": {
+      "name": "vuelo_0000",
+      "scene": "vuelo",
+      "shader": "rushes",
+      "frames": 48,
+      "start": 0,
+      "spp": 68,
+      "timing": "b16ab3fa11ede41a3156a370db6800fac920d303a4b729f6a6975f716128cce0"
+    },
+    "vuelo_0048": {
+      "name": "vuelo_0048",
+      "scene": "vuelo",
+      "shader": "rushes",
+      "frames": 48,
+      "start": 48,
+      "spp": 68,
+      "timing": "a1ad2c273d43a37a1ec5e51e343d18be831ec7fbdccd4d71bb51bccd3ee72cb8"
+    },
+    "vuelo_0096": {
+      "name": "vuelo_0096",
+      "scene": "vuelo",
+      "shader": "rushes",
+      "frames": 48,
+      "start": 96,
+      "spp": 68,
+      "timing": "082a0ee3a962ea8c74c3b6cc0d70f3589decd89995ca01a3b95523061a5d2e5e"
+    },
+    "vuelo_0144": {
+      "name": "vuelo_0144",
+      "scene": "vuelo",
+      "shader": "rushes",
+      "frames": 48,
+      "start": 144,
+      "spp": 68,
+      "timing": "700fa09773918a2ad738f9be3bbbf3d9fed14f6868b10d6a00a798d48cc93766"
+    },
+    "vuelo_0192": {
+      "name": "vuelo_0192",
+      "scene": "vuelo",
+      "shader": "rushes",
+      "frames": 48,
+      "start": 192,
+      "spp": 68,
+      "timing": "b8f1b7966aeb6441cb09aae23e745a17fe0ab6098da8cda0535b47b6eaa88e8c"
+    },
+    "vuelo_0240": {
+      "name": "vuelo_0240",
+      "scene": "vuelo",
+      "shader": "rushes",
+      "frames": 48,
+      "start": 240,
+      "spp": 68,
+      "timing": "d43ab61278be33bfba50b32b20c94bc2c04992e0b9331e0d79240018e69aeee8"
+    },
+    "vuelo_0288": {
+      "name": "vuelo_0288",
+      "scene": "vuelo",
+      "shader": "rushes",
+      "frames": 48,
+      "start": 288,
+      "spp": 68,
+      "timing": "01e9e87e80b38f1aa10e92c53acc3a43962e4f7b08705b4841b566c059162bd3"
+    },
+    "vuelo_0336": {
+      "name": "vuelo_0336",
+      "scene": "vuelo",
+      "shader": "rushes",
+      "frames": 48,
+      "start": 336,
+      "spp": 68,
+      "timing": "8cc04ea0f20a3a289bbe185e241de1515162f6db6f7e5a61d770ed848489bace"
+    },
+    "vuelo_0384": {
+      "name": "vuelo_0384",
+      "scene": "vuelo",
+      "shader": "rushes",
+      "frames": 48,
+      "start": 384,
+      "spp": 68,
+      "timing": "9e1fb641d3eb5f64ae6f6351073f8f16aa4c5ea49179293526751be89daaa24b"
+    },
+    "vuelo_0432": {
+      "name": "vuelo_0432",
+      "scene": "vuelo",
+      "shader": "rushes",
+      "frames": 48,
+      "start": 432,
+      "spp": 68,
+      "timing": "6e08edcb1de310dcd60d8cac4de01bf1ab488a75994881bd8ec5acbd070f4bb5"
+    },
+    "vuelo_0480": {
+      "name": "vuelo_0480",
+      "scene": "vuelo",
+      "shader": "rushes",
+      "frames": 48,
+      "start": 480,
+      "spp": 68,
+      "timing": "3ec1f2898e20be492dadbbed2ff1fe64360d62724eed8c5d0c32e25e5f77879a"
+    },
+    "vuelo_0528": {
+      "name": "vuelo_0528",
+      "scene": "vuelo",
+      "shader": "rushes",
+      "frames": 36,
+      "start": 528,
+      "spp": 68,
+      "timing": "3902488327fa4b35c5c269dc25971535573e0361a315076c46d6262088e69f3b"
+    },
+    "doble": {
+      "name": "doble",
+      "scene": "doble",
+      "shader": "rushes",
+      "frames": 48,
+      "start": 564,
+      "spp": 89,
+      "timing": "64ac4eeba4e3ffd12e9e481f92855875e20a6bda99d180c4677e770bed3065ba"
+    },
+    "train_0000": {
+      "name": "train_0000",
+      "scene": "train",
+      "shader": "rushes",
+      "frames": 48,
+      "start": 612,
+      "spp": 62,
+      "timing": "c961050ec22303529317003943432f77480329551254c7880d93f45100de6103"
+    },
+    "train_0048": {
+      "name": "train_0048",
+      "scene": "train",
+      "shader": "rushes",
+      "frames": 48,
+      "start": 660,
+      "spp": 62,
+      "timing": "e39d4af379c70ed83960c2d99cc1197c31a7c8e36fbb7210991baa164a0b8502"
+    },
+    "train_0096": {
+      "name": "train_0096",
+      "scene": "train",
+      "shader": "rushes",
+      "frames": 24,
+      "start": 708,
+      "spp": 62,
+      "timing": "d59c5774af904c4646c55f0206b259307acc83094f2f375ebbceae12c994acc9"
+    },
+    "crown": {
+      "name": "crown",
+      "scene": "crown",
+      "shader": "rushes",
+      "frames": 72,
+      "start": 732,
+      "spp": 57,
+      "timing": "a81203ecf7721cf96289aceb92570456bbcd0a0677a8a3450640b85601666270"
+    },
+    "party": {
+      "name": "party",
+      "scene": "party",
+      "shader": "rushes",
+      "frames": 36,
+      "start": 804,
+      "spp": 61,
+      "timing": "1a692418612e1466f8924a8b5275c3127223552962e38cf9401abcd82c826687"
+    },
+    "pool": {
+      "name": "pool",
+      "scene": "pool",
+      "shader": "rushes",
+      "frames": 72,
+      "start": 840,
+      "spp": 57,
+      "timing": "9b59d00d4f50917881b56d8b32f830ccf2a55a2a588cafd1cf8174516ea86908"
+    },
+    "guitar": {
+      "name": "guitar",
+      "scene": "guitar",
+      "shader": "table",
+      "frames": 56,
+      "start": 912,
+      "spp": 104,
+      "timing": "d6c4de2be1c653eeda58d09a58bf92e2980036742b5b2ac8a788783ec0aec9b2"
+    },
+    "photo_0000": {
+      "name": "photo_0000",
+      "scene": "photo",
+      "shader": "table",
+      "frames": 48,
+      "start": 968,
+      "spp": 147,
+      "timing": "3d4dc5a74f3d8ca03ca3f4e8ad0f00939719d884baa19e001569d57b986001e6"
+    },
+    "photo_0048": {
+      "name": "photo_0048",
+      "scene": "photo",
+      "shader": "table",
+      "frames": 48,
+      "start": 1016,
+      "spp": 147,
+      "timing": "6a52c13b59d91c805d13f2aaac817fa81fb12f00606537ef3570049306b3540d"
+    },
+    "photo_0096": {
+      "name": "photo_0096",
+      "scene": "photo",
+      "shader": "table",
+      "frames": 12,
+      "start": 1064,
+      "spp": 147,
+      "timing": "280f8e0b9ee784a03477ada35bba5fca20e49aa9100cae5a817f51a64355e09a"
+    },
+    "window": {
+      "name": "window",
+      "scene": "window",
+      "shader": "table",
+      "frames": 64,
+      "start": 1076,
+      "spp": 176,
+      "timing": "0aa4be534bd0b010631f9391231f647fc6209ccd5ccdeaa48a983140ed29cdf2"
+    },
+    "reunion": {
+      "name": "reunion",
+      "scene": "reunion",
+      "shader": "rushes-azul",
+      "frames": 37,
+      "start": 1140,
+      "spp": 76,
+      "timing": "7b43a6cb9d16c69ad93de953f71c0d5c1acd5d3d837be22a64dcc4cf2b930622"
+    },
+    "gift": {
+      "name": "gift",
+      "scene": "gift",
+      "shader": "rushes-azul",
+      "frames": 77,
+      "start": 1177,
+      "spp": 133,
+      "timing": "1b39d95277bbbfca4f27f4610c2aadd5f5268b00605204e517f43dbb84e2c0c2"
+    },
+    "moon": {
+      "name": "moon",
+      "scene": "moon",
+      "shader": "rushes-azul",
+      "frames": 48,
+      "start": 1254,
+      "spp": 77,
+      "timing": "aa8476a019988e50628ddbe76b375f3190645cdaa87ac59a9a6cb2ab05821c19"
+    },
+    "wings": {
+      "name": "wings",
+      "scene": "wings",
+      "shader": "rushes",
+      "frames": 56,
+      "start": 1302,
+      "spp": 68,
+      "timing": "20673a375ffb6ec234d0b29879bcc2eca2fafecc95137a4b0839e445f56e1502"
+    },
+    "dive": {
+      "name": "dive",
+      "scene": "dive",
+      "shader": "rushes",
+      "frames": 73,
+      "start": 1358,
+      "spp": 63,
+      "timing": "19b2225b9ed03beb6cc097142fa1abc516e00a4e762d629eb144f983acbf9b13"
+    },
+    "arena": {
+      "name": "arena",
+      "scene": "arena",
+      "shader": "rushes",
+      "frames": 93,
+      "start": 1431,
+      "spp": 57,
+      "timing": "89b0ea27e9459b7544a3cf290b35606ad4236e1f6b2e8a8b8f42fd42df0fe95e"
+    },
+    "singer": {
+      "name": "singer",
+      "scene": "singer",
+      "shader": "rushes",
+      "frames": 60,
+      "start": 1524,
+      "spp": 66,
+      "timing": "40f3b3897aee6bd749ffba2cba8e606f1e30e476b5a3655c3b6ed96d6d6f3421"
+    },
+    "answer": {
+      "name": "answer",
+      "scene": "answer",
+      "shader": "table",
+      "frames": 60,
+      "start": 1584,
+      "spp": 174,
+      "timing": "0bf705203bc8484456db35c75577a69d8aa581ea0dd73b8262d3eca68eb7b3cd"
+    },
+    "stars_0000": {
+      "name": "stars_0000",
+      "scene": "stars",
+      "shader": "rushes",
+      "frames": 48,
+      "start": 1644,
+      "spp": 60,
+      "timing": "a11c800b7c3bfb6b47fccb37d685fe07426f58396d4ae10650c396776273bd46"
+    },
+    "stars_0048": {
+      "name": "stars_0048",
+      "scene": "stars",
+      "shader": "rushes",
+      "frames": 48,
+      "start": 1692,
+      "spp": 60,
+      "timing": "dffddc3222901ed93a37d004570fa06dc272a6adf1bf4ff881535a32dc69a4a1"
+    },
+    "stars_0096": {
+      "name": "stars_0096",
+      "scene": "stars",
+      "shader": "rushes",
+      "frames": 36,
+      "start": 1740,
+      "spp": 60,
+      "timing": "6739b5c998a24a1e5a2fe81c69702e8a243f548e3ea2c37a8bc121f0d86ca186"
+    },
+    "skull_0000": {
+      "name": "skull_0000",
+      "scene": "skull",
+      "shader": "rushes",
+      "frames": 48,
+      "start": 1776,
+      "spp": 60,
+      "timing": "bb94398d208c73d5fee68ee2bddad8fd9154cd05405246d50aaae62735c654c4"
+    },
+    "skull_0048": {
+      "name": "skull_0048",
+      "scene": "skull",
+      "shader": "rushes",
+      "frames": 48,
+      "start": 1824,
+      "spp": 60,
+      "timing": "da510a2a08260f1efc46f5f5200bc50320e79f8c8c1b6499f710bf5f6ffb532d"
+    },
+    "skull_0096": {
+      "name": "skull_0096",
+      "scene": "skull",
+      "shader": "rushes",
+      "frames": 48,
+      "start": 1872,
+      "spp": 60,
+      "timing": "eed04d3cf7312a60f18ed1a8ad605082c65ea5e940c7366c380b6e54953f37d3"
+    },
+    "skull_0144": {
+      "name": "skull_0144",
+      "scene": "skull",
+      "shader": "rushes",
+      "frames": 24,
+      "start": 1920,
+      "spp": 60,
+      "timing": "f92627fcabe4d528ef7862953f7386c405a5b6621b37690cf19b176b4a41c055"
+    },
+    "home_0000": {
+      "name": "home_0000",
+      "scene": "home",
+      "shader": "rushes",
+      "frames": 48,
+      "start": 1944,
+      "spp": 61,
+      "timing": "4c261e16adf823aad381a83c2228f21677be0a68558a09d2437646e545763e12"
+    },
+    "home_0048": {
+      "name": "home_0048",
+      "scene": "home",
+      "shader": "rushes",
+      "frames": 48,
+      "start": 1992,
+      "spp": 61,
+      "timing": "79ab49aac67f3ef51680ca15e0dedf4d7160b53c89d863121f77eed64f900134"
+    },
+    "home_0096": {
+      "name": "home_0096",
+      "scene": "home",
+      "shader": "rushes",
+      "frames": 48,
+      "start": 2040,
+      "spp": 61,
+      "timing": "d19130db9b4f5adbbd4dfbc84b39756fae31a0f8f7446536f4cabe934f546217"
+    },
+    "home_0144": {
+      "name": "home_0144",
+      "scene": "home",
+      "shader": "rushes",
+      "frames": 48,
+      "start": 2088,
+      "spp": 61,
+      "timing": "6634172a58d6299bda99a93782e9f2d2e41c887b679c8f0bf09afa0ce44a7bd6"
+    },
+    "home_0192": {
+      "name": "home_0192",
+      "scene": "home",
+      "shader": "rushes",
+      "frames": 24,
+      "start": 2136,
+      "spp": 61,
+      "timing": "dfe2a5808e8c42fe9bf9f171e395936c16c6d84504a44a648ab1df9288e18b96"
+    }
+  },
+  "encode": [
+    "-f",
+    "rawvideo",
+    "-pixel_format",
+    "rgba64le",
+    "-video_size",
+    "5120x2144",
+    "-framerate",
+    "24",
+    "-i",
+    "pipe:0",
+    "-an",
+    "-filter_threads",
+    "4",
+    "-vf",
+    "scale=in_range=pc:out_range=tv:out_color_matrix=bt709:flags=lanczos+accurate_rnd+full_chroma_int,format=yuv420p10le,setsar=1",
+    "-c:v",
+    "libx265",
+    "-profile:v",
+    "main10",
+    "-preset",
+    "medium",
+    "-crf",
+    "12.4",
+    "-x265-params",
+    "log-level=error:pools=4:frame-threads=3:rc-lookahead=15:colorprim=1:transfer=1:colormatrix=1:range=limited:open-gop=0:keyint=48:aq-mode=3:aq-strength=0.81:psy-rd=1.48:psy-rdoq=1.19:bframes=4:repeat-headers=0",
+    "-tag:v",
+    "hvc1",
+    "-colorspace:v",
+    "bt709",
+    "-color_primaries:v",
+    "bt709",
+    "-color_trc:v",
+    "bt709",
+    "-color_range:v",
+    "tv",
+    "-video_track_timescale",
+    "12288",
+    "-movflags",
+    "+write_colr+faststart",
+    "-video_track_timescale",
+    "12288"
+  ]
+}

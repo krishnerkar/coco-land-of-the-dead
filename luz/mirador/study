@@ -1,0 +1,32 @@
+#!/bin/zsh
+# Render the studio-light reveal for the first 564 frames. Width 960 for a quick proof.
+set -euo pipefail
+cd "${0:A:h:h}"
+film="${1:-../web/media/film.mp4}"
+width="${2:-960}"
+samples="${3:-5}"
+[[ -r "$film" ]] || { print -u2 "Pass a film file or run python3 ../media.py"; exit 1; }
+[[ "$width" = (960|1920|3840) ]] || { print -u2 "Expected 960, 1920 or 3840."; exit 1; }
+height=$((width*402/960))
+mkdir -p cut.nosync/light
+./compile -Isrc -Iimpressions -mmacosx-version-min=14.0 -O2 -g0 mirador/morning.mm -o cut.nosync/morning
+python3 - <<'PY'
+from pathlib import Path
+from reel import SHOTS, D
+from material import prepare
+p = D / "light"
+clay = Path("mirador/clay.metal").read_text()
+key = "float4 color=float4(value,1);"
+assert clay.count(key)==1
+clay = clay.replace(key, "float4 color=float4(value,firstLight(uv,v.fwd.w/max(1.e-6,d),v));")
+shader = prepare(D/"rushes.metal").read_text()
+(p/"Mirador.metal").write_text(shader+'\n'+Path('mirador/morning.metal').read_text()+'\n'+clay)
+(p/"flight.txt").write_text(SHOTS[0].write())
+PY
+out="cut.nosync/light/study-$width.mp4"
+ffmpeg -loglevel error -i "$film" -an -vf "scale=$width:$height:in_color_matrix=bt709:in_range=tv:out_range=pc:flags=bicubic+accurate_rnd,format=bgra" -frames:v 564 -f rawvideo - | \
+  cut.nosync/morning cut.nosync/light "$width" "$samples" - | \
+  ffmpeg -nostdin -loglevel error -y -f rawvideo -pix_fmt bgra -s "${width}x${height}" -r 24 -i - -i "$film" -t 23.5 -map 0:v -map 1:a -map_metadata 1 \
+    -vf "scale=out_color_matrix=bt709:in_range=pc:out_range=tv,format=yuv420p" -c:v libx264 -crf 16 -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
+    -c:a aac -b:a 288k -movflags +faststart -metadata title="First light" "$out"
+print -r -- "$out"
