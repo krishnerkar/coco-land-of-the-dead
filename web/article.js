@@ -11,7 +11,9 @@
     const length = document.documentElement.scrollHeight - innerHeight;
     const value = length > 0 ? Math.max(0, Math.min(1, scrollY / length)) : 0;
     bar.style.transform = "scaleX(" + value + ")";
-    const current = chapters.findLast((c) => c.section.getBoundingClientRect().top < innerHeight * 0.3);
+    const current = chapters.findLast(
+      (c) => c.section.getClientRects().length && c.section.getBoundingClientRect().top < innerHeight * 0.3,
+    );
     chapters.forEach((c) => {
       if (c === current) c.link.setAttribute("aria-current", "location");
       else c.link.removeAttribute("aria-current");

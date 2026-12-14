@@ -264,29 +264,37 @@ function startLab() {
   );
 }
 
-const notebook = document.getElementById("technical");
-if (notebook) {
+// The page has two reading modes. A link to a section opens its parent mode,
+// so a bookmark from either the film or the PDF also works on a fresh visit.
+const engineering = document.getElementById("engineering");
+if (engineering) {
   let started = false;
-  const openSection = () => {
-    const section = document.getElementById(location.hash.slice(1));
-    if (!section || !notebook.contains(section)) return;
-    notebook.open = true;
-    requestAnimationFrame(() => section.scrollIntoView({ block: "start", behavior: "instant" }));
-  };
-  notebook.addEventListener("toggle", () => {
-    if (notebook.open && !started) {
+  const toggle = document.getElementById("read-technical");
+  function route() {
+    const id = location.hash.slice(1);
+    const anchor = document.getElementById(id);
+    const technical = id === "technical" || engineering.contains(anchor);
+    document.body.classList.toggle("reading-tech", technical);
+    toggle.setAttribute("aria-checked", String(technical));
+    document.querySelector(".to-top").href = technical ? "#technical" : "#top";
+    const fold = anchor?.closest("details.air-tests");
+    if (fold) fold.open = true;
+    if (technical && !started) {
       started = true;
       startLab();
     }
-    if (!notebook.open && location.hash) {
-      const section = document.getElementById(location.hash.slice(1));
-      if (section && notebook.contains(section))
-        history.replaceState(null, "", location.pathname + location.search);
-    }
+    if (anchor)
+      requestAnimationFrame(() => {
+        if (location.hash.slice(1) !== id) return;
+        if (id === "visual" || id === "technical" || id === "top") window.scrollTo(0, 0);
+        else if (anchor.getClientRects().length) anchor.scrollIntoView({ block: "start", behavior: "instant" });
+      });
+  }
+  window.addEventListener("hashchange", route);
+  toggle.addEventListener("click", () => {
+    location.hash = document.body.classList.contains("reading-tech") ? "visual" : "technical";
   });
-  // Open a shared deep link before the browser positions its anchor.
-  window.addEventListener("hashchange", openSection);
-  openSection();
+  route();
 } else {
   startLab();
 }

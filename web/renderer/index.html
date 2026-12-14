@@ -26,7 +26,7 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Miguel and Héctor share a red cable car above a violet city. How I lit the city."
+      content="Miguel and Héctor share a red cable car above a violet city. How the city was lit."
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@krishnerkar" />
@@ -38,7 +38,7 @@
     <meta name="twitter:image" content="https://coco.krish.sh/share/lighting-x.jpg" />
     <meta
       name="twitter:image:alt"
-      content="Miguel and Héctor share a red cable car above a violet city. How I lit the city."
+      content="Miguel and Héctor share a red cable car above a violet city. How the city was lit."
     />
     <link rel="icon" href="/flower.svg" type="image/svg+xml" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-tight.woff2" crossorigin />
@@ -48,6 +48,7 @@
     <meta name="robots" content="noindex,nofollow" />
     <link rel="stylesheet" href="/lab/lab.css" />
     <script defer src="/lab/lab.js"></script>
+    <script defer src="/lab/changes.js"></script>
 
     <script src="/film.js" defer></script>
   </head>
@@ -123,17 +124,18 @@
               <svg class="icon chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" /></svg>
             </summary>
             <div class="menu">
-              <a href="#lens"><span>01</span>Camera inspector</a
-              ><a href="#passes"><span>02</span>A frame in Luz</a
-              ><a href="#local"><span>03</span>Lamp selection</a><a href="#car"><span>04</span>Cable-car rig</a
-              ><a href="#volume"><span>05</span>Indirect light</a
-              ><a href="#air"><span>06</span>Air integration</a
-              ><a href="#ray"><span>07</span>Local ray queries</a
-              ><a href="#light-design"><span>08</span>Flowers, wax and skin</a
-              ><a href="#bursts"><span>09</span>Fireworks</a
-              ><a href="#grade"><span>10</span>Optics and grading</a
-              ><a href="#edit"><span>11</span>5K and delivery</a
-              ><a href="#experiments"><span>12</span>Repeat the tests</a>
+              <a href="#luz"><span>01</span>Why build Luz?</a><a href="#lens"><span>02</span>Camera inspector</a
+              ><a href="#passes"><span>03</span>A frame in Luz</a
+              ><a href="#local"><span>04</span>Lamp selection</a><a href="#car"><span>05</span>Cable-car rig</a
+              ><a href="#volume"><span>06</span>Indirect light</a
+              ><a href="#air"><span>07</span>Air integration</a
+              ><a href="#ray"><span>08</span>Local ray queries</a
+              ><a href="#light-design"><span>09</span>Flowers, wax and skin</a
+              ><a href="#bursts"><span>10</span>Fireworks</a
+              ><a href="#grade"><span>11</span>Optics and grading</a
+              ><a href="#edit"><span>12</span>5K and delivery</a
+              ><a href="#measure"><span>13</span>Pixel differences</a
+              ><a href="#experiments"><span>14</span>Repeat the tests</a>
             </div>
           </details>
           <a href="/media/film.mp4" class="line-link" aria-label="Watch film" data-play="film" data-frame="0"
@@ -161,10 +163,7 @@
         <header class="headline">
           <p class="eyebrow">Rendering notes · El hilo de oro</p>
           <h1>Inside Luz</h1>
-          <p class="lede">
-            The renderer behind 2,160 frames of the Land of the Dead. Start at the cable car, read the camera
-            settings and follow a sample all the way to the display.
-          </p>
+          <p class="lede">A custom renderer written for the 2,160 frames of <i>El hilo de oro</i>.</p>
           <div class="links">
             <a class="line-link" href="/lighting/"
               >Lighting breakdown<svg class="icon right" aria-hidden="true" viewBox="0 0 24 24">
@@ -187,22 +186,72 @@
           </div>
         </header>
         <nav class="engine-index" aria-label="Technical sections">
-          <a href="#lens"><span>01</span>Camera inspector</a><a href="#passes"><span>02</span>A frame in Luz</a
-          ><a href="#local"><span>03</span>Lamp selection</a><a href="#car"><span>04</span>Cable-car rig</a
-          ><a href="#volume"><span>05</span>Indirect light</a><a href="#air"><span>06</span>Air integration</a
-          ><a href="#ray"><span>07</span>Local ray queries</a
-          ><a href="#light-design"><span>08</span>Flowers, wax and skin</a
-          ><a href="#bursts"><span>09</span>Fireworks</a><a href="#grade"><span>10</span>Optics and grading</a
-          ><a href="#edit"><span>11</span>5K and delivery</a
-          ><a href="#experiments"><span>12</span>Repeat the tests</a>
+          <a href="#luz"><span>01</span>Why build Luz?</a><a href="#lens"><span>02</span>Camera inspector</a
+          ><a href="#passes"><span>03</span>A frame in Luz</a><a href="#local"><span>04</span>Lamp selection</a
+          ><a href="#car"><span>05</span>Cable-car rig</a><a href="#volume"><span>06</span>Indirect light</a
+          ><a href="#air"><span>07</span>Air integration</a><a href="#ray"><span>08</span>Local ray queries</a
+          ><a href="#light-design"><span>09</span>Flowers, wax and skin</a
+          ><a href="#bursts"><span>10</span>Fireworks</a><a href="#grade"><span>11</span>Optics and grading</a
+          ><a href="#edit"><span>12</span>5K and delivery</a
+          ><a href="#measure"><span>13</span>Pixel differences</a
+          ><a href="#experiments"><span>14</span>Repeat the tests</a>
         </nav>
-        <section id="lens" class="engine-section">
+        <section id="luz" class="engine-section">
           <span class="number">01</span>
+          <h2>Why build a renderer?</h2>
+          <p>
+            The opening shot pulls focus from 224 meters to less than seven. Across the valley, a bulb barely
+            covers a pixel. At the cable car, the lamp above the door has to light a face and cast shadows on
+            the rail.
+          </p>
+          <p>
+            Luz can budget for those two distances separately. It draws millions of distant bulbs as points. For
+            each visible surface, a spatial index narrows the list of lamps to an average of 17.1 per occupied
+            cell. Only the strongest two candidates can trigger shadow rays.
+          </p>
+          <p>
+            C++ places 137,376 homes across 144 tower groups. The
+            <a class="underline" href="/#frames">Blender project</a> holds the editable city, animation and 18
+            cameras. Luz handles visibility, shading, motion blur and the final grade.
+          </p>
+          <div class="links sources-link">
+            <a
+              class="line-link"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/mundo.hpp"
+              rel="noopener"
+              target="_blank"
+              >City generator<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg></a
+            ><a
+              class="line-link"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/metal.hpp"
+              rel="noopener"
+              target="_blank"
+              >Metal renderer<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg></a
+            ><a
+              class="line-link"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/impressions/rtx/vulkan.hpp"
+              rel="noopener"
+              target="_blank"
+              >Vulkan renderer<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg></a
+            ><a
+              class="line-link"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal"
+              rel="noopener"
+              target="_blank"
+              >Shaders<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg
+            ></a>
+          </div>
+        </section>
+        <section id="lens" class="engine-section">
+          <span class="number">02</span>
           <h2>Inspect any frame</h2>
           <p>
-            Scrub the lens trace or use the arrow keys. The picture comes from the HD movie. The numbers come
-            from the original camera track, evaluated at the center of the shutter interval. Frame 1 is the
-            first image at time zero.
+            The graph follows focal length over 90 seconds. Scrub to match an HD frame to the camera settings at
+            the center of its exposure.
           </p>
           <div id="inspector">
             <div class="lens-frame">
@@ -335,7 +384,7 @@
           </div>
         </section>
         <section id="passes" class="engine-section">
-          <span class="number">02</span>
+          <span class="number">03</span>
           <h2>One shutter sample</h2>
           <p>
             Static scene setup allocates the meshes, the spatial index and two light volumes. For each new
@@ -394,12 +443,12 @@
           </div>
         </section>
         <section id="local" class="engine-section">
-          <span class="number">03</span>
+          <span class="number">04</span>
           <h2>A sparse list of lamps</h2>
           <p>
-            The base build logged 21,973,953 bulb points and 704,693 fixed lights. Adding the foreground sets
-            brought the fixed-light count to 705,054. The point pass draws bright marks. Only light records
-            enter the spatial index.
+            At full detail the city contains 21,973,953 luminous points. The count includes points outside the
+            camera view and behind walls. Separately, 704,693 fixed lamps illuminate the city. Foreground sets
+            bring that to 705,054. Only lamps enter the spatial index.
           </p>
           <p>
             Fixed lights overlap a 288 × 256 × 88 lattice with 14 m cells. Test each sphere against the cell
@@ -417,6 +466,13 @@ E  = flux × t² / (1 + k × d²)</code></pre>
           </p>
           <div class="links sources-link">
             <a
+              class="line-link"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/form.hpp#L266-L279"
+              rel="noopener"
+              target="_blank"
+              >Scene counts<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg></a
+            ><a
               class="line-link"
               href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/space.hpp#L3-L30"
               rel="noopener"
@@ -441,12 +497,12 @@ E  = flux × t² / (1 + k × d²)</code></pre>
           </div>
         </section>
         <section id="car" class="engine-section">
-          <span class="number">04</span>
+          <span class="number">05</span>
           <h2>The six lamps on the balcony</h2>
           <p>
-            Frame 532 has a useful trap. The bright fixture above the blue door has three separate jobs. A piece
-            of opal geometry gives it a shape. A bright point gives it a core at a distance. A turquoise lamp,
-            displaced a little from the fixture, puts light on the passengers.
+            The fixture above the door in frame 532 has three parts. An opal shade gives it shape. A bright
+            point keeps it visible from across the valley. A turquoise lamp below the shade lights the
+            passengers.
           </p>
           <figure class="lab-photo">
             <a
@@ -548,8 +604,7 @@ E  = flux × t² / (1 + k × d²)</code></pre>
           <p>
             Most opaque surfaces in this pass start with a slightly wrapped cosine,
             <code>clamp((N·L + 0.125) × 0.89, 0, 1)</code>. The wrap admits a little energy near the terminator,
-            the line where a surface turns away from a lamp. The material and visibility terms still have the
-            last word.
+            the line where a surface turns away from a lamp. Material and shadow terms then scale that light.
           </p>
           <div class="links sources-link">
             <a
@@ -577,7 +632,7 @@ E  = flux × t² / (1 + k × d²)</code></pre>
           </div>
         </section>
         <section id="volume" class="engine-section">
-          <span class="number">05</span>
+          <span class="number">06</span>
           <h2>Six steps of color transport</h2>
           <p>
             The diffuse grid has 384 × 416 × 224 cells at 3 m spacing. Each RGBA16F level-zero texture costs
@@ -652,13 +707,12 @@ C′ = 0.495 × C + 0.505 × T × mean6(C)
           </div>
         </section>
         <section id="air" class="engine-section">
-          <span class="number">06</span>
+          <span class="number">07</span>
           <h2>A separate grid for air</h2>
           <p>
             At 5120 × 2144 the volume uses floor(width / 6) × floor(height / 6) × 104 samples. That is 853 × 357
             × 104, about 241.6 MiB in RGBA16F. It lives in camera space, unlike the city’s 3 m grid. The
-            boundary at normalized slice u is z = 1800u³ meters. The first half of the slices cover just 225
-            meters.
+            boundary at normalized slice u is z = 1800u³ meters. The first 52 slices cover 225 meters.
           </p>
           <pre class="math" tabindex="0"><code>Δs = (zᵢ − zᵢ₋₁) × length(cameraRay)
 A  = exp(−density × Δs)
@@ -701,8 +755,8 @@ C  = surfaceRGB × T + L</code></pre>
           </div>
         </section>
         <section id="ray" class="engine-section">
-          <span class="number">07</span>
-          <h2>Short rays at the camera</h2>
+          <span class="number">08</span>
+          <h2>Shadows and reflections</h2>
           <p>
             The light loop retains the two strongest eligible candidates. Power thresholds of 0.0075 and 0.015
             gate two stochastic shadow tests. Their contribution fades with
@@ -738,17 +792,17 @@ C  = surfaceRGB × T + L</code></pre>
           </div>
         </section>
         <section id="light-design" class="engine-section">
-          <span class="number">08</span>
+          <span class="number">09</span>
           <h2>Lighting within arm’s reach</h2>
           <p>
-            Three meters works well as a sampling interval for a neighborhood. It also puts a whole face, a hand
-            and the edge of a petal in the same cell. The close-ups need lighting at the scale of the object.
+            A face, a hand and a petal can all sit inside one three-meter cell. The close-ups use separate
+            lighting models for each material.
           </p>
           <h3>The marigold bridge</h3>
           <p>
-            The deck follows a sinusoidal arch. I evaluate its height directly beneath each shaded point, then
-            add an amber term multiplied by the material color. Inside the strip, the full effect starts fading
-            21 cm above the deck and reaches zero at 3.06 m. Nᶻ is the upward component of the surface normal.
+            Luz samples the sinusoidal deck height beneath each point and multiplies the amber fill by the
+            surface color. Inside the strip, the full effect starts fading 21 cm above the deck and reaches zero
+            at 3.06 m. Nᶻ is the upward component of the surface normal.
           </p>
           <pre class="math" tabindex="0"><code>h = P.z − deckHeight(P.y)
 w = 1 − smoothstep(0.21, 3.06, h)
@@ -808,8 +862,7 @@ lip  = (0.610, 0.378, 0.180) × exp(−a × (88, 96, 111))</code></pre>
           <p>
             The cenote uses a cool light restricted to four material IDs near Miguel’s face. The effect fades
             from 35.9 to 62 cm around its center. A contour term grows as the view becomes tangent, and a
-            separate highlight follows the hair. I apply the result before composing the air so the silhouette
-            still recedes with the rest of the shot.
+            separate highlight follows the hair. The shader applies this light before the haze.
           </p>
           <div class="links sources-link">
             <a
@@ -837,12 +890,11 @@ lip  = (0.610, 0.378, 0.180) × exp(−a × (88, 96, 111))</code></pre>
           </div>
         </section>
         <section id="bursts" class="engine-section">
-          <span class="number">09</span>
-          <h2>One burst, three responses</h2>
+          <span class="number">10</span>
+          <h2>Fireworks over the arena</h2>
           <p>
-            Follow the event from particle motion to the city. The visible sparks form the drawing in the sky. A
-            second pass injects a hot center and an expanding shell into the air. A third evaluates the flash
-            against each visible surface. The two illumination paths share a position, radius, color and age.
+            Each burst has a position, radius, color and age. Those four values drive the visible particles, the
+            expanding shell of light in the air and the flash on the buildings.
           </p>
           <figure class="lab-photo">
             <a
@@ -891,8 +943,7 @@ roof  = (15.8 × exp(−5.5 × t) + 3.662 × exp(−1.28 × t))
           </p>
           <p>
             The audio comparison moves the first impact forward by 11,040 samples at 48 kHz. That is 5.52
-            picture frames. I kept the delay in the cut so a viewer can feel the space between the camera and
-            the arena.
+            picture frames. The film keeps the full 230 ms delay.
           </p>
           <div class="links sources-link">
             <a
@@ -920,8 +971,8 @@ roof  = (15.8 × exp(−5.5 × t) + 3.662 × exp(−1.28 × t))
           </div>
         </section>
         <section id="grade" class="engine-section">
-          <span class="number">10</span>
-          <h2>The last nine levels</h2>
+          <span class="number">11</span>
+          <h2>Bloom and color grading</h2>
           <p>
             A bright pass weights the peak channel with a smooth transition from 0.115 to 0.84 in linear space.
             At 5K there are nine downsampled levels. On the way back up, the finer two additions have weight
@@ -966,7 +1017,7 @@ y = y + (0.0034, 0.0027, 0.0060) × (1 − y)</code></pre>
           </div>
         </section>
         <section id="edit" class="engine-section">
-          <span class="number">11</span>
+          <span class="number">12</span>
           <h2>Twenty segments, eighteen takes</h2>
           <p>
             Two continuous camera moves span more than one render segment. The guitar and portrait share take 7.
@@ -1199,8 +1250,107 @@ y = y + (0.0034, 0.0027, 0.0060) × (1 − y)</code></pre>
             ></a>
           </div>
         </section>
+        <section id="measure" class="engine-section">
+          <span class="number">13</span>
+          <h2>Which pixels changed?</h2>
+          <p>
+            Ten frames, 44 renders and 34 pairs. In each pair, the test changes one setting or material variant.
+            The map highlights the pixels that change most.
+          </p>
+          <figure class="bench" aria-label="Measurements from the original lighting tests">
+            <div class="selectors">
+              <label
+                >Frame<select id="pick-frame" disabled>
+                  <option>532 · Cable car</option>
+                </select></label
+              >
+              <label
+                >Test<select id="pick-effect" disabled>
+                  <option>Direct lamps</option>
+                </select></label
+              >
+            </div>
+            <div class="change-pane" id="change-pane" aria-busy="true">
+              <img
+                id="comparison-back"
+                src="/studies/base-532-1280.webp"
+                width="1280"
+                height="536"
+                alt="A view of the blue door on the cable car."
+                loading="lazy"
+              />
+              <canvas
+                id="difference"
+                width="2560"
+                height="1072"
+                role="img"
+                aria-label="Pixels changed by the direct lights."
+              ></canvas>
+              <div id="computing" role="status">Loading the comparison…</div>
+            </div>
+            <div class="modes" role="group" aria-label="Render view">
+              <button type="button" data-mode="test" aria-pressed="false">Test</button>
+              <button type="button" data-mode="control" aria-pressed="false">Reference</button>
+              <button type="button" data-mode="delta" aria-pressed="true">Difference</button>
+            </div>
+            <div class="metric">
+              <label for="cutoff">Minimum change <output for="cutoff" id="minimum">8 / 255</output></label>
+              <input id="cutoff" type="range" min="1" max="255" step="1" value="8" />
+              <span id="result" role="status"
+                ><strong id="pixel-share"></strong><span id="pixel-total"></span
+              ></span>
+            </div>
+            <figcaption>
+              <span id="variant-note"></span>
+              <span id="map-key"
+                >Amber marks the pixels that reach the threshold. Larger changes appear lighter.</span
+              >
+              <span class="links"
+                ><a class="line-link" id="share-pair" href="?pair=direct-532#measure"
+                  >Link to this comparison
+                  <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M2.5 12h18m-7.4-7.5 7.5 7.5-7.5 7.5" /></svg
+                ></a>
+                <a
+                  class="line-link"
+                  id="pair-movie"
+                  href="/?frame=532"
+                  data-play="film"
+                  data-pause
+                  data-frame="532"
+                  >View frame 532
+                  <svg class="icon expand" aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M3.5 9V3.5H9m6 0h5.5V9m0 6v5.5H15m-6 0H3.5V15" /></svg></a
+              ></span>
+            </figcaption>
+          </figure>
+          <p>
+            For each pixel, the map stores the largest absolute change across red, green and blue. The
+            calculation uses the original 8-bit PNGs, before web compression.
+          </p>
+          <pre class="math" tabindex="0"><code>D = max(|R₁ − R₀|, |G₁ − G₀|, |B₁ − B₀|)
+share(t) = count(D ≥ t) / (2560 × 1072)</code></pre>
+          <p>
+            Bloom spreads changes beyond their source. Sampling and rounding affect the lowest values. The
+            percentage describes the final image, including those effects.
+          </p>
+          <div class="links sources-link">
+            <a
+              class="line-link"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/measure.py"
+              rel="noopener"
+              target="_blank"
+              >Measurement code<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg></a
+            ><a href="/lab/changes/index.json" download="Luz_measurements.json" class="line-link"
+              >All 34 histograms
+              <svg class="icon download" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M12 2v13m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+            ></a>
+          </div>
+        </section>
         <section id="experiments" class="engine-section">
-          <span class="number">12</span>
+          <span class="number">14</span>
           <h2>Repeat the lighting tests</h2>
           <p>
             Start with the cable car. Build Luz on a compatible Apple silicon Mac and render the four variants
@@ -1231,13 +1381,19 @@ y = y + (0.0034, 0.0027, 0.0060) × (1 − y)</code></pre>
           </ol>
           <p>
             Compare the same patch of the door in each image. These tests show the result of changing a switch.
-            The differences between the finished images cannot be added to reconstruct the frame, because the
-            tone curve, bloom threshold and visibility terms are nonlinear.
+            The tone curve, bloom threshold and shadow tests are nonlinear, so adding the difference maps cannot
+            reconstruct a frame.
           </p>
           <p>
-            There are 44 renders in the complete test set. The 15 interactive comparisons in the lighting guide
-            reuse controls at matching frames. The candle and face studies switch whole material variants, so
-            those two pairs include several related changes at once.
+            For all 44 single-test exposures, run <code>./make-film tests</code>. Then run
+            <code>python3 measure.py</code> to rebuild the difference maps. The candle and face pairs switch
+            whole material variants.
+          </p>
+          <p>
+            For the <a class="underline" href="/lighting/#relight">interactive controls</a>,
+            <code>./make-film relight</code> renders all 32 combinations of five switches at frames 161, 221,
+            439 and 532. Each image uses 68 shutter samples. The browser retrieves a finished render, so
+            disabling a bulb changes its halo too.
           </p>
           <div class="links sources-link">
             <a
@@ -1246,6 +1402,13 @@ y = y + (0.0034, 0.0027, 0.0060) × (1 − y)</code></pre>
               rel="noopener"
               target="_blank"
               >Build instructions<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg></a
+            ><a
+              class="line-link"
+              href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/relight.py"
+              rel="noopener"
+              target="_blank"
+              >Lighting combinations<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
                 <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg></a
             ><a
               class="line-link"
@@ -1269,20 +1432,11 @@ y = y + (0.0034, 0.0027, 0.0060) × (1 − y)</code></pre>
     <footer class="footer container">
       <div>
         <p>An independent fan film inspired by Disney and Pixar’s <i>Coco</i> (2017).</p>
-        <p>
-          No affiliation with Disney or Pixar. <a href="/credits/" class="underline">Film and sound credits</a>
-        </p>
+        <p><a href="/credits/" class="underline">Credits</a></p>
       </div>
       <div class="footer-links">
         <a class="line-link" href="https://x.com/krishnerkar" rel="noopener" target="_blank"
           >Krish Nerkar<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg></a
-        ><a
-          class="line-link"
-          href="https://github.com/krishnerkar/coco-land-of-the-dead"
-          rel="noopener"
-          target="_blank"
-          >GitHub<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
             <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg></a
         ><a href="#top" class="to-top" aria-label="Back to top"
           ><svg class="icon down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v19M4 13l8 8 8-8" /></svg

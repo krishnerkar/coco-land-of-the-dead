@@ -15,13 +15,14 @@ build_camera() {
 }
 case "$task" in
   build) build_camera ;;
-  frame|tests|scout|render)
+  frame|tests|relight|scout|render)
     if [[ ! -x cut.nosync/project ]] || [[ -n "$(find src impressions -type f \( -name '*.hpp' -o -name '*.inc' -o -name '*.mm' \) -newer cut.nosync/project -print -quit)" ]]; then
         build_camera
     fi
     case "$task" in
        render) python3 negative.py "$@" ;;
        frame) python3 frame.py "$@" ;;
+       relight) python3 relight.py "$@" ;;
        tests) python3 switches.py "$@" ;;
        scout) python3 impressions/reel.py "$@" ;;
     esac ;;
@@ -36,6 +37,6 @@ p = Path("impressions")
 workbench(p)
 cenote(p / "rushes.metal")' ;;
   *)
-    print 'Commands: build, frame NUMBER, render SHOT, tests [CASE...], scout [SHOT...], cameras, shaders, study, player'
+    print 'Commands: build, frame NUMBER, render SHOT, tests [CASE...], relight, scout [SHOT...], cameras, shaders, study, player'
     [[ "$task" == help ]] ;;
 esac

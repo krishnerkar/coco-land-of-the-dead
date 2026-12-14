@@ -1418,3 +1418,16 @@ body:has(dialog[open]) {
     scroll-behavior: auto !important;
   }
 }
+
+.home .feature {
+  border-top: 0;
+}
+.home .feature h2 {
+  font-size: clamp(43px, 4.8vw, 80px);
+  text-wrap: balance;
+}
+@media (max-width: 860px) {
+  .home .feature h2 {
+    font-size: clamp(39px, 7.8vw, 54px);
+  }
+}

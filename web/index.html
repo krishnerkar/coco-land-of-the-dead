@@ -166,40 +166,46 @@
       </div>
     </header>
     <main id="film" class="container">
-      <section class="lead">
-        <h2>El hilo de oro<span>The Golden Thread</span></h2>
+      <section class="feature unit" id="lighting">
         <div>
+          <h2>How the city <br />was lit</h2>
           <p>
-            Miguel and Héctor share a cable car high above the city. When we see them again in a photograph, one
-            of them is fading.
+            The opening shot crosses a city of 137,376 homes in 23½ seconds. See how the lights change the view.
           </p>
-          <p>
-            I wanted to fly through the Land of the Dead from <i>Coco</i>. I built the city in 3D and wrote a
-            renderer called Luz to light it. The first 23½ seconds are one continuous camera move, from the
-            flowers under Miguel’s feet to the guitar in his hands.
-          </p>
-          <div class="links">
-            <a
-              class="line-link"
-              href="https://github.com/krishnerkar/coco-land-of-the-dead/releases/download/v1.0.0/El_hilo_de_oro_5K.mp4"
-              >Download 5K<svg class="icon download" aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M12 2v13m-5-5 5 5 5-5M4 16v4h16v-4" /></svg></a
-            ><a
-              class="line-link"
-              href="https://github.com/krishnerkar/coco-land-of-the-dead/releases/download/v1.0.0/El_hilo_de_oro_Blender.zip"
-              >Blender project<svg class="icon download" aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M12 2v13m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
-            ></a>
-          </div>
+          <a class="line-link" href="/lighting/"
+            >Explore the lighting<svg class="icon right" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M2.5 12h18m-7.4-7.5 7.5 7.5-7.5 7.5" /></svg
+          ></a>
         </div>
+        <a
+          class="reel"
+          href="/media/first-light.mp4"
+          data-play="study"
+          aria-label="Watch First light, a 23.5-second lighting study"
+        >
+          <img
+            loading="lazy"
+            decoding="async"
+            width="1920"
+            height="804"
+            src="/media/first-light.webp"
+            alt="The same viaduct with its yellow lamps on the left and the gray model on the right."
+          />
+          <span class="disc"
+            ><svg class="icon play" aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                fill="currentColor"
+                stroke="none"
+                d="M5.9 4.08c0-.94 1.04-1.52 1.83-1.02L21 11.02a1.15 1.15 0 0 1 0 1.96L7.73 20.94c-.79.5-1.83-.08-1.83-1.02Z"
+              /></svg
+          ></span>
+          <span class="study-title">First light</span><span class="length">23.5 s</span>
+        </a>
       </section>
       <section class="gallery unit" id="frames" aria-labelledby="gallery-title">
         <div class="section-intro">
           <h2 id="gallery-title">Inside Blender</h2>
-          <p>
-            Drag the line to compare the model with the finished shot. Choose a frame below to move through the
-            film.
-          </p>
+          <p>Drag to compare the editable Blender scene with the final frame from Luz.</p>
         </div>
         <div class="exhibit" data-collection="plates" data-index="2">
           <script type="application/json" class="choices">
@@ -656,60 +662,17 @@
           </div>
         </div>
         <div class="shot-note">
-          <p>
-            Each pair shares a lens, pose and moment in the film. The stills use a shorter shutter to hold fine
-            detail.
-          </p>
+          <p>The Blender project includes the animated city, all 18 cameras and the stereo mix.</p>
           <a
             class="line-link"
-            href="https://github.com/krishnerkar/coco-land-of-the-dead/releases/download/v1.0.0/El_hilo_de_oro_Stills.zip"
-            >5K stills and Blender views<svg class="icon download" aria-hidden="true" viewBox="0 0 24 24">
+            href="https://github.com/krishnerkar/coco-land-of-the-dead/releases/download/v1.0.0/El_hilo_de_oro_Blender.zip"
+            >Download the Blender project<svg class="icon download" aria-hidden="true" viewBox="0 0 24 24">
               <path d="M12 2v13m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
           ></a>
         </div>
       </section>
-      <section class="feature unit" id="lighting">
-        <div>
-          <h2>How I lit <br />the city</h2>
-          <p>
-            What makes a bridge look a mile away? Turn off the haze, the lamps and the glow, one at a time, to
-            see what each adds to the picture.
-          </p>
-          <a class="line-link" href="/lighting/"
-            >Read the lighting breakdown<svg class="icon right" aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M2.5 12h18m-7.4-7.5 7.5 7.5-7.5 7.5" /></svg
-          ></a>
-        </div>
-        <a
-          class="reel"
-          href="/media/first-light.mp4"
-          data-play="study"
-          aria-label="Watch First light, a 23.5-second lighting study"
-        >
-          <img
-            loading="lazy"
-            decoding="async"
-            width="1920"
-            height="804"
-            src="/media/first-light.webp"
-            alt="The same viaduct with its yellow lamps on the left and the gray model on the right."
-          />
-          <span class="disc"
-            ><svg class="icon play" aria-hidden="true" viewBox="0 0 24 24">
-              <path
-                fill="currentColor"
-                stroke="none"
-                d="M5.9 4.08c0-.94 1.04-1.52 1.83-1.02L21 11.02a1.15 1.15 0 0 1 0 1.96L7.73 20.94c-.79.5-1.83-.08-1.83-1.02Z"
-              /></svg
-          ></span>
-          <span class="study-title">First light</span><span class="length">00:24</span>
-        </a>
-      </section>
       <section id="wallpapers" class="unit">
-        <div class="section-intro">
-          <h2>Wallpapers</h2>
-          <p>I moved the camera for each phone version so you can see above the rooftops.</p>
-        </div>
+        <div class="section-intro"><h2>Wallpapers</h2></div>
         <div class="walls">
           <figure>
             <a
@@ -827,13 +790,22 @@
               <path d="M12 2v13m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
           ></a>
           <a
+            href="https://github.com/krishnerkar/coco-land-of-the-dead/releases/download/v1.0.0/El_hilo_de_oro_Stills.zip"
+            ><span>Stills and Blender views</span><span>16 pairs · 5K stills</span
+            ><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M12 2v13m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+          ></a>
+          <a
             href="https://github.com/krishnerkar/coco-land-of-the-dead/releases/download/v1.0.0/El_hilo_de_oro_Score.flac"
             ><span>Score</span><span>Stereo · FLAC</span
             ><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24">
               <path d="M12 2v13m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
           ></a>
-          <a href="https://github.com/krishnerkar/coco-land-of-the-dead" rel="noopener" target="_blank"
-            ><span>Source code</span><span>Renderer and film viewer</span
+          <a
+            href="https://github.com/krishnerkar/coco-land-of-the-dead/tree/main/luz"
+            rel="noopener"
+            target="_blank"
+            ><span>Luz renderer</span><span>Source code</span
             ><svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
               <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg
           ></a>
@@ -843,20 +815,11 @@
     <footer class="footer container">
       <div>
         <p>An independent fan film inspired by Disney and Pixar’s <i>Coco</i> (2017).</p>
-        <p>
-          No affiliation with Disney or Pixar. <a href="/credits/" class="underline">Film and sound credits</a>
-        </p>
+        <p><a href="/credits/" class="underline">Credits</a></p>
       </div>
       <div class="footer-links">
         <a class="line-link" href="https://x.com/krishnerkar" rel="noopener" target="_blank"
           >Krish Nerkar<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg></a
-        ><a
-          class="line-link"
-          href="https://github.com/krishnerkar/coco-land-of-the-dead"
-          rel="noopener"
-          target="_blank"
-          >GitHub<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
             <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg></a
         ><a href="#top" class="to-top" aria-label="Back to top"
           ><svg class="icon down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v19M4 13l8 8 8-8" /></svg

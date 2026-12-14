@@ -709,3 +709,213 @@ code {
 .lab .book-link {
   min-height: 36px;
 }
+
+.lighting #engineering {
+  margin-block: 0 clamp(58px, 8vw, 130px);
+}
+.lighting #engineering #luz {
+  margin-top: clamp(36px, 4vw, 60px);
+}
+.lighting #engineering .engine-section {
+  margin-top: clamp(46px, 5.9vw, 86px);
+}
+.lighting #engineering .engine-section:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.lighting #engineering .engine-section h2 {
+  max-width: 696px;
+}
+.lighting #engineering .number {
+  font-size: 15px;
+  font-family: var(--mono);
+}
+.lighting .written > span {
+  display: flex;
+}
+.lighting:not(.reading-tech) .written > .technical-only,
+.lighting.reading-tech .written > .visual-only {
+  display: none;
+}
+.bench {
+  margin: 30px 0 38px;
+}
+.bench .selectors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(10px, 2vw, 24px);
+  margin-bottom: 16px;
+}
+.bench .selectors label {
+  font-size: 15px;
+  font-weight: 440;
+  line-height: 1.4;
+  color: var(--note);
+  min-width: 0;
+}
+.bench select {
+  display: block;
+  border-radius: 5px;
+  min-height: 44px;
+  background-color: #1b1a1d;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  width: 100%;
+  margin-top: 7px;
+  padding: 9px 11px;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+.change-pane {
+  position: relative;
+  background: #0e0d13;
+  width: 100%;
+  aspect-ratio: 160/67;
+  isolation: isolate;
+  overflow: hidden;
+}
+.change-pane :is(img, canvas) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.change-pane canvas {
+  display: none;
+}
+.change-pane[data-view="delta"] canvas {
+  display: block;
+}
+.change-pane[data-view="delta"] img {
+  opacity: 0.22;
+}
+.change-pane[aria-busy="true"] canvas {
+  display: none;
+}
+#computing:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  background: #101011cc;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  text-align: center;
+}
+.bench .modes {
+  gap: clamp(18px, 3vw, 30px);
+  margin-block: 5px 20px;
+}
+.bench .metric {
+  display: grid;
+  align-items: center;
+  grid-template-columns: max-content 1fr minmax(126px, auto);
+  gap: clamp(16px, 2.5vw, 36px);
+  font-variant-numeric: tabular-nums;
+}
+.bench .metric label,
+#result {
+  font-size: 16px;
+  font-weight: 450;
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+}
+#minimum,
+#pixel-total {
+  display: block;
+  color: var(--note);
+  font-size: 14px;
+}
+#result {
+  text-align: right;
+}
+#result strong {
+  font-size: 21px;
+  color: var(--gold);
+  letter-spacing: -0.01em;
+}
+#cutoff {
+  display: block;
+  width: 100%;
+  height: 31px;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+.bench figcaption {
+  display: block;
+  color: var(--note);
+  font-size: 16px;
+  line-height: 1.45;
+  margin-top: 18px;
+  min-height: 6em;
+}
+.bench figcaption .links {
+  display: flex;
+  margin-top: 10px;
+  justify-content: space-between;
+}
+.bench .links .icon {
+  width: 1em;
+  height: 1em;
+}
+@media (max-width: 620px) {
+  .bench .metric {
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 10px;
+  }
+  #cutoff {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .bench .modes {
+    margin-bottom: 10px;
+  }
+  .bench .metric label,
+  #result,
+  .bench figcaption {
+    font-size: 15px;
+  }
+  .bench .selectors {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .bench select {
+    padding-inline: 6px;
+    font-size: 16px;
+  }
+  .bench figcaption .links a.line-link {
+    font-size: 14px;
+  }
+  .bench figcaption .links {
+    gap: 0 12px;
+  }
+}
+@media (max-width: 390px) {
+  .bench .selectors {
+    grid-template-columns: 100%;
+  }
+  .bench .selectors label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .bench select {
+    margin: 0;
+    width: 76%;
+  }
+  .lighting .written > span {
+    display: none;
+  }
+}
+
+.lighting .headline h1 span {
+  white-space: nowrap;
+}
+.lighting .headline .lede {
+  margin-top: clamp(22px, 2.4vw, 42px);
+}
+@media (max-width: 670px) {
+  .lighting .headline .lede {
+    margin-top: 19px;
+  }
+}

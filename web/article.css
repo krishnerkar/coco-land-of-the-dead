@@ -744,3 +744,164 @@ html:has(.essay) {
 .params :is(.test-link, .test-code):hover {
   color: var(--ink);
 }
+
+/* Two editions of the same article. */
+.lighting:not(.reading-tech) .technical-only,
+.lighting.reading-tech .visual-only {
+  display: none;
+}
+.start-mark {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.lighting .headline h1 {
+  font-size: clamp(55px, 5.5vw, 80px);
+  margin-top: 0;
+  text-wrap: balance;
+}
+.lighting .written .line-link {
+  gap: 0.4em;
+  min-height: 35px;
+}
+.lighting .written .line-link .download {
+  width: 1.04em;
+  height: 1.04em;
+}
+.lighting .lede strong {
+  font-weight: 570;
+}
+.lighting .lede {
+  font-size: clamp(21px, 1.75vw, 26px);
+  line-height: 1.41;
+}
+.lighting .opening {
+  scroll-margin-top: calc(var(--bar) + 25px);
+}
+.lighting .opening > .prose > p {
+  font-size: var(--body-size);
+  line-height: 1.58;
+  letter-spacing: 0.002em;
+  font-weight: 410;
+  color: var(--body);
+}
+.lighting .chapter h2 {
+  margin-top: 0;
+}
+.lighting .chapter {
+  margin-top: clamp(48px, 5.5vw, 88px);
+}
+.lighting .chapter .prose:first-child {
+  border: 0;
+  padding-top: 0;
+}
+.lighting .exhibit {
+  margin-block: clamp(24px, 3vw, 42px);
+}
+.lighting #story {
+  padding-bottom: clamp(56px, 7vw, 110px);
+}
+.lighting .menu,
+.renderer .menu {
+  max-height: calc(100svh - var(--bar) - 30px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.lighting .menu a {
+  min-height: 42px;
+}
+.lighting:not(.reading-tech) .menu a[href="#fireworks"] {
+  border-bottom: 0;
+}
+.lighting .bar .menu a:focus-visible {
+  outline-offset: 0;
+}
+.essay .assist {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 960px) {
+  .lighting .article-tools > a[target] {
+    display: none;
+  }
+  .lighting .bar nav.article-tools {
+    gap: 21px;
+  }
+  .lighting .bar .brand {
+    font-size: 18px;
+  }
+}
+@media (max-width: 720px) {
+  .lighting .bar .brand span {
+    display: inline;
+  }
+  .lighting .bar .brand .flower {
+    width: 25px;
+    height: 25px;
+  }
+  .lighting .bar .container {
+    display: flex;
+    gap: 12px;
+  }
+  .lighting .article-tools > a[data-play] span {
+    display: inline;
+  }
+  .lighting .article-tools > a[data-play] {
+    width: auto;
+    justify-content: center;
+  }
+  .lighting .article-tools > a[data-play] svg {
+    width: 16px;
+    height: 16px;
+  }
+  .lighting .bar nav.article-tools {
+    gap: 14px;
+  }
+  .lighting .bar .brand {
+    margin-right: 1px;
+    min-height: 44px;
+  }
+  .lighting .headline h1 {
+    font-size: clamp(43px, 10.5vw, 66px);
+  }
+  .lighting .written {
+    font-size: 15px;
+    gap: 9px;
+  }
+  .lighting .written > span {
+    gap: 9px;
+  }
+  .lighting .headline {
+    padding-top: 42px;
+  }
+  .lighting .lede {
+    font-size: 20px;
+    line-height: 1.4;
+  }
+}
+@media (max-width: 405px) {
+  .lighting .bar .container {
+    gap: 8px;
+  }
+  .lighting .bar nav.article-tools {
+    gap: 9px;
+  }
+  .lighting .menu {
+    max-height: calc(100svh - var(--bar));
+  }
+  .lighting .headline h1 {
+    font-size: clamp(42px, 12vw, 47px);
+  }
+}
+@media (max-width: 353px) {
+  .lighting .written > span {
+    display: none;
+  }
+}

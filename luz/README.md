@@ -23,7 +23,7 @@ Use `./make-film cameras` to see the edit. The second column is the zero-based s
 
 ## Change one thing at a time
 
-[How I lit the city](https://coco.krish.sh/lighting/) shows 15 comparisons. To try the first one, run the control and the two variations.
+[How the city was lit](https://coco.krish.sh/lighting/) shows 15 comparisons. To try the first one, run the control and the two variations.
 
 ```sh
 ./make-film tests reference clear scatter
@@ -42,6 +42,22 @@ Open the PNGs in `cut.nosync/fieldbook/slides/`. Compare `vuelo_438.png` in each
 | `flashes` | What the sky, rooftops and smoke receive from the fireworks |
 
 Run `./make-film tests` for all 44 exposures. Each case starts from a fresh shader. Use `bridge` as the control for `deck`. For the two close-ups, `wax` and `cool` add the final treatments to `reference`. Other comparisons restore the light with `reference`. The test images are 2560 × 1072. ImageMagick is optional for JPEG copies. [switches.py](switches.py) contains the exact changes.
+
+## Rebuild the interactive lighting controls
+
+The [lighting controls](https://coco.krish.sh/lighting/#relight) use 128 fully shaded pictures. At each of four camera positions, five switches give 32 combinations. Turning off a bulb also affects the bloom it creates. The browser selects an image for each combination.
+
+From `luz/`, run the commands below after building the renderer. Install FFmpeg and the WebP command-line tools for `ffmpeg` and `cwebp`. On macOS with Homebrew, use `brew install ffmpeg webp`.
+
+```sh
+./make-film relight
+./make-film tests
+python3 measure.py
+```
+
+[relight.py](relight.py) writes 1280- and 2560-pixel WebP images under `cut.nosync/fieldbook/relight/`. Pass a mask to rebuild a single combination across the four views. The bits enable light points (1), direct light (2), the indirect light grid (4), haze (8) and bloom (16). For example, `./make-film relight 29` disables only direct light. The sky and emissive materials remain even with all five switches off.
+
+[measure.py](measure.py) writes the [34 difference maps](https://coco.krish.sh/lighting/#measure) and their histograms under `cut.nosync/fieldbook/measurements/`. It takes the largest absolute difference across R, G and B at each pixel of two original PNGs and verifies the lossless map by decoding it again. The units are 8-bit code values after grading.
 
 ## Rebuild the film
 

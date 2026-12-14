@@ -21,8 +21,9 @@ def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 base=prepare(B/'src/rushes.metal')
 studio=workbench(B/'src')
 azul=cenote(base)
-def get_shader(name):
-    src=(studio if name in ('wax',) else azul if name=='cool' else base).read_text()
+def get_shader(name, src=None):
+    if src is None:
+        src=(studio if name in ('wax',) else azul if name=='cool' else base).read_text()
     def sub(a,b,n=1):
         nonlocal src
         assert src.count(a)==n,(name,a,src.count(a))
@@ -48,10 +49,10 @@ def get_shader(name):
     if name=='tracing':
         sub('float rayRange=1.-smoothstep(104.,220.,z);','float rayRange=0.;')
     return src
-def batch(variant,nums,shutter=None):
+def batch(variant,nums,shutter=None, *, shader=None, jpeg=True):
     sh=B/'src'/(variant+'.metal')
     out=B/'slides'/variant;out.mkdir(exist_ok=True)
-    src=get_shader(variant)
+    src=shader if shader is not None else get_shader(variant)
     if not sh.is_file() or sh.read_text()!=src:sh.write_text(src)
     ids={};marks='';listed=[]
     for shot in SHOTS:
@@ -81,13 +82,13 @@ def batch(variant,nums,shutter=None):
     track=B/'src'/(variant+'.json')
     config={'frames':listed,'marks':digest(path),'source':digest(sh),'binary':digest(D/'project'),'argv':params}
     if track.is_file() and all(p.is_file() for p in ids.values()) and json.loads(track.read_text())==config:
-        if not shutil.which('magick') or all((B/'assets'/(variant+'-'+str(n)+'.jpg')).exists() for n in nums):return
+        if not jpeg or not shutil.which('magick') or all((B/'assets'/(variant+'-'+str(n)+'.jpg')).exists() for n in nums):return
     print(time.strftime('%H:%M:%S'),'Rendering',variant,nums,flush=True)
     with (B/'src'/(variant+'.log')).open('w') as f:sp.run(params,stdout=f,stderr=sp.STDOUT,check=True)
     for n,p in ids.items():
         assert p.stat().st_size>32768
         output=B/'assets'/(variant+'-'+str(n)+'.jpg')
-        if shutil.which('magick'):sp.run(['magick',p,'-strip','-sampling-factor','4:4:4','-quality','94',output],check=True)
+        if jpeg and shutil.which('magick'):sp.run(['magick',p,'-strip','-sampling-factor','4:4:4','-quality','94',output],check=True)
     track.write_text(json.dumps(config,ensure_ascii=False,indent=2))
     print(time.strftime('%H:%M:%S'),'Ready',variant,flush=True)
 if __name__=='__main__':

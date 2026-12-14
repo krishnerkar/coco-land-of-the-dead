@@ -266,6 +266,7 @@
     const isPlate = kind === "plates";
     const pick = all("[data-swap]", box);
     const large = one(".expand-view", box);
+    const chooser = one(".effect-select", box);
     let active = +box.dataset.index || 0,
       requested = active,
       serial = 0;
@@ -273,6 +274,10 @@
       const ident = ++serial;
       requested = (i + choices.length) % choices.length;
       const o = choices[requested];
+      if (chooser) {
+        chooser.selectedIndex = requested;
+        one(".effect-name", box).textContent = o.tab;
+      }
       if (active === requested) {
         panel.classList.remove("busy");
         panel.removeAttribute("aria-busy");
@@ -330,6 +335,10 @@
         control();
       } catch (err) {
         if (ident !== serial) return;
+        if (chooser) {
+          chooser.selectedIndex = active;
+          one(".effect-name", box).textContent = choices[active].tab;
+        }
         const p = document.createElement("p");
         p.className = "error";
         p.role = "alert";
@@ -357,13 +366,14 @@
       window.addEventListener("hashchange", jump);
       jump();
     }
+    if (chooser) chooser.onchange = () => select(chooser.selectedIndex);
     pick.forEach((p, i) => (p.onclick = () => select(i)));
     if (isPlate) {
       one(".prev", box).onclick = () => show(requested - 1);
       one(".next", box).onclick = () => show(requested + 1);
     }
     box.addEventListener("keydown", (e) => {
-      if (e.target === range || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+      if (e.target === range || e.target === chooser || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
       e.preventDefault();
       const next = (requested + (e.key === "ArrowLeft" ? -1 : 1) + choices.length) % choices.length;
       if (e.target.hasAttribute("data-swap")) pick[next].focus({ preventScroll: true });
@@ -386,6 +396,7 @@
       });
     });
     all(".exhibit").forEach(exhibit);
+    if (one("#relight")) setupLights(wireRange, enlarge);
     setupPlayer();
   }
 })();

@@ -2,18 +2,20 @@
 
 # Land of the Dead
 
-[Watch the film](https://coco.krish.sh/) · [Read the lighting breakdown](https://coco.krish.sh/lighting/) · [Download the project](https://github.com/krishnerkar/coco-land-of-the-dead/releases/tag/v1.0.0)
+[Watch the film](https://coco.krish.sh/) · [Relight the city](https://coco.krish.sh/lighting/) · [Technical breakdown](https://coco.krish.sh/lighting/#technical) · [Download the project](https://github.com/krishnerkar/coco-land-of-the-dead/releases/tag/v1.0.0)
 
-**El hilo de oro** (*The Golden Thread*) is a 90-second fan film set in the world of Disney and Pixar’s *Coco*. I wanted to see what it would feel like to fly from the marigold bridge to a guitar on a cable car, without cutting away. The first 23½ seconds are that flight.
+**El hilo de oro** (*The Golden Thread*) is a 90-second fan film set in the world of Disney and Pixar’s *Coco*. The opening takes 23½ seconds to travel from the marigold bridge to Miguel’s guitar in a single shot.
 
-I built the film with Codex. The city, cast and camera moves live in 3D. Blender lets you inspect the world and edit the cameras. A renderer called **Luz** made the final pictures. The opening ran on Apple Metal and the rest on two NVIDIA RTX GPUs using Vulkan.
+A C++ program places 137,376 homes across the valley. The Blender project contains the editable city, animation and 18 cameras. **Luz**, a custom 3D renderer written for this film, rendered the opening on Apple Metal and the rest on two NVIDIA RTX GPUs using Vulkan. The project was built with Codex.
 
 ## Start with one shot
 
-[Open frame 532](https://coco.krish.sh/?frame=532). Look at the blue door behind Miguel. A few lamps make the passengers stand out against a city with nearly 22 million tiny points of light. [Switch off the lamps](https://coco.krish.sh/lighting/#test-direct) and the door goes dark while most of the skyline stays put.
+[Open frame 532](https://coco.krish.sh/?frame=532). Look at the blue door behind Miguel. A few lamps make the passengers stand out against a city with nearly 22 million tiny points of light. [Switch off the lamps](https://coco.krish.sh/lighting/?view=532&lights=29&compare=1#relight) and the door goes dark while most of the skyline stays put.
 
 * [Compare 16 Blender views with the finished shots](https://coco.krish.sh/#frames).
 * [Move through the opening as the light comes on](https://coco.krish.sh/?study=160).
+* [Mix five lighting effects across four views](https://coco.krish.sh/lighting/#relight). All 128 combinations are separate Luz renders.
+* [Measure which pixels change](https://coco.krish.sh/lighting/#measure) in 34 controlled comparisons.
 * [Inspect the camera track, lamps and light transport](https://coco.krish.sh/lighting/#technical).
 * [Download the 28-page illustrated lighting guide](https://coco.krish.sh/lighting/lighting-notes.pdf).
 * [Build Luz, run the lighting experiments or fly the camera](luz/README.md).
