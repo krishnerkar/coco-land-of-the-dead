@@ -10,10 +10,12 @@ I built the film with Codex. The city, cast and camera moves live in 3D. Blender
 
 ## Start with one shot
 
-[Open frame 532](https://coco.krish.sh/?frame=532). Look at the blue door behind Miguel. A few lamps make the passengers stand out against a city with nearly 22 million tiny points of light. [Switch off the lamps](https://coco.krish.sh/lighting/#shadow) and the door goes dark while most of the skyline stays put.
+[Open frame 532](https://coco.krish.sh/?frame=532). Look at the blue door behind Miguel. A few lamps make the passengers stand out against a city with nearly 22 million tiny points of light. [Switch off the lamps](https://coco.krish.sh/lighting/#test-direct) and the door goes dark while most of the skyline stays put.
 
 * [Compare 16 Blender views with the finished shots](https://coco.krish.sh/#frames).
 * [Move through the opening as the light comes on](https://coco.krish.sh/?study=160).
+* [Inspect the camera track, lamps and light transport](https://coco.krish.sh/lighting/#technical).
+* [Download the 28-page illustrated lighting guide](https://coco.krish.sh/lighting/lighting-notes.pdf).
 * [Build Luz, run the lighting experiments or fly the camera](luz/README.md).
 
 ## Film and project files
@@ -27,6 +29,7 @@ The [release](https://github.com/krishnerkar/coco-land-of-the-dead/releases/tag/
 | [Blender project](https://github.com/krishnerkar/coco-land-of-the-dead/releases/download/v1.0.0/El_hilo_de_oro_Blender.zip) | The city, camera animation, edit, Pepita and six wallpaper cameras |
 | [First light](https://github.com/krishnerkar/coco-land-of-the-dead/releases/download/v1.0.0/First_light_4K.mp4) | A moving comparison of the first 564 frames in 4K |
 | [Stills and Blender views](https://github.com/krishnerkar/coco-land-of-the-dead/releases/download/v1.0.0/El_hilo_de_oro_Stills.zip) | Sixteen 5K stills with matching viewport screenshots and paired images |
+| [Lighting notes](web/lighting/lighting-notes.pdf) | 15 paired renders, shader math, camera tables, cue sheet and rebuild instructions |
 | [Score](https://github.com/krishnerkar/coco-land-of-the-dead/releases/download/v1.0.0/El_hilo_de_oro_Score.flac) | The stereo music mix in lossless FLAC |
 
 Open `El hilo de oro.blend` in Blender 4.5. For the video editor, put `El_hilo_de_oro_5K.mp4` next to that file, then open `Studio/Film edit.blend`. The world works on its own. The optional Metal panel can send camera changes to Luz. Geometry and material edits in Blender stay in Blender.

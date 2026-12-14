@@ -2,6 +2,8 @@
 
 Luz is the renderer for [El hilo de oro](https://coco.krish.sh/). It builds the city in C++, runs the film camera at 24 fps and shades the picture in Metal or Vulkan. The tools here let you inspect a single exposure, render a controlled comparison or make the full cut.
 
+[Inspect all 2,160 frames and the lighting calculations](https://coco.krish.sh/lighting/#technical) · [Read the illustrated PDF](../web/lighting/lighting-notes.pdf)
+
 ## Render a frame
 
 The primary build uses macOS 14 or later on an Apple silicon Mac with hardware ray tracing. It was tested on an M3 Max. Install the Xcode Command Line Tools and Python 3.11. Start from the repository root.

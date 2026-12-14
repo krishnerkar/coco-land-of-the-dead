@@ -304,6 +304,7 @@
         } else {
           one(".test-text", box).textContent = o.body;
           one(".test-settings", box).textContent = o.settings;
+          one(".test-link", box).href = "#test-" + o.key;
           one(".test-code", box).href = o.code;
           one(".test-code span", box).textContent = o.src;
         }
@@ -343,7 +344,20 @@
     };
     large.onclick = () => enlarge(panel, choices[active], large, kind);
     one(".where", box).setAttribute("aria-label", "Play the film from " + choices[active].tc);
-    pick.forEach((p, i) => (p.onclick = () => show(i)));
+    // A PDF plate or a shared link opens the same pair, including secondary settings.
+    function select(i) {
+      if (!isPlate) history.replaceState(null, "", "#test-" + choices[i].key);
+      return show(i);
+    }
+    if (!isPlate) {
+      function jump() {
+        const i = choices.findIndex((o) => location.hash === "#test-" + o.key);
+        if (i >= 0) show(i);
+      }
+      window.addEventListener("hashchange", jump);
+      jump();
+    }
+    pick.forEach((p, i) => (p.onclick = () => select(i)));
     if (isPlate) {
       one(".prev", box).onclick = () => show(requested - 1);
       one(".next", box).onclick = () => show(requested + 1);
@@ -353,7 +367,7 @@
       e.preventDefault();
       const next = (requested + (e.key === "ArrowLeft" ? -1 : 1) + choices.length) % choices.length;
       if (e.target.hasAttribute("data-swap")) pick[next].focus({ preventScroll: true });
-      show(next);
+      select(next);
     });
   }
   if (screen && detail) {

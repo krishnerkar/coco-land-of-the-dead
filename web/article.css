@@ -1,3 +1,7 @@
+/* Avoid animating across thousands of pixels when opening a shared section. */
+html:has(.essay) {
+  scroll-behavior: auto;
+}
 /* One text column. The pictures can break out to the width of the lens. */
 .essay {
   --column: min(100% - var(--gutter) * 2, 696px);
@@ -719,4 +723,24 @@
   .bar .brand {
     font-size: 16px;
   }
+}
+
+.essay .exhibit {
+  position: relative;
+}
+.essay .test-mark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  scroll-margin-top: calc(var(--bar) + 16px);
+}
+.params .test-link {
+  color: var(--gold);
+  padding-block: 5px;
+}
+.params :is(.test-link, .test-code):hover {
+  color: var(--ink);
 }

@@ -76,7 +76,7 @@ function gridTest() {
 async function inspect() {
   const $ = (id) => document.getElementById(id);
   const status = $("scope-status");
-  const data = await fetch("/renderer/camera.json");
+  const data = await fetch("/lab/camera.json");
   if (!data.ok) throw new Error("Camera track unavailable");
   const { segments, frames } = await data.json();
   const cursor = $("cursor"),
@@ -145,6 +145,15 @@ async function inspect() {
     ];
     readings.forEach((dd, i) => (dd.textContent = fields[i]));
     scan.setAttribute("aria-valuetext", "Frame " + id + ", " + row.name + ", " + fields[0]);
+    const horizontal = (2 * Math.atan(18 / lens) * 180) / Math.PI;
+    const duration = (1000 * row.angle) / (360 * 24);
+    $("exposure-note").textContent =
+      horizontal.toFixed(1) +
+      "° horizontal field of view · " +
+      duration.toFixed(2) +
+      " ms exposure · " +
+      (row.samples * row.count).toLocaleString("en-US") +
+      " samples across this segment";
     $("inspect-film").href = "/?frame=" + id;
     $("inspect-film").dataset.frame = id;
     document
@@ -175,9 +184,109 @@ async function inspect() {
   );
   draw(+scan.value, false);
 }
-gridTest();
-inspect().catch(
-  () =>
-    (document.getElementById("scope-status").textContent =
-      "Couldn’t load the camera data. Reload to try again."),
-);
+// Parameters in veranda() in luz/src/cablecar.hpp, in modeling order.
+// Each entry contains the radius, core distance, peak multiplier and a label color.
+function lampFalloff() {
+  const fixtures = [
+    [3.68, 1.07, 4.17, "#79eeff"],
+    [4.21, 1.77, 1.28, "#aa9aff"],
+    [5.12, 2.077, 1.32, "#ff6c8a"],
+    [4.38, 1.79, 2.81, "#599eff"],
+    [5.31, 1.86, 2.21, "#bba0ff"],
+    [4.86, 1.95, 2.218, "#8db9ff"],
+  ];
+  const element = (id) => document.getElementById(id);
+  const choice = element("fixture");
+  const chart = element("light-curve");
+  const probe = element("distance");
+  const u = (d) => 2 + (836 * d) / 6;
+  let factor;
+  function sample() {
+    const d = Number(probe.value) * 0.01;
+    const energy = factor(d);
+    const cx = u(d),
+      cy = 240 - 228 * energy;
+    element("lamp-probe").setAttribute("cx", cx);
+    element("lamp-probe").setAttribute("cy", cy);
+    element("lamp-vertical").setAttribute("d", "M" + cx + " 12V240");
+    const meters = d.toFixed(2) + " m";
+    const remaining = (energy * 100).toFixed(2) + "%";
+    element("distance-label").textContent = meters;
+    element("lamp-value").textContent = remaining;
+    probe.setAttribute("aria-valuetext", meters + ", " + remaining + " of peak");
+  }
+  function select() {
+    const [radius, core, peak, color] = fixtures[choice.selectedIndex];
+    element("radius-label").textContent = radius + " m";
+    element("core-label").textContent = core + " m";
+    element("peak-label").textContent = peak + "×";
+    chart.style.color = color;
+    factor = (d) => {
+      const t = Math.max(0, 1 - (d * d) / (radius * radius));
+      return (t * t) / (1 + (d * d) / (core * core));
+    };
+    const line = Array.from({ length: 301 }, (_, i) => {
+      const d = i / 50;
+      return (i === 0 ? "M" : "L") + u(d).toFixed(2) + " " + (240 - 228 * factor(d)).toFixed(2);
+    }).join("");
+    element("lamp-curve").setAttribute("d", line);
+    element("lamp-area").setAttribute("d", line + "L2 240Z");
+    sample();
+  }
+  function pointer(e) {
+    // Transform from client coordinates to the actual viewBox, including zoom.
+    const m = chart.getScreenCTM();
+    if (!m) return;
+    const { x } = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+    probe.value = String(Math.round(((x - 2) * 600) / 836));
+    sample();
+  }
+  chart.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    chart.setPointerCapture(e.pointerId);
+    pointer(e);
+  });
+  chart.addEventListener("pointermove", (e) => {
+    if (chart.hasPointerCapture(e.pointerId)) pointer(e);
+  });
+  probe.addEventListener("input", sample);
+  choice.addEventListener("change", select);
+  select();
+}
+
+function startLab() {
+  gridTest();
+  lampFalloff();
+  inspect().catch(
+    () =>
+      (document.getElementById("scope-status").textContent =
+        "Couldn’t load the camera data. Reload to try again."),
+  );
+}
+
+const notebook = document.getElementById("technical");
+if (notebook) {
+  let started = false;
+  const openSection = () => {
+    const section = document.getElementById(location.hash.slice(1));
+    if (!section || !notebook.contains(section)) return;
+    notebook.open = true;
+    requestAnimationFrame(() => section.scrollIntoView({ block: "start", behavior: "instant" }));
+  };
+  notebook.addEventListener("toggle", () => {
+    if (notebook.open && !started) {
+      started = true;
+      startLab();
+    }
+    if (!notebook.open && location.hash) {
+      const section = document.getElementById(location.hash.slice(1));
+      if (section && notebook.contains(section))
+        history.replaceState(null, "", location.pathname + location.search);
+    }
+  });
+  // Open a shared deep link before the browser positions its anchor.
+  window.addEventListener("hashchange", openSection);
+  openSection();
+} else {
+  startLab();
+}
