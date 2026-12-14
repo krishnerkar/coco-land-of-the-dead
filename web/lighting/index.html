@@ -7,7 +7,7 @@
     <title>How the city was lit — Land of the Dead</title>
     <meta
       name="description"
-      content="Control the light in four views of the Land of the Dead. Explore the custom 3D renderer, compare shots and inspect the lighting code."
+      content="How Luz lights 137,376 homes, separates the towers with haze and brings the camera up to a cable car. With paired renders and lighting controls for four shots."
     />
     <meta name="author" content="Krish Nerkar" />
     <link rel="canonical" href="https://coco.krish.sh/lighting/" />
@@ -17,7 +17,7 @@
     <meta property="og:title" content="How the city was lit — Land of the Dead" />
     <meta
       property="og:description"
-      content="Control the light in four views of the Land of the Dead. Explore the custom 3D renderer, compare shots and inspect the lighting code."
+      content="How Luz lights 137,376 homes, separates the towers with haze and brings the camera up to a cable car. With paired renders and lighting controls for four shots."
     />
     <meta property="og:image" content="https://coco.krish.sh/share/lighting.jpg" />
     <meta property="og:image:secure_url" content="https://coco.krish.sh/share/lighting.jpg" />
@@ -33,7 +33,7 @@
     <meta name="twitter:title" content="How the city was lit — Land of the Dead" />
     <meta
       name="twitter:description"
-      content="Control the light in four views of the Land of the Dead. Explore the custom 3D renderer, compare shots and inspect the lighting code."
+      content="How Luz lights 137,376 homes, separates the towers with haze and brings the camera up to a cable car. With paired renders and lighting controls for four shots."
     />
     <meta name="twitter:image" content="https://coco.krish.sh/share/lighting-x.jpg" />
     <meta
@@ -125,7 +125,14 @@
               <svg class="icon chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" /></svg>
             </summary>
             <div class="menu">
-              <a href="#relight" class="visual-only"
+              <a href="#world" class="visual-only"><span>01</span>Why build Luz?</a
+              ><a href="#windows" class="visual-only"><span>02</span>The cable car</a
+              ><a href="#shadow" class="visual-only"><span>03</span>Light in the shadows</a
+              ><a href="#depth" class="visual-only"><span>04</span>Haze and bloom</a
+              ><a href="#close" class="visual-only"><span>05</span>Marigolds and wax</a
+              ><a href="#camera" class="visual-only"><span>06</span>Motion blur</a
+              ><a href="#fireworks" class="visual-only"><span>07</span>Fireworks</a
+              ><a href="#relight" class="visual-only"
                 ><span
                   ><svg
                     class="flower"
@@ -186,12 +193,6 @@
                     />
                     <circle r="3" /></svg></span
                 >Relight the city</a
-              ><a href="#depth" class="visual-only"><span>01</span>The viaduct</a
-              ><a href="#windows" class="visual-only"><span>02</span>Windows and lamps</a
-              ><a href="#shadow" class="visual-only"><span>03</span>The cable car</a
-              ><a href="#close" class="visual-only"><span>04</span>Marigolds and wax</a
-              ><a href="#camera" class="visual-only"><span>05</span>Motion blur</a
-              ><a href="#fireworks" class="visual-only"><span>06</span>Fireworks</a
               ><a href="#luz" class="technical-only"><span>01</span>Why build Luz?</a
               ><a href="#lens" class="technical-only"><span>02</span>Camera inspector</a
               ><a href="#passes" class="technical-only"><span>03</span>A frame in Luz</a
@@ -216,14 +217,7 @@
                 d="M5.9 4.08c0-.94 1.04-1.52 1.83-1.02L21 11.02a1.15 1.15 0 0 1 0 1.96L7.73 20.94c-.79.5-1.83-.08-1.83-1.02Z"
               /></svg
             ><span>Watch film</span></a
-          ><a
-            class="line-link"
-            href="https://github.com/krishnerkar/coco-land-of-the-dead"
-            rel="noopener"
-            target="_blank"
-            >GitHub<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg
-          ></a>
+          >
         </nav>
       </div>
       <div id="progress"></div>
@@ -255,8 +249,9 @@
             ></a>
           </div>
           <p class="lede visual-only">
-            Relight four views from the opening shot. <strong>Luz</strong>, the film’s custom 3D renderer,
-            produced all 128 variations.
+            In the opening 23½ seconds of <i>El hilo de oro</i>, the camera flies from a bridge of marigolds to
+            the balcony of a moving cable car. A light that starts out smaller than a pixel ends up lighting two
+            faces and a guitar.
           </p>
           <p class="lede technical-only">
             <strong>Luz</strong> is a custom 3D renderer written in C++ for <i>El hilo de oro</i>. It runs the
@@ -264,25 +259,376 @@
           </p>
         </header>
         <div class="visual-only" id="story">
-          <figure class="wide" id="relight" aria-label="Relight the city">
-            <div class="lighting-board">
-              <div class="stage">
-                <div class="compare single" style="--pos: 50%">
-                  <div class="frames">
+          <figure class="wide print vista">
+            <img
+              fetchpriority="high"
+              loading="eager"
+              decoding="async"
+              width="1280"
+              height="536"
+              alt="Neighborhoods stacked high above iron bridges and blue mist, with strings of lights along the roofs."
+              src="/studies/base-161-1280.webp"
+              srcset="/studies/base-161-1280.webp 1280w, /studies/base-161-2560.webp 2560w"
+              sizes="(max-width: 720px) 100vw, (max-width: 1160px) 94vw, 1152px"
+            />
+            <figcaption>
+              Here the camera is focused 224 meters away. By the end of the shot, it’s focused less than seven
+              meters away.
+            </figcaption>
+          </figure>
+          <section class="chapter" id="world">
+            <div class="prose">
+              <h2>Why build a renderer?</h2>
+              <p>
+                The Land of the Dead in this short film has <strong>137,376 homes</strong>. A program builds
+                whole neighborhoods by arranging variations of the same house designs across 144 groups of
+                towers. The city, the animation and all 18 cameras are editable in Blender.
+              </p>
+              <p>
+                On the far side of the valley, a string of bulbs can trace the outline of a roof even when the
+                tiles are too small to see. Calculating the shadow each bulb casts on each tile would cost time
+                without changing the picture.
+              </p>
+              <p>
+                <strong>Luz</strong> is a custom 3D renderer written in C++ for this film. It draws the bulbs in
+                one pass and calculates the light falling on surfaces in another. That separation leaves time
+                for the shadows and reflections that become visible as the camera gets closer.
+              </p>
+            </div>
+          </section>
+          <section class="chapter" id="windows">
+            <div class="prose">
+              <h2>The light above the door</h2>
+              <p>
+                The fixture above the door has three parts. A milky glass shade gives it shape. A bright point
+                marks the bulb from far away. Just below the shade, a turquoise lamp throws light across the
+                balcony.
+              </p>
+            </div>
+            <figure class="wide print diptych balcony">
+              <div class="plates">
+                <div>
+                  <div class="crop">
                     <img
-                      class="layer after"
-                      loading="eager"
+                      loading="lazy"
                       decoding="async"
                       width="1280"
                       height="536"
+                      alt="A tiny bulb glows beside the cable car door. The passengers are in shadow."
+                      src="/studies/direct-532-1280.webp"
+                      srcset="/studies/direct-532-1280.webp 1280w, /studies/direct-532-2560.webp 2560w"
+                      sizes="(max-width: 720px) 96vw, (max-width: 1160px) 84vw, 960px"
+                    />
+                  </div>
+                  <span>Direct light off</span>
+                </div>
+                <div>
+                  <div class="crop">
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      width="1280"
+                      height="536"
+                      alt="The same bulb shines beside turquoise panels, lighting Miguel, Héctor and the guitar."
+                      src="/studies/base-532-1280.webp"
+                      srcset="/studies/base-532-1280.webp 1280w, /studies/base-532-2560.webp 2560w"
+                      sizes="(max-width: 720px) 96vw, (max-width: 1160px) 84vw, 960px"
+                    />
+                  </div>
+                  <span>Direct light on</span>
+                </div>
+              </div>
+              <figcaption>
+                The square bulb to the right of the porthole stays bright in both pictures. The blue paint
+                behind the passengers catches the light only in the second.
+              </figcaption>
+            </figure>
+            <div class="prose">
+              <p>
+                Across the whole city there are <strong>21.97 million points of light</strong>, including those
+                hidden behind buildings or outside the shot. A separate set of
+                <strong>705,054 fixed lamps</strong> lights the city and the foreground sets.
+              </p>
+              <p>
+                The turquoise lamp’s reach ends at 3.68 meters. Luz uses the reach of each lamp to make a list
+                for every 14-meter box of space in the city. To shade a patch of paint, it looks up just the
+                lamps that reach that box. The average list has 17 entries.
+              </p>
+            </div>
+          </section>
+          <section class="chapter" id="shadow">
+            <div class="prose">
+              <h2>How color gets into a shadow</h2>
+              <p>
+                A streetlamp shines on a painted wall. Some of that color bounces back across the street,
+                reaching a balcony in shadow. Accounting for paths like this is part of
+                <strong>global illumination</strong>.
+              </p>
+              <p>
+                Before the first frame, Luz divides the city into a finer grid of 35.8 million three-meter
+                cubes, called voxels. Each starts with the light that reaches it from nearby lamps. Then each
+                cube keeps roughly half its color and takes the rest from the six cubes that share its faces.
+              </p>
+            </div>
+            <figure class="wide print spread">
+              <div class="plates">
+                <div>
+                  <img
+                    src="/lab/diffusion-0.png"
+                    alt="An amber lamp and a blue lamp sit on either side of a thin wall."
+                    loading="lazy"
+                    width="504"
+                    height="390"
+                  /><span>At the lamps</span>
+                </div>
+                <div>
+                  <img
+                    src="/lab/diffusion-2.png"
+                    alt="The color from both lamps has spread across two more cells."
+                    loading="lazy"
+                    width="504"
+                    height="390"
+                  /><span>After two passes</span>
+                </div>
+                <div>
+                  <img
+                    src="/lab/diffusion-6.png"
+                    alt="The two pools of light meet above the wall. The wall weakens the blue light."
+                    loading="lazy"
+                    width="504"
+                    height="390"
+                  /><span>After six passes</span>
+                </div>
+              </div>
+              <figcaption>
+                A slice through a small test grid. The outlined squares mark a wall. Color spreads more freely
+                through the gap above it.
+              </figcaption>
+            </figure>
+            <div class="prose">
+              <p>
+                Six passes spread the light through the grid. A wall weakens light entering its cell and tints
+                it the color of the paint. Luz stores the result, so the camera can move down a street without
+                having to calculate the bounce again.
+              </p>
+              <p>
+                There’s a limit to what a three-meter cube can describe. A thin railing can vanish inside it,
+                letting light leak through. Close to the camera, Luz uses <strong>ray tracing</strong> to check
+                the actual geometry. Up to two lamps can cast soft shadows on a given surface. A short ray
+                samples nearby color and darkens the seams where surfaces meet. On glossy materials a longer ray
+                picks up reflections.
+              </p>
+            </div>
+          </section>
+          <section class="chapter" id="depth">
+            <div class="prose">
+              <h2>The arch behind the cable car</h2>
+              <p>
+                Eighteen seconds into the flight, the camera draws level with the viaduct. Hundreds of bright
+                windows fill the gaps in the ironwork. In clear air, it’s surprisingly hard to follow the curve
+                of the arch.
+              </p>
+            </div>
+            <figure class="wide print diptych viaduct">
+              <div class="plates">
+                <div>
+                  <div class="crop">
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      width="1280"
+                      height="536"
+                      alt="The tracks of an iron viaduct almost disappear against the bright houses beyond."
+                      src="/studies/clear-439-1280.webp"
+                      srcset="/studies/clear-439-1280.webp 1280w, /studies/clear-439-2560.webp 2560w"
+                      sizes="(max-width: 720px) 96vw, (max-width: 1160px) 84vw, 960px"
+                    />
+                  </div>
+                  <span>Without haze</span>
+                </div>
+                <div>
+                  <div class="crop">
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      width="1280"
+                      height="536"
+                      alt="A dark arch stands out against violet mist behind a red cable car."
                       src="/studies/base-439-1280.webp"
                       srcset="/studies/base-439-1280.webp 1280w, /studies/base-439-2560.webp 2560w"
-                      sizes="(min-width:1650px) 1550px, 96vw"
-                      alt="The viaduct with all five effects."
+                      sizes="(max-width: 720px) 96vw, (max-width: 1160px) 84vw, 960px"
                     />
-                    <div class="cutout">
+                  </div>
+                  <span>With haze</span>
+                </div>
+              </div>
+              <figcaption>
+                The lamps on the far side of the arch have the same settings in both renders. Haze softens the
+                distant windows first.
+              </figcaption>
+            </figure>
+            <div class="prose">
+              <p>
+                Luz builds <strong>104 layers of volumetric haze</strong> along the line of sight. Half of them
+                cover just the first 225 meters. Each layer lets a little less light from the distant houses
+                through and scatters light from the streets toward the camera. That’s where the blue under the
+                tracks comes from.
+              </p>
+              <p>
+                The halo around an individual bulb is called <strong>bloom</strong>. Luz takes the brightest
+                parts of the finished frame and makes nine progressively smaller copies. Together they form a
+                high dynamic range (HDR) pyramid. Blending the levels back together gives each bulb a tight glow
+                from the larger images and a broad, faint halo from the smaller ones.
+              </p>
+            </div>
+          </section>
+          <section class="chapter" id="close">
+            <div class="prose">
+              <h2>From a bridge to a candle</h2>
+              <p>
+                At the start of the film, the entire marigold bridge acts like one long orange light. A surface
+                facing down toward the flowers picks up much more amber than one facing up. That’s why the
+                underside of Dante’s jaw glows while the top of his head stays cool.
+              </p>
+              <p>
+                Forty seconds later, a candle beside a photograph fills the right side of the frame. Even with a
+                bright flame, the top of the candle looked hard and dark until the light could travel through
+                the wax.
+              </p>
+            </div>
+            <figure class="wide print">
+              <img
+                loading="lazy"
+                decoding="async"
+                width="1280"
+                height="536"
+                alt="A framed photograph of the two passengers sits beside a candle with a translucent amber rim."
+                src="/studies/wax-1036-1280.webp"
+                srcset="/studies/wax-1036-1280.webp 1280w, /studies/wax-1036-2560.webp 2560w"
+                sizes="(max-width: 720px) 100vw, (max-width: 1160px) 94vw, 1152px"
+              />
+              <figcaption>
+                The cable car returns in a photograph. A second camera on the balcony captured the picture
+                printed on the card.
+              </figcaption>
+            </figure>
+            <div class="prose">
+              <p>
+                Luz estimates how far the light travels from the pool around the wick. In the model, two
+                centimeters of wax let through about half the red light and a third of the blue. The thin lip
+                stays pale yellow. Farther down, the candle turns orange.
+              </p>
+            </div>
+          </section>
+          <section class="chapter" id="camera">
+            <div class="prose">
+              <h2>A shorter shutter</h2>
+              <p>
+                In early tests, rows of roof tiles blurred together as the camera flew past. At 24 frames per
+                second, a conventional 180° shutter captures 20.8 milliseconds of motion per frame. Shortening
+                the exposure to 6.1 milliseconds on the flight and 7.5 on the tram kept the edges clear at the
+                same frame rate.
+              </p>
+            </div>
+            <figure class="wide print diptych shutter">
+              <div class="plates">
+                <div>
+                  <div class="crop">
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      width="1280"
+                      height="536"
+                      alt="The lights along the rooftops streak as the camera passes."
+                      src="/studies/long-221-1280.webp"
+                      srcset="/studies/long-221-1280.webp 1280w, /studies/long-221-2560.webp 2560w"
+                      sizes="(max-width: 670px) 305vw, (max-width: 1100px) 190vw, 2020px"
+                    />
+                  </div>
+                  <span>20.8 ms</span>
+                </div>
+                <div>
+                  <div class="crop">
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      width="1280"
+                      height="536"
+                      alt="The same lights resolve into individual bulbs with a shorter exposure."
+                      src="/studies/base-221-1280.webp"
+                      srcset="/studies/base-221-1280.webp 1280w, /studies/base-221-2560.webp 2560w"
+                      sizes="(max-width: 670px) 305vw, (max-width: 1100px) 190vw, 2020px"
+                    />
+                  </div>
+                  <span>6.1 ms</span>
+                </div>
+              </div>
+              <figcaption>
+                A detail from the flight. Both images use 68 samples centered on the same instant. Only the
+                length of the exposure changes.
+              </figcaption>
+            </figure>
+            <div class="prose">
+              <p>
+                To make one 5K frame, Luz draws the moving scene at dozens of instants while the shutter is
+                open. It varies the sampling position on the lens and inside each pixel, then averages the
+                images. The 90-second film took <strong>169,465 shutter samples across 2,160 frames</strong>.
+              </p>
+              <p>
+                The first 564 frames ran on an Apple M3 Max using Metal. Two NVIDIA RTX PRO 6000 GPUs rendered
+                the remaining 1,596 using Vulkan. A single export of the city from the Mac kept every window in
+                the same place across both systems.
+              </p>
+            </div>
+          </section>
+          <section class="chapter" id="fireworks">
+            <div class="prose">
+              <h2>After the flash</h2>
+              <p>
+                The last wide shot has three things to keep in time. Sparks rush outward, a pulse of light runs
+                across the rooftops and the air fills with colored smoke. All three follow the same clock,
+                starting at the instant the firework goes off.
+              </p>
+            </div>
+            <figure class="wide print">
+              <img
+                loading="lazy"
+                decoding="async"
+                width="1280"
+                height="536"
+                alt="A gold firework illuminates smoke and the upper floors of the city above the arena."
+                src="/studies/base-1844-1280.webp"
+                srcset="/studies/base-1844-1280.webp 1280w, /studies/base-1844-2560.webp 2560w"
+                sizes="(max-width: 720px) 100vw, (max-width: 1160px) 94vw, 1152px"
+              />
+              <figcaption>
+                The fastest part of the flash loses half its brightness in 97 milliseconds. The smoke hangs in
+                the air long enough to catch the next burst.
+              </figcaption>
+            </figure>
+            <div class="prose">
+              <p>
+                The sound arrives 230 milliseconds after the flash. By the time the boom reaches the camera, the
+                light on the roofs is already fading. That small delay is the last clue to how far away the city
+                is.
+              </p>
+            </div>
+          </section>
+          <section class="chapter try-light">
+            <div class="prose">
+              <h2>Relight the city</h2>
+              <p>
+                The five switches below cover 32 combinations for each of four views. Luz rendered each one
+                separately, so when a bulb goes dark its halo disappears with it.
+              </p>
+            </div>
+            <figure class="wide" id="relight" aria-label="Relight the city">
+              <div class="lighting-board">
+                <div class="stage">
+                  <div class="compare single" style="--pos: 50%">
+                    <div class="frames">
                       <img
-                        class="layer before"
+                        class="layer after"
                         loading="eager"
                         decoding="async"
                         width="1280"
@@ -290,247 +636,24 @@
                         src="/studies/base-439-1280.webp"
                         srcset="/studies/base-439-1280.webp 1280w, /studies/base-439-2560.webp 2560w"
                         sizes="(min-width:1650px) 1550px, 96vw"
-                        alt="The cable car above the iron viaduct."
-                      />
-                    </div>
-                  </div>
-                  <span class="flag a" aria-hidden="true">Your lighting</span
-                  ><span class="flag b" aria-hidden="true">Film</span>
-                  <div class="track">
-                    <span
-                      ><svg class="icon drag" aria-hidden="true" viewBox="0 0 24 24">
-                        <path d="m8.5 7.7-4.3 4.3 4.3 4.3m7-8.6 4.3 4.3-4.3 4.3" /></svg
-                    ></span>
-                  </div>
-                  <input
-                    class="wipe"
-                    disabled
-                    type="range"
-                    aria-label="Compare lighting. Percentage of the left image"
-                    min="0"
-                    max="100"
-                    step="1"
-                    value="50"
-                  />
-                </div>
-                <button
-                  type="button"
-                  class="expand-view"
-                  title="Enlarge and compare"
-                  aria-label="Enlarge and compare"
-                >
-                  <svg class="icon expand" aria-hidden="true" viewBox="0 0 24 24">
-                    <path d="M3.5 9V3.5H9m6 0h5.5V9m0 6v5.5H15m-6 0H3.5V15" />
-                  </svg>
-                </button>
-                <span id="load-light" role="status" hidden>Loading…</span>
-              </div>
-              <div class="controls">
-                <div class="pick-view">
-                  <label class="scene-pick"
-                    ><span id="view-name" aria-hidden="true">The viaduct</span
-                    ><svg class="icon chevron" aria-hidden="true" viewBox="0 0 24 24">
-                      <path d="M5 9l7 7 7-7" /></svg
-                    ><select id="lighting-view" aria-label="Camera view">
-                      <option value="161">The skyline</option>
-                      <option value="221">Rooftops</option>
-                      <option value="439" selected>The viaduct</option>
-                      <option value="532">The cable car</option>
-                    </select></label
-                  >
-                  <div class="shot-arrows">
-                    <button type="button" id="earlier" aria-label="Previous view">
-                      <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24">
-                        <path d="M2.5 12h18m-7.4-7.5 7.5 7.5-7.5 7.5" />
-                      </svg></button
-                    ><button type="button" id="later" aria-label="Next view">
-                      <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24">
-                        <path d="M2.5 12h18m-7.4-7.5 7.5 7.5-7.5 7.5" />
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-                <div class="switches" role="group" aria-label="Lighting effects">
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-checked="true"
-                    data-layer="8"
-                    title="Air between the buildings"
-                  >
-                    <span>Haze</span><i aria-hidden="true"></i></button
-                  ><button
-                    type="button"
-                    role="switch"
-                    aria-checked="true"
-                    data-layer="1"
-                    title="Bulbs and motes"
-                  >
-                    <span>Light points</span><i aria-hidden="true"></i></button
-                  ><button
-                    type="button"
-                    role="switch"
-                    aria-checked="true"
-                    data-layer="2"
-                    title="Lamps shining on surfaces"
-                  >
-                    <span>Direct light</span><i aria-hidden="true"></i></button
-                  ><button
-                    type="button"
-                    role="switch"
-                    aria-checked="true"
-                    data-layer="4"
-                    title="Color stored in the 3D light grid"
-                  >
-                    <span>Bounce light</span><i aria-hidden="true"></i></button
-                  ><button
-                    type="button"
-                    role="switch"
-                    aria-checked="true"
-                    data-layer="16"
-                    title="Halos around the highlights"
-                  >
-                    <span>Bloom</span><i aria-hidden="true"></i>
-                  </button>
-                </div>
-                <div class="light-tools">
-                  <button type="button" id="clear-lights">All off</button>
-                  <button type="button" id="compare-lights" aria-pressed="false">
-                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                      <path d="M12 2v20M9 5H3v14h6M15 5h6v14h-6" /></svg
-                    >Compare
-                  </button>
-                </div>
-              </div>
-            </div>
-            <figcaption>
-              <span id="light-note" aria-live="polite"
-                >Turn off the haze and look at the arch behind the cable car.</span
-              >
-              <div class="light-links">
-                <a
-                  href="/media/film.mp4#t=18.25"
-                  class="where"
-                  aria-label="00:18:06"
-                  data-play="film"
-                  data-frame="439"
-                  ><svg class="icon play" aria-hidden="true" viewBox="0 0 24 24">
-                    <path
-                      fill="currentColor"
-                      stroke="none"
-                      d="M5.9 4.08c0-.94 1.04-1.52 1.83-1.02L21 11.02a1.15 1.15 0 0 1 0 1.96L7.73 20.94c-.79.5-1.83-.08-1.83-1.02Z"
-                    /></svg
-                  ><span>00:18:06</span></a
-                >
-                <button type="button" class="line-link" id="copy-lights">
-                  <svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24">
-                    <rect x="8" y="8" width="12" height="13" rx="1.7" />
-                    <path d="M5 16H3V3h12v2" /></svg
-                  ><span>Copy link</span>
-                </button>
-                <a
-                  class="line-link"
-                  id="save-light"
-                  title="Download this render"
-                  href="/studies/base-439-2560.webp"
-                  download="Luz-439-31.webp"
-                  ><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24">
-                    <path d="M12 2v13m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
-                  ><span>Save</span></a
-                >
-              </div>
-            </figcaption>
-            <div id="link-feedback" role="status"></div>
-          </figure>
-          <section class="opening chapter" id="depth" aria-label="The viaduct">
-            <div class="prose">
-              <h2>The viaduct</h2>
-              <p>
-                Without haze, the iron bridge gets lost in the windows behind it. Haze softens the distant
-                buildings first, so the arch stands out. The pale blue under the tracks comes from streetlights
-                shining through the mist.
-              </p>
-            </div>
-            <details class="air-tests">
-              <summary class="prose">
-                <svg class="icon plus" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20" /></svg
-                >Compare haze and light in the mist
-              </summary>
-              <figure class="exhibit wide" data-collection="studies" aria-label="The viaduct">
-                <script type="application/json" class="choices">
-                  [
-                    {
-                      "left": "clear-439",
-                      "right": "base-439",
-                      "test": "No haze",
-                      "after": "With haze",
-                      "key": "clear",
-                      "tab": "Haze",
-                      "name": "Atmosphere",
-                      "watch": "The same arch, with and without haze.",
-                      "body": "The test sets the air to full transmission and zero scattered light. The sky stays in place.",
-                      "src": "src/luz.metal",
-                      "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L683-L886",
-                      "settings": "Frame 439  ·  25.27 mm  ·  68 samples  ·  24 fps",
-                      "x": 0.56,
-                      "y": 0.67,
-                      "zoom": 2.05,
-                      "n": 439,
-                      "tc": "00:18:06"
-                    },
-                    {
-                      "left": "scatter-439",
-                      "right": "base-439",
-                      "test": "Base mist",
-                      "after": "Lit mist",
-                      "key": "scatter",
-                      "tab": "Light in the mist",
-                      "name": "Light in mist",
-                      "watch": "The blue patch below the tracks comes from the streets.",
-                      "body": "Only the scattered streetlight drops out. The density, base tint and transmission stay fixed.",
-                      "src": "src/luz.metal",
-                      "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L881-L885",
-                      "settings": "Frame 439  ·  25.27 mm  ·  68 samples  ·  24 fps",
-                      "x": 0.65,
-                      "y": 0.31,
-                      "zoom": 2.63,
-                      "n": 439,
-                      "tc": "00:18:06"
-                    }
-                  ]
-                </script>
-                <span aria-hidden="true" class="test-mark" id="test-clear"></span
-                ><span aria-hidden="true" class="test-mark" id="test-scatter"></span>
-                <div class="stage">
-                  <div class="compare" style="--pos: 49%">
-                    <div class="frames">
-                      <img
-                        class="layer after"
-                        loading="lazy"
-                        decoding="async"
-                        width="1280"
-                        height="536"
-                        src="/studies/base-439-1280.webp"
-                        srcset="/studies/base-439-1280.webp 1280w, /studies/base-439-2560.webp 2560w"
-                        sizes="(min-width:1650px) 1550px, 96vw"
-                        alt="The same arch, with and without haze."
+                        alt="The viaduct with all five effects."
                       />
                       <div class="cutout">
                         <img
                           class="layer before"
-                          loading="lazy"
+                          loading="eager"
                           decoding="async"
                           width="1280"
                           height="536"
-                          src="/studies/clear-439-1280.webp"
-                          srcset="/studies/clear-439-1280.webp 1280w, /studies/clear-439-2560.webp 2560w"
+                          src="/studies/base-439-1280.webp"
+                          srcset="/studies/base-439-1280.webp 1280w, /studies/base-439-2560.webp 2560w"
                           sizes="(min-width:1650px) 1550px, 96vw"
-                          alt="No haze · The viaduct"
+                          alt="The cable car above the iron viaduct."
                         />
                       </div>
                     </div>
-                    <span class="flag a" aria-hidden="true">No haze</span
-                    ><span class="flag b" aria-hidden="true">With haze</span>
+                    <span class="flag a" aria-hidden="true">Your lighting</span
+                    ><span class="flag b" aria-hidden="true">Film</span>
                     <div class="track">
                       <span
                         ><svg class="icon drag" aria-hidden="true" viewBox="0 0 24 24">
@@ -539,1044 +662,120 @@
                     </div>
                     <input
                       class="wipe"
+                      disabled
                       type="range"
-                      aria-label="The viaduct. Percentage of the left image"
+                      aria-label="Compare lighting. Percentage of the left image"
                       min="0"
                       max="100"
                       step="1"
-                      value="49"
+                      value="50"
                     />
                   </div>
                   <button
-                    class="expand-view"
                     type="button"
-                    title="Enlarge comparison"
-                    aria-label="Enlarge comparison"
+                    class="expand-view"
+                    title="Enlarge and compare"
+                    aria-label="Enlarge and compare"
                   >
                     <svg class="icon expand" aria-hidden="true" viewBox="0 0 24 24">
                       <path d="M3.5 9V3.5H9m6 0h5.5V9m0 6v5.5H15m-6 0H3.5V15" />
                     </svg>
                   </button>
+                  <span id="load-light" role="status" hidden>Loading…</span>
                 </div>
-                <figcaption>
-                  <div class="switchrow">
-                    <label class="compare-choice"
-                      >Compare
-                      <span class="scene-pick"
-                        ><span class="effect-name" aria-hidden="true">Haze</span
-                        ><svg class="icon chevron" aria-hidden="true" viewBox="0 0 24 24">
-                          <path d="M5 9l7 7 7-7" /></svg
-                        ><select class="effect-select" aria-label="Choose a comparison">
-                          <option value="0">Haze</option>
-                          <option value="1">Light in the mist</option>
-                        </select></span
-                      ></label
-                    ><a
-                      href="/media/film.mp4#t=18.25"
-                      class="where"
-                      aria-label="00:18:06"
-                      data-play="film"
-                      data-frame="439"
-                      ><svg class="icon play" aria-hidden="true" viewBox="0 0 24 24">
-                        <path
-                          fill="currentColor"
-                          stroke="none"
-                          d="M5.9 4.08c0-.94 1.04-1.52 1.83-1.02L21 11.02a1.15 1.15 0 0 1 0 1.96L7.73 20.94c-.79.5-1.83-.08-1.83-1.02Z"
-                        /></svg
-                      ><span>00:18:06</span></a
+                <div class="controls">
+                  <div class="pick-view">
+                    <label class="scene-pick"
+                      ><span id="view-name" aria-hidden="true">The viaduct</span
+                      ><svg class="icon chevron" aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M5 9l7 7 7-7" /></svg
+                      ><select id="lighting-view" aria-label="Camera view">
+                        <option value="161">The skyline</option>
+                        <option value="221">Rooftops</option>
+                        <option value="439" selected>The viaduct</option>
+                        <option value="532">The cable car</option>
+                      </select></label
                     >
-                  </div>
-                  <p class="look" aria-live="polite">The same arch, with and without haze.</p>
-                  <details class="tech">
-                    <summary>
-                      <svg class="icon plus" aria-hidden="true" viewBox="0 0 24 24">
-                        <path d="M2 12h20M12 2v20" /></svg
-                      >Render settings
-                    </summary>
-                    <p class="test-text">
-                      The test sets the air to full transmission and zero scattered light. The sky stays in
-                      place.
-                    </p>
-                    <div class="params">
-                      <span class="test-settings">Frame 439 · 25.27 mm · 68 samples · 24 fps</span
-                      ><a href="#test-clear" class="test-link line-link">Link to this test</a
-                      ><a
-                        class="test-code line-link"
-                        href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L683-L886"
-                        rel="noopener"
-                        target="_blank"
-                        ><span>src/luz.metal</span
-                        ><svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
-                          <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg
-                      ></a>
-                    </div>
-                  </details>
-                </figcaption>
-              </figure>
-            </details>
-          </section>
-          <section class="chapter" id="windows">
-            <div class="prose">
-              <h2>Windows and lamps</h2>
-              <p>
-                The city has <strong>21,973,953 points of light</strong>. A row of dots can trace a roof from
-                across the valley. A separate lamp lights the plaster below it.
-              </p>
-            </div>
-            <figure class="exhibit wide" data-collection="studies" aria-label="Windows, bloom and air">
-              <script type="application/json" class="choices">
-                [
-                  {
-                    "left": "points-161",
-                    "right": "base-161",
-                    "test": "Points off",
-                    "after": "Points on",
-                    "key": "points",
-                    "tab": "Light points",
-                    "name": "Light points",
-                    "watch": "The windows go dark. The walls stay lit.",
-                    "body": "The test hides the bright dots and floating motes. Lamps and glowing materials stay active.",
-                    "src": "src/luz.metal",
-                    "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L2203-L2217",
-                    "settings": "Frame 161  ·  21.61 mm  ·  68 samples  ·  24 fps",
-                    "x": 0.795,
-                    "y": 0.49,
-                    "zoom": 2.95,
-                    "n": 161,
-                    "tc": "00:06:16"
-                  },
-                  {
-                    "left": "bloom-161",
-                    "right": "base-161",
-                    "test": "Bloom off",
-                    "after": "Bloom on",
-                    "key": "bloom",
-                    "tab": "Bloom",
-                    "name": "Bloom",
-                    "watch": "The core of each bulb stays the same size.",
-                    "body": "The test skips the bloom pyramid. Exposure, surface shading and the highlight curve stay fixed.",
-                    "src": "src/luz.metal",
-                    "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L2222-L2272",
-                    "settings": "Frame 161  ·  21.61 mm  ·  68 samples  ·  24 fps",
-                    "x": 0.735,
-                    "y": 0.39,
-                    "zoom": 3.1,
-                    "n": 161,
-                    "tc": "00:06:16"
-                  },
-                  {
-                    "left": "clear-161",
-                    "right": "base-161",
-                    "test": "Haze off",
-                    "after": "With haze",
-                    "key": "city",
-                    "tab": "Haze",
-                    "name": "Air over the city",
-                    "watch": "The smaller bridges recede into the haze.",
-                    "body": "The camera looks through 104 layers of air. The test bypasses all 104.",
-                    "src": "src/luz.metal",
-                    "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L683-L886",
-                    "settings": "Frame 161  ·  21.61 mm  ·  68 samples  ·  24 fps",
-                    "x": 0.536,
-                    "y": 0.58,
-                    "zoom": 2.46,
-                    "n": 161,
-                    "tc": "00:06:16"
-                  }
-                ]
-              </script>
-              <span aria-hidden="true" class="test-mark" id="test-points"></span
-              ><span aria-hidden="true" class="test-mark" id="test-bloom"></span
-              ><span aria-hidden="true" class="test-mark" id="test-city"></span>
-              <div class="stage">
-                <div class="compare" style="--pos: 49%">
-                  <div class="frames">
-                    <img
-                      class="layer after"
-                      loading="lazy"
-                      decoding="async"
-                      width="1280"
-                      height="536"
-                      src="/studies/base-161-1280.webp"
-                      srcset="/studies/base-161-1280.webp 1280w, /studies/base-161-2560.webp 2560w"
-                      sizes="(min-width:1650px) 1550px, 96vw"
-                      alt="The windows go dark. The walls stay lit."
-                    />
-                    <div class="cutout">
-                      <img
-                        class="layer before"
-                        loading="lazy"
-                        decoding="async"
-                        width="1280"
-                        height="536"
-                        src="/studies/points-161-1280.webp"
-                        srcset="/studies/points-161-1280.webp 1280w, /studies/points-161-2560.webp 2560w"
-                        sizes="(min-width:1650px) 1550px, 96vw"
-                        alt="Points off · Windows, bloom and air"
-                      />
+                    <div class="shot-arrows">
+                      <button type="button" id="earlier" aria-label="Previous view">
+                        <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24">
+                          <path d="M2.5 12h18m-7.4-7.5 7.5 7.5-7.5 7.5" />
+                        </svg></button
+                      ><button type="button" id="later" aria-label="Next view">
+                        <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24">
+                          <path d="M2.5 12h18m-7.4-7.5 7.5 7.5-7.5 7.5" />
+                        </svg>
+                      </button>
                     </div>
                   </div>
-                  <span class="flag a" aria-hidden="true">Points off</span
-                  ><span class="flag b" aria-hidden="true">Points on</span>
-                  <div class="track">
-                    <span
-                      ><svg class="icon drag" aria-hidden="true" viewBox="0 0 24 24">
-                        <path d="m8.5 7.7-4.3 4.3 4.3 4.3m7-8.6 4.3 4.3-4.3 4.3" /></svg
-                    ></span>
-                  </div>
-                  <input
-                    class="wipe"
-                    type="range"
-                    aria-label="Windows, bloom and air. Percentage of the left image"
-                    min="0"
-                    max="100"
-                    step="1"
-                    value="49"
-                  />
-                </div>
-                <button
-                  class="expand-view"
-                  type="button"
-                  title="Enlarge comparison"
-                  aria-label="Enlarge comparison"
-                >
-                  <svg class="icon expand" aria-hidden="true" viewBox="0 0 24 24">
-                    <path d="M3.5 9V3.5H9m6 0h5.5V9m0 6v5.5H15m-6 0H3.5V15" />
-                  </svg>
-                </button>
-              </div>
-              <figcaption>
-                <div class="switchrow">
-                  <label class="compare-choice"
-                    >Compare
-                    <span class="scene-pick"
-                      ><span class="effect-name" aria-hidden="true">Light points</span
-                      ><svg class="icon chevron" aria-hidden="true" viewBox="0 0 24 24">
-                        <path d="M5 9l7 7 7-7" /></svg
-                      ><select class="effect-select" aria-label="Choose a comparison">
-                        <option value="0">Light points</option>
-                        <option value="1">Bloom</option>
-                        <option value="2">Haze</option>
-                      </select></span
-                    ></label
-                  ><a
-                    href="/media/film.mp4#t=6.6667"
-                    class="where"
-                    aria-label="00:06:16"
-                    data-play="film"
-                    data-frame="161"
-                    ><svg class="icon play" aria-hidden="true" viewBox="0 0 24 24">
-                      <path
-                        fill="currentColor"
-                        stroke="none"
-                        d="M5.9 4.08c0-.94 1.04-1.52 1.83-1.02L21 11.02a1.15 1.15 0 0 1 0 1.96L7.73 20.94c-.79.5-1.83-.08-1.83-1.02Z"
-                      /></svg
-                    ><span>00:06:16</span></a
-                  >
-                </div>
-                <p class="look" aria-live="polite">The windows go dark. The walls stay lit.</p>
-                <details class="tech">
-                  <summary>
-                    <svg class="icon plus" aria-hidden="true" viewBox="0 0 24 24">
-                      <path d="M2 12h20M12 2v20" /></svg
-                    >Render settings
-                  </summary>
-                  <p class="test-text">
-                    The test hides the bright dots and floating motes. Lamps and glowing materials stay active.
-                  </p>
-                  <div class="params">
-                    <span class="test-settings">Frame 161 · 21.61 mm · 68 samples · 24 fps</span
-                    ><a href="#test-points" class="test-link line-link">Link to this test</a
-                    ><a
-                      class="test-code line-link"
-                      href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L2203-L2217"
-                      rel="noopener"
-                      target="_blank"
-                      ><span>src/luz.metal</span
-                      ><svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
-                        <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg
-                    ></a>
-                  </div>
-                </details>
-              </figcaption>
-            </figure>
-            <div class="prose">
-              <p>
-                The soft halo around a window appears after rendering. Luz spreads the brightest pixels over
-                their neighbors. That glow is called <strong>bloom</strong>.
-              </p>
-            </div>
-          </section>
-          <section class="chapter" id="shadow">
-            <div class="prose">
-              <h2>Six lamps on a cable car</h2>
-              <p>
-                The turquoise light above the door falls across the passengers. Its reach ends just 3.68 meters
-                from the lamp. Beyond the railing, the skyline keeps its own color.
-              </p>
-            </div>
-            <figure
-              class="exhibit wide"
-              data-collection="studies"
-              aria-label="The cable car and the streets below"
-            >
-              <script type="application/json" class="choices">
-                [
-                  {
-                    "left": "direct-532",
-                    "right": "base-532",
-                    "test": "Lamps off",
-                    "after": "Lamps on",
-                    "key": "direct",
-                    "tab": "Lamps",
-                    "name": "Direct light",
-                    "watch": "The biggest change is on the blue door.",
-                    "body": "The shader skips fixed and moving lamps on opaque surfaces. The indirect light grid and haze stay active.",
-                    "src": "src/luz.metal",
-                    "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L1753-L1800",
-                    "settings": "Frame 532  ·  24.96 mm  ·  68 samples  ·  24 fps",
-                    "x": 0.752,
-                    "y": 0.42,
-                    "zoom": 2.05,
-                    "n": 532,
-                    "tc": "00:22:03"
-                  },
-                  {
-                    "left": "field-221",
-                    "right": "base-221",
-                    "test": "Stored color off",
-                    "after": "Stored color on",
-                    "key": "field",
-                    "tab": "Stored color",
-                    "name": "Color bleed",
-                    "watch": "The houses on the left pick up color in shadow.",
-                    "body": "The grid starts with zero RGB. It still records where walls block light.",
-                    "src": "src/luz.metal",
-                    "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L84-L106",
-                    "settings": "Frame 221  ·  20.97 mm  ·  68 samples  ·  24 fps",
-                    "x": 0.207,
-                    "y": 0.4,
-                    "zoom": 2.7,
-                    "n": 221,
-                    "tc": "00:09:04"
-                  },
-                  {
-                    "left": "mixing-532",
-                    "right": "base-532",
-                    "test": "Local cells only",
-                    "after": "Six passes",
-                    "key": "mixing",
-                    "tab": "Neighboring cells",
-                    "name": "Diffusion",
-                    "watch": "The shaded walls beyond the railing pick up a violet tint.",
-                    "body": "Each cell keeps its initial color. The grid still tracks where walls block light.",
-                    "src": "src/luz.metal",
-                    "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L97-L106",
-                    "settings": "Frame 532  ·  24.96 mm  ·  68 samples  ·  24 fps",
-                    "x": 0.445,
-                    "y": 0.4,
-                    "zoom": 2.55,
-                    "n": 532,
-                    "tc": "00:22:03"
-                  },
-                  {
-                    "left": "tracing-532",
-                    "right": "base-532",
-                    "test": "Local rays off",
-                    "after": "Local rays on",
-                    "key": "tracing",
-                    "tab": "Local rays",
-                    "name": "Ray tracing",
-                    "watch": "Fine shadows appear along the seams of the cabin.",
-                    "body": "The test disables short shadow, bounce and reflection rays together.",
-                    "src": "src/luz.metal",
-                    "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L1743-L1840",
-                    "settings": "Frame 532  ·  24.96 mm  ·  68 samples  ·  24 fps",
-                    "x": 0.765,
-                    "y": 0.45,
-                    "zoom": 2.38,
-                    "n": 532,
-                    "tc": "00:22:03"
-                  }
-                ]
-              </script>
-              <span aria-hidden="true" class="test-mark" id="test-direct"></span
-              ><span aria-hidden="true" class="test-mark" id="test-field"></span
-              ><span aria-hidden="true" class="test-mark" id="test-mixing"></span
-              ><span aria-hidden="true" class="test-mark" id="test-tracing"></span>
-              <div class="stage">
-                <div class="compare" style="--pos: 49%">
-                  <div class="frames">
-                    <img
-                      class="layer after"
-                      loading="lazy"
-                      decoding="async"
-                      width="1280"
-                      height="536"
-                      src="/studies/base-532-1280.webp"
-                      srcset="/studies/base-532-1280.webp 1280w, /studies/base-532-2560.webp 2560w"
-                      sizes="(min-width:1650px) 1550px, 96vw"
-                      alt="The biggest change is on the blue door."
-                    />
-                    <div class="cutout">
-                      <img
-                        class="layer before"
-                        loading="lazy"
-                        decoding="async"
-                        width="1280"
-                        height="536"
-                        src="/studies/direct-532-1280.webp"
-                        srcset="/studies/direct-532-1280.webp 1280w, /studies/direct-532-2560.webp 2560w"
-                        sizes="(min-width:1650px) 1550px, 96vw"
-                        alt="Lamps off · The cable car and the streets below"
-                      />
-                    </div>
-                  </div>
-                  <span class="flag a" aria-hidden="true">Lamps off</span
-                  ><span class="flag b" aria-hidden="true">Lamps on</span>
-                  <div class="track">
-                    <span
-                      ><svg class="icon drag" aria-hidden="true" viewBox="0 0 24 24">
-                        <path d="m8.5 7.7-4.3 4.3 4.3 4.3m7-8.6 4.3 4.3-4.3 4.3" /></svg
-                    ></span>
-                  </div>
-                  <input
-                    class="wipe"
-                    type="range"
-                    aria-label="The cable car and the streets below. Percentage of the left image"
-                    min="0"
-                    max="100"
-                    step="1"
-                    value="49"
-                  />
-                </div>
-                <button
-                  class="expand-view"
-                  type="button"
-                  title="Enlarge comparison"
-                  aria-label="Enlarge comparison"
-                >
-                  <svg class="icon expand" aria-hidden="true" viewBox="0 0 24 24">
-                    <path d="M3.5 9V3.5H9m6 0h5.5V9m0 6v5.5H15m-6 0H3.5V15" />
-                  </svg>
-                </button>
-              </div>
-              <figcaption>
-                <div class="switchrow">
-                  <label class="compare-choice"
-                    >Compare
-                    <span class="scene-pick"
-                      ><span class="effect-name" aria-hidden="true">Lamps</span
-                      ><svg class="icon chevron" aria-hidden="true" viewBox="0 0 24 24">
-                        <path d="M5 9l7 7 7-7" /></svg
-                      ><select class="effect-select" aria-label="Choose a comparison">
-                        <option value="0">Lamps</option>
-                        <option value="1">Stored color</option>
-                        <option value="2">Neighboring cells</option>
-                        <option value="3">Local rays</option>
-                      </select></span
-                    ></label
-                  ><a
-                    href="/media/film.mp4#t=22.125"
-                    class="where"
-                    aria-label="00:22:03"
-                    data-play="film"
-                    data-frame="532"
-                    ><svg class="icon play" aria-hidden="true" viewBox="0 0 24 24">
-                      <path
-                        fill="currentColor"
-                        stroke="none"
-                        d="M5.9 4.08c0-.94 1.04-1.52 1.83-1.02L21 11.02a1.15 1.15 0 0 1 0 1.96L7.73 20.94c-.79.5-1.83-.08-1.83-1.02Z"
-                      /></svg
-                    ><span>00:22:03</span></a
-                  >
-                </div>
-                <p class="look" aria-live="polite">The biggest change is on the blue door.</p>
-                <details class="tech">
-                  <summary>
-                    <svg class="icon plus" aria-hidden="true" viewBox="0 0 24 24">
-                      <path d="M2 12h20M12 2v20" /></svg
-                    >Render settings
-                  </summary>
-                  <p class="test-text">
-                    The shader skips fixed and moving lamps on opaque surfaces. The indirect light grid and haze
-                    stay active.
-                  </p>
-                  <div class="params">
-                    <span class="test-settings">Frame 532 · 24.96 mm · 68 samples · 24 fps</span
-                    ><a href="#test-direct" class="test-link line-link">Link to this test</a
-                    ><a
-                      class="test-code line-link"
-                      href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L1753-L1800"
-                      rel="noopener"
-                      target="_blank"
-                      ><span>src/luz.metal</span
-                      ><svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
-                        <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg
-                    ></a>
-                  </div>
-                </details>
-              </figcaption>
-            </figure>
-            <div class="prose">
-              <p>
-                Some light bounces off the walls and into the shadows. To estimate it, Luz divides the city into
-                three-meter cubes. Each cube shares color with its six neighbors. After six rounds, a street can
-                tint the balconies above it.
-              </p>
-              <p>
-                A railing is much thinner than a cube. At close range, Luz traces rays through the model to find
-                the narrow shadows beneath the rail.
-              </p>
-            </div>
-          </section>
-          <section class="chapter" id="close">
-            <div class="prose">
-              <h2>Marigolds and candle wax</h2>
-              <p>
-                The bridge doubles as a long orange lamp. Its light falls strongest on surfaces facing the
-                flowers, including the underside of Dante’s jaw.
-              </p>
-            </div>
-            <figure
-              class="exhibit wide"
-              data-collection="studies"
-              aria-label="Marigolds, candle wax and the petal"
-            >
-              <script type="application/json" class="choices">
-                [
-                  {
-                    "left": "deck-52",
-                    "right": "bridge-52",
-                    "test": "No orange fill",
-                    "after": "With fill",
-                    "key": "deck",
-                    "tab": "Marigolds",
-                    "name": "Marigold bridge",
-                    "watch": "The petals stay bright on both sides.",
-                    "body": "The orange fill fades from 21 cm to 3.06 m above the flowers. The test removes that fill.",
-                    "src": "src/luz.metal",
-                    "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L1682-L1688",
-                    "settings": "Frame 52  ·  27.79 mm  ·  68 samples  ·  24 fps",
-                    "x": 0.482,
-                    "y": 0.687,
-                    "zoom": 2.58,
-                    "n": 52,
-                    "tc": "00:02:03"
-                  },
-                  {
-                    "left": "base-1036",
-                    "right": "wax-1036",
-                    "test": "Base materials",
-                    "after": "Lit wax",
-                    "key": "wax",
-                    "tab": "Candle",
-                    "name": "Candlelight",
-                    "watch": "The glow reaches below the lip of the candle.",
-                    "body": "The full candle shader changes wax transmission, flame color and surface texture together.",
-                    "src": "impressions/cera.py",
-                    "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/impressions/cera.py#L14-L35",
-                    "settings": "Frame 1,036  ·  40.78 mm  ·  147 samples  ·  24 fps",
-                    "x": 0.775,
-                    "y": 0.532,
-                    "zoom": 2.85,
-                    "n": 1036,
-                    "tc": "00:43:03"
-                  },
-                  {
-                    "left": "base-1242",
-                    "right": "cool-1242",
-                    "test": "Cool rim off",
-                    "after": "Cool rim on",
-                    "key": "cool",
-                    "tab": "Petal",
-                    "name": "Cool rim",
-                    "watch": "A thin blue line catches Miguel’s hair.",
-                    "body": "The skylight fades out within 62 cm of the head. The petal still lights the palm in both renders.",
-                    "src": "impressions/azul.inc",
-                    "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/impressions/azul.inc#L1-L20",
-                    "settings": "Frame 1,242  ·  45.26 mm  ·  133 samples  ·  24 fps",
-                    "x": 0.415,
-                    "y": 0.424,
-                    "zoom": 2.04,
-                    "n": 1242,
-                    "tc": "00:51:17"
-                  }
-                ]
-              </script>
-              <span aria-hidden="true" class="test-mark" id="test-deck"></span
-              ><span aria-hidden="true" class="test-mark" id="test-wax"></span
-              ><span aria-hidden="true" class="test-mark" id="test-cool"></span>
-              <div class="stage">
-                <div class="compare" style="--pos: 49%">
-                  <div class="frames">
-                    <img
-                      class="layer after"
-                      loading="lazy"
-                      decoding="async"
-                      width="1280"
-                      height="536"
-                      src="/studies/bridge-52-1280.webp"
-                      srcset="/studies/bridge-52-1280.webp 1280w, /studies/bridge-52-2560.webp 2560w"
-                      sizes="(min-width:1650px) 1550px, 96vw"
-                      alt="The petals stay bright on both sides."
-                    />
-                    <div class="cutout">
-                      <img
-                        class="layer before"
-                        loading="lazy"
-                        decoding="async"
-                        width="1280"
-                        height="536"
-                        src="/studies/deck-52-1280.webp"
-                        srcset="/studies/deck-52-1280.webp 1280w, /studies/deck-52-2560.webp 2560w"
-                        sizes="(min-width:1650px) 1550px, 96vw"
-                        alt="No orange fill · Marigolds, candle wax and the petal"
-                      />
-                    </div>
-                  </div>
-                  <span class="flag a" aria-hidden="true">No orange fill</span
-                  ><span class="flag b" aria-hidden="true">With fill</span>
-                  <div class="track">
-                    <span
-                      ><svg class="icon drag" aria-hidden="true" viewBox="0 0 24 24">
-                        <path d="m8.5 7.7-4.3 4.3 4.3 4.3m7-8.6 4.3 4.3-4.3 4.3" /></svg
-                    ></span>
-                  </div>
-                  <input
-                    class="wipe"
-                    type="range"
-                    aria-label="Marigolds, candle wax and the petal. Percentage of the left image"
-                    min="0"
-                    max="100"
-                    step="1"
-                    value="49"
-                  />
-                </div>
-                <button
-                  class="expand-view"
-                  type="button"
-                  title="Enlarge comparison"
-                  aria-label="Enlarge comparison"
-                >
-                  <svg class="icon expand" aria-hidden="true" viewBox="0 0 24 24">
-                    <path d="M3.5 9V3.5H9m6 0h5.5V9m0 6v5.5H15m-6 0H3.5V15" />
-                  </svg>
-                </button>
-              </div>
-              <figcaption>
-                <div class="switchrow">
-                  <label class="compare-choice"
-                    >Compare
-                    <span class="scene-pick"
-                      ><span class="effect-name" aria-hidden="true">Marigolds</span
-                      ><svg class="icon chevron" aria-hidden="true" viewBox="0 0 24 24">
-                        <path d="M5 9l7 7 7-7" /></svg
-                      ><select class="effect-select" aria-label="Choose a comparison">
-                        <option value="0">Marigolds</option>
-                        <option value="1">Candle</option>
-                        <option value="2">Petal</option>
-                      </select></span
-                    ></label
-                  ><a
-                    href="/media/film.mp4#t=2.125"
-                    class="where"
-                    aria-label="00:02:03"
-                    data-play="film"
-                    data-frame="52"
-                    ><svg class="icon play" aria-hidden="true" viewBox="0 0 24 24">
-                      <path
-                        fill="currentColor"
-                        stroke="none"
-                        d="M5.9 4.08c0-.94 1.04-1.52 1.83-1.02L21 11.02a1.15 1.15 0 0 1 0 1.96L7.73 20.94c-.79.5-1.83-.08-1.83-1.02Z"
-                      /></svg
-                    ><span>00:02:03</span></a
-                  >
-                </div>
-                <p class="look" aria-live="polite">The petals stay bright on both sides.</p>
-                <details class="tech">
-                  <summary>
-                    <svg class="icon plus" aria-hidden="true" viewBox="0 0 24 24">
-                      <path d="M2 12h20M12 2v20" /></svg
-                    >Render settings
-                  </summary>
-                  <p class="test-text">
-                    The orange fill fades from 21 cm to 3.06 m above the flowers. The test removes that fill.
-                  </p>
-                  <div class="params">
-                    <span class="test-settings">Frame 52 · 27.79 mm · 68 samples · 24 fps</span
-                    ><a href="#test-deck" class="test-link line-link">Link to this test</a
-                    ><a
-                      class="test-code line-link"
-                      href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L1682-L1688"
-                      rel="noopener"
-                      target="_blank"
-                      ><span>src/luz.metal</span
-                      ><svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
-                        <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg
-                    ></a>
-                  </div>
-                </details>
-              </figcaption>
-            </figure>
-            <div class="prose">
-              <p>
-                In the candle shot, red light travels farther through the wax than blue. That leaves a band of
-                amber just below the rim.
-              </p>
-              <p>
-                When a single petal lights Miguel’s face, a cool edge from the opening overhead separates his
-                hair from the rock.
-              </p>
-            </div>
-          </section>
-          <section class="chapter" id="camera">
-            <div class="prose">
-              <h2>A shorter shutter</h2>
-              <p>
-                The rooftops blurred during the first flight tests. At 24 frames per second, a 180° shutter
-                records 20.8 milliseconds of movement in each frame. That was long enough to blur whole rows of
-                tiles.
-              </p>
-            </div>
-            <figure class="exhibit wide" data-collection="studies" aria-label="Motion blur">
-              <script type="application/json" class="choices">
-                [
-                  {
-                    "left": "long-221",
-                    "right": "base-221",
-                    "test": "180° shutter",
-                    "after": "52.56° shutter",
-                    "key": "flight",
-                    "tab": "Rooftops",
-                    "name": "Flight shutter",
-                    "watch": "The nearest roof tiles show the difference.",
-                    "body": "Both renders use 68 samples at the same frame center. The shutter covers 50% or 14.6% of a frame.",
-                    "src": "impressions/reel.py",
-                    "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/impressions/reel.py#L71-L79",
-                    "settings": "Frame 221  ·  20.97 mm  ·  68 samples  ·  24 fps",
-                    "x": 0.189,
-                    "y": 0.34,
-                    "zoom": 3.16,
-                    "n": 221,
-                    "tc": "00:09:04"
-                  },
-                  {
-                    "left": "long-712",
-                    "right": "base-712",
-                    "test": "180° shutter",
-                    "after": "65.16° shutter",
-                    "key": "train",
-                    "tab": "Tram",
-                    "name": "Tram shutter",
-                    "watch": "The camera tracks the tram. The rails blur beneath it.",
-                    "body": "Both cameras follow the same track. The shorter shutter covers 18.1% of a frame.",
-                    "src": "impressions/reel.py",
-                    "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/impressions/reel.py#L71-L79",
-                    "settings": "Frame 712  ·  26.66 mm  ·  62 samples  ·  24 fps",
-                    "x": 0.79,
-                    "y": 0.742,
-                    "zoom": 3.34,
-                    "n": 712,
-                    "tc": "00:29:15"
-                  }
-                ]
-              </script>
-              <span aria-hidden="true" class="test-mark" id="test-flight"></span
-              ><span aria-hidden="true" class="test-mark" id="test-train"></span>
-              <div class="stage">
-                <div class="compare" style="--pos: 49%">
-                  <div class="frames">
-                    <img
-                      class="layer after"
-                      loading="lazy"
-                      decoding="async"
-                      width="1280"
-                      height="536"
-                      src="/studies/base-221-1280.webp"
-                      srcset="/studies/base-221-1280.webp 1280w, /studies/base-221-2560.webp 2560w"
-                      sizes="(min-width:1650px) 1550px, 96vw"
-                      alt="The nearest roof tiles show the difference."
-                    />
-                    <div class="cutout">
-                      <img
-                        class="layer before"
-                        loading="lazy"
-                        decoding="async"
-                        width="1280"
-                        height="536"
-                        src="/studies/long-221-1280.webp"
-                        srcset="/studies/long-221-1280.webp 1280w, /studies/long-221-2560.webp 2560w"
-                        sizes="(min-width:1650px) 1550px, 96vw"
-                        alt="180° shutter · Motion blur"
-                      />
-                    </div>
-                  </div>
-                  <span class="flag a" aria-hidden="true">180° shutter</span
-                  ><span class="flag b" aria-hidden="true">52.56° shutter</span>
-                  <div class="track">
-                    <span
-                      ><svg class="icon drag" aria-hidden="true" viewBox="0 0 24 24">
-                        <path d="m8.5 7.7-4.3 4.3 4.3 4.3m7-8.6 4.3 4.3-4.3 4.3" /></svg
-                    ></span>
-                  </div>
-                  <input
-                    class="wipe"
-                    type="range"
-                    aria-label="Motion blur. Percentage of the left image"
-                    min="0"
-                    max="100"
-                    step="1"
-                    value="49"
-                  />
-                </div>
-                <button
-                  class="expand-view"
-                  type="button"
-                  title="Enlarge comparison"
-                  aria-label="Enlarge comparison"
-                >
-                  <svg class="icon expand" aria-hidden="true" viewBox="0 0 24 24">
-                    <path d="M3.5 9V3.5H9m6 0h5.5V9m0 6v5.5H15m-6 0H3.5V15" />
-                  </svg>
-                </button>
-              </div>
-              <figcaption>
-                <div class="switchrow">
-                  <label class="compare-choice"
-                    >Compare
-                    <span class="scene-pick"
-                      ><span class="effect-name" aria-hidden="true">Rooftops</span
-                      ><svg class="icon chevron" aria-hidden="true" viewBox="0 0 24 24">
-                        <path d="M5 9l7 7 7-7" /></svg
-                      ><select class="effect-select" aria-label="Choose a comparison">
-                        <option value="0">Rooftops</option>
-                        <option value="1">Tram</option>
-                      </select></span
-                    ></label
-                  ><a
-                    href="/media/film.mp4#t=9.1667"
-                    class="where"
-                    aria-label="00:09:04"
-                    data-play="film"
-                    data-frame="221"
-                    ><svg class="icon play" aria-hidden="true" viewBox="0 0 24 24">
-                      <path
-                        fill="currentColor"
-                        stroke="none"
-                        d="M5.9 4.08c0-.94 1.04-1.52 1.83-1.02L21 11.02a1.15 1.15 0 0 1 0 1.96L7.73 20.94c-.79.5-1.83-.08-1.83-1.02Z"
-                      /></svg
-                    ><span>00:09:04</span></a
-                  >
-                </div>
-                <p class="look" aria-live="polite">The nearest roof tiles show the difference.</p>
-                <details class="tech">
-                  <summary>
-                    <svg class="icon plus" aria-hidden="true" viewBox="0 0 24 24">
-                      <path d="M2 12h20M12 2v20" /></svg
-                    >Render settings
-                  </summary>
-                  <p class="test-text">
-                    Both renders use 68 samples at the same frame center. The shutter covers 50% or 14.6% of a
-                    frame.
-                  </p>
-                  <div class="params">
-                    <span class="test-settings">Frame 221 · 20.97 mm · 68 samples · 24 fps</span
-                    ><a href="#test-flight" class="test-link line-link">Link to this test</a
-                    ><a
-                      class="test-code line-link"
-                      href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/impressions/reel.py#L71-L79"
-                      rel="noopener"
-                      target="_blank"
-                      ><span>impressions/reel.py</span
-                      ><svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
-                        <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg
-                    ></a>
-                  </div>
-                </details>
-              </figcaption>
-            </figure>
-            <div class="prose">
-              <p>The flight uses a 6.1 ms exposure. The tram uses 7.5 ms. Both shots still play at 24 fps.</p>
-            </div>
-          </section>
-          <section class="chapter" id="fireworks">
-            <div class="prose">
-              <h2>Fireworks</h2>
-              <p>
-                The first flash loses half its brightness in 97 milliseconds. The rooftops catch it for an
-                instant. The smoke holds its color for seconds.
-              </p>
-            </div>
-            <figure class="exhibit wide" data-collection="studies" aria-label="Light from the fireworks">
-              <script type="application/json" class="choices">
-                [
-                  {
-                    "left": "flashes-1844",
-                    "right": "base-1844",
-                    "test": "Trails only",
-                    "after": "Light on the city",
-                    "key": "flashes",
-                    "tab": "Fireworks",
-                    "name": "Fireworks",
-                    "watch": "The trails stay the same. The light on the roofs changes.",
-                    "body": "The test skips the flash in the air and on surfaces. Particle motion stays fixed.",
-                    "src": "src/luz.metal",
-                    "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L1942-L1959",
-                    "settings": "Frame 1,844  ·  21.57 mm  ·  60 samples  ·  24 fps",
-                    "x": 0.24,
-                    "y": 0.68,
-                    "zoom": 2.5,
-                    "n": 1844,
-                    "tc": "01:16:19"
-                  }
-                ]
-              </script>
-              <span aria-hidden="true" class="test-mark" id="test-flashes"></span>
-              <div class="stage">
-                <div class="compare" style="--pos: 49%">
-                  <div class="frames">
-                    <img
-                      class="layer after"
-                      loading="lazy"
-                      decoding="async"
-                      width="1280"
-                      height="536"
-                      src="/studies/base-1844-1280.webp"
-                      srcset="/studies/base-1844-1280.webp 1280w, /studies/base-1844-2560.webp 2560w"
-                      sizes="(min-width:1650px) 1550px, 96vw"
-                      alt="The trails stay the same. The light on the roofs changes."
-                    />
-                    <div class="cutout">
-                      <img
-                        class="layer before"
-                        loading="lazy"
-                        decoding="async"
-                        width="1280"
-                        height="536"
-                        src="/studies/flashes-1844-1280.webp"
-                        srcset="/studies/flashes-1844-1280.webp 1280w, /studies/flashes-1844-2560.webp 2560w"
-                        sizes="(min-width:1650px) 1550px, 96vw"
-                        alt="Trails only · Light from the fireworks"
-                      />
-                    </div>
-                  </div>
-                  <span class="flag a" aria-hidden="true">Trails only</span
-                  ><span class="flag b" aria-hidden="true">Light on the city</span>
-                  <div class="track">
-                    <span
-                      ><svg class="icon drag" aria-hidden="true" viewBox="0 0 24 24">
-                        <path d="m8.5 7.7-4.3 4.3 4.3 4.3m7-8.6 4.3 4.3-4.3 4.3" /></svg
-                    ></span>
-                  </div>
-                  <input
-                    class="wipe"
-                    type="range"
-                    aria-label="Light from the fireworks. Percentage of the left image"
-                    min="0"
-                    max="100"
-                    step="1"
-                    value="49"
-                  />
-                </div>
-                <button
-                  class="expand-view"
-                  type="button"
-                  title="Enlarge comparison"
-                  aria-label="Enlarge comparison"
-                >
-                  <svg class="icon expand" aria-hidden="true" viewBox="0 0 24 24">
-                    <path d="M3.5 9V3.5H9m6 0h5.5V9m0 6v5.5H15m-6 0H3.5V15" />
-                  </svg>
-                </button>
-              </div>
-              <figcaption>
-                <div class="switchrow">
-                  <span class="effect-name">Flash on the rooftops</span
-                  ><a
-                    href="/media/film.mp4#t=76.7917"
-                    class="where"
-                    aria-label="01:16:19"
-                    data-play="film"
-                    data-frame="1844"
-                    ><svg class="icon play" aria-hidden="true" viewBox="0 0 24 24">
-                      <path
-                        fill="currentColor"
-                        stroke="none"
-                        d="M5.9 4.08c0-.94 1.04-1.52 1.83-1.02L21 11.02a1.15 1.15 0 0 1 0 1.96L7.73 20.94c-.79.5-1.83-.08-1.83-1.02Z"
-                      /></svg
-                    ><span>01:16:19</span></a
-                  >
-                </div>
-                <p class="look" aria-live="polite">The trails stay the same. The light on the roofs changes.</p>
-                <details class="tech">
-                  <summary>
-                    <svg class="icon plus" aria-hidden="true" viewBox="0 0 24 24">
-                      <path d="M2 12h20M12 2v20" /></svg
-                    >Render settings
-                  </summary>
-                  <p class="test-text">
-                    The test skips the flash in the air and on surfaces. Particle motion stays fixed.
-                  </p>
-                  <div class="params">
-                    <span class="test-settings">Frame 1,844 · 21.57 mm · 60 samples · 24 fps</span
-                    ><a href="#test-flashes" class="test-link line-link">Link to this test</a
-                    ><a
-                      class="test-code line-link"
-                      href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L1942-L1959"
-                      rel="noopener"
-                      target="_blank"
-                      ><span>src/luz.metal</span
-                      ><svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
-                        <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg
-                    ></a>
-                  </div>
-                </details>
-              </figcaption>
-            </figure>
-            <div class="prose">
-              <p>
-                The boom arrives <strong>230 milliseconds</strong> after the flash. With the gap removed, the
-                same burst sounds much closer.
-              </p>
-              <figure class="burst">
-                <video
-                  id="explosion"
-                  controls
-                  playsinline
-                  preload="none"
-                  width="1280"
-                  height="536"
-                  poster="/media/burst.webp"
-                  aria-label="Fireworks over the arena with isolated sound effects"
-                  src="/media/burst-far.mp4"
-                >
-                  <track kind="captions" label="English" srclang="en" src="/media/burst-far.vtt" />
-                </video>
-                <figcaption>
-                  <div class="modes" role="group" aria-label="Sound timing">
-                    <button data-burst="far" aria-pressed="true">
-                      <svg class="icon play" aria-hidden="true" viewBox="0 0 24 24">
-                        <path
-                          fill="currentColor"
-                          stroke="none"
-                          d="M5.9 4.08c0-.94 1.04-1.52 1.83-1.02L21 11.02a1.15 1.15 0 0 1 0 1.96L7.73 20.94c-.79.5-1.83-.08-1.83-1.02Z"
-                        /></svg
-                      >Film timing</button
-                    ><button data-burst="near" aria-pressed="false">
-                      <svg class="icon play" aria-hidden="true" viewBox="0 0 24 24">
-                        <path
-                          fill="currentColor"
-                          stroke="none"
-                          d="M5.9 4.08c0-.94 1.04-1.52 1.83-1.02L21 11.02a1.15 1.15 0 0 1 0 1.96L7.73 20.94c-.79.5-1.83-.08-1.83-1.02Z"
-                        /></svg
-                      >No delay
+                  <div class="switches" role="group" aria-label="Lighting effects">
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked="true"
+                      data-layer="8"
+                      title="Air between the buildings"
+                    >
+                      <span>Haze</span><i aria-hidden="true"></i></button
+                    ><button
+                      type="button"
+                      role="switch"
+                      aria-checked="true"
+                      data-layer="1"
+                      title="Bulbs and motes"
+                    >
+                      <span>Light points</span><i aria-hidden="true"></i></button
+                    ><button
+                      type="button"
+                      role="switch"
+                      aria-checked="true"
+                      data-layer="2"
+                      title="Lamps shining on surfaces"
+                    >
+                      <span>Direct light</span><i aria-hidden="true"></i></button
+                    ><button
+                      type="button"
+                      role="switch"
+                      aria-checked="true"
+                      data-layer="4"
+                      title="Color stored in the 3D light grid"
+                    >
+                      <span>Bounce light</span><i aria-hidden="true"></i></button
+                    ><button
+                      type="button"
+                      role="switch"
+                      aria-checked="true"
+                      data-layer="16"
+                      title="Halos around the highlights"
+                    >
+                      <span>Bloom</span><i aria-hidden="true"></i>
                     </button>
                   </div>
-                  <span id="impact" class="assist" aria-live="polite"></span>
-                </figcaption>
-              </figure>
-            </div>
+                  <div class="light-tools">
+                    <button type="button" id="clear-lights">All off</button>
+                    <button type="button" id="compare-lights" aria-pressed="false">
+                      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M12 2v20M9 5H3v14h6M15 5h6v14h-6" /></svg
+                      >Compare
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <figcaption>
+                <span id="light-note" aria-live="polite"
+                  >Turn off the haze and look at the arch behind the cable car.</span
+                >
+                <div class="light-links">
+                  <button type="button" class="line-link" id="copy-lights">
+                    <svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24">
+                      <rect x="8" y="8" width="12" height="13" rx="1.7" />
+                      <path d="M5 16H3V3h12v2" /></svg
+                    ><span>Copy link</span>
+                  </button>
+                </div>
+              </figcaption>
+              <div id="link-feedback" role="status"></div>
+            </figure>
           </section>
         </div>
         <div class="lab appendix technical-only" id="engineering">
@@ -2331,6 +1530,43 @@ roof  = (15.8 × exp(−5.5 × t) + 3.662 × exp(−1.28 × t))
               The audio comparison moves the first impact forward by 11,040 samples at 48 kHz. That is 5.52
               picture frames. The film keeps the full 230 ms delay.
             </p>
+            <figure class="burst">
+              <video
+                id="explosion"
+                controls
+                playsinline
+                preload="none"
+                width="1280"
+                height="536"
+                poster="/media/burst.webp"
+                aria-label="Fireworks over the arena with isolated sound effects"
+                src="/media/burst-far.mp4"
+              >
+                <track kind="captions" label="English" srclang="en" src="/media/burst-far.vtt" />
+              </video>
+              <figcaption>
+                <div class="modes" role="group" aria-label="Sound timing">
+                  <button data-burst="far" aria-pressed="true">
+                    <svg class="icon play" aria-hidden="true" viewBox="0 0 24 24">
+                      <path
+                        fill="currentColor"
+                        stroke="none"
+                        d="M5.9 4.08c0-.94 1.04-1.52 1.83-1.02L21 11.02a1.15 1.15 0 0 1 0 1.96L7.73 20.94c-.79.5-1.83-.08-1.83-1.02Z"
+                      /></svg
+                    >Film timing</button
+                  ><button data-burst="near" aria-pressed="false">
+                    <svg class="icon play" aria-hidden="true" viewBox="0 0 24 24">
+                      <path
+                        fill="currentColor"
+                        stroke="none"
+                        d="M5.9 4.08c0-.94 1.04-1.52 1.83-1.02L21 11.02a1.15 1.15 0 0 1 0 1.96L7.73 20.94c-.79.5-1.83-.08-1.83-1.02Z"
+                      /></svg
+                    >No delay
+                  </button>
+                </div>
+                <span id="impact" class="assist" aria-live="polite"></span>
+              </figcaption>
+            </figure>
             <div class="links sources-link">
               <a
                 class="line-link"
@@ -2740,9 +1976,443 @@ share(t) = count(D ≥ t) / (2560 × 1072)</code></pre>
             <span class="number">14</span>
             <h2>Repeat the lighting tests</h2>
             <p>
-              Start with the cable car. Build Luz on a compatible Apple silicon Mac and render the four variants
-              below. The camera, geometry and shutter sequence stay fixed. Each variant starts with clean
-              source, so the changes do not accumulate.
+              Each comparison changes one part of the render. Choose a test to inspect the two images and the
+              corresponding shader settings.
+            </p>
+            <figure class="exhibit wide" data-collection="studies" aria-label="Lighting tests">
+              <script type="application/json" class="choices">
+                [
+                  {
+                    "left": "clear-439",
+                    "right": "base-439",
+                    "test": "No haze",
+                    "after": "With haze",
+                    "key": "clear",
+                    "tab": "Viaduct haze",
+                    "name": "Atmosphere",
+                    "watch": "The same arch, with and without haze.",
+                    "body": "The test sets the air to full transmission and zero scattered light. The sky stays in place.",
+                    "src": "src/luz.metal",
+                    "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L683-L886",
+                    "settings": "Frame 439  ·  25.27 mm  ·  68 samples  ·  24 fps",
+                    "x": 0.56,
+                    "y": 0.67,
+                    "zoom": 2.05,
+                    "n": 439,
+                    "tc": "00:18:06"
+                  },
+                  {
+                    "left": "scatter-439",
+                    "right": "base-439",
+                    "test": "Base mist",
+                    "after": "Lit mist",
+                    "key": "scatter",
+                    "tab": "Light in the mist",
+                    "name": "Light in mist",
+                    "watch": "The blue patch below the tracks comes from the streets.",
+                    "body": "Only the scattered streetlight drops out. The density, base tint and transmission stay fixed.",
+                    "src": "src/luz.metal",
+                    "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L881-L885",
+                    "settings": "Frame 439  ·  25.27 mm  ·  68 samples  ·  24 fps",
+                    "x": 0.65,
+                    "y": 0.31,
+                    "zoom": 2.63,
+                    "n": 439,
+                    "tc": "00:18:06"
+                  },
+                  {
+                    "left": "points-161",
+                    "right": "base-161",
+                    "test": "Points off",
+                    "after": "Points on",
+                    "key": "points",
+                    "tab": "Light points",
+                    "name": "Light points",
+                    "watch": "The windows go dark. The walls stay lit.",
+                    "body": "The test hides the bright dots and floating motes. Lamps and glowing materials stay active.",
+                    "src": "src/luz.metal",
+                    "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L2203-L2217",
+                    "settings": "Frame 161  ·  21.61 mm  ·  68 samples  ·  24 fps",
+                    "x": 0.795,
+                    "y": 0.49,
+                    "zoom": 2.95,
+                    "n": 161,
+                    "tc": "00:06:16"
+                  },
+                  {
+                    "left": "bloom-161",
+                    "right": "base-161",
+                    "test": "Bloom off",
+                    "after": "Bloom on",
+                    "key": "bloom",
+                    "tab": "Bloom",
+                    "name": "Bloom",
+                    "watch": "The core of each bulb stays the same size.",
+                    "body": "The test skips the bloom pyramid. Exposure, surface shading and the highlight curve stay fixed.",
+                    "src": "src/luz.metal",
+                    "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L2222-L2272",
+                    "settings": "Frame 161  ·  21.61 mm  ·  68 samples  ·  24 fps",
+                    "x": 0.735,
+                    "y": 0.39,
+                    "zoom": 3.1,
+                    "n": 161,
+                    "tc": "00:06:16"
+                  },
+                  {
+                    "left": "clear-161",
+                    "right": "base-161",
+                    "test": "Haze off",
+                    "after": "With haze",
+                    "key": "city",
+                    "tab": "Skyline haze",
+                    "name": "Air over the city",
+                    "watch": "The smaller bridges recede into the haze.",
+                    "body": "The camera looks through 104 layers of air. The test bypasses all 104.",
+                    "src": "src/luz.metal",
+                    "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L683-L886",
+                    "settings": "Frame 161  ·  21.61 mm  ·  68 samples  ·  24 fps",
+                    "x": 0.536,
+                    "y": 0.58,
+                    "zoom": 2.46,
+                    "n": 161,
+                    "tc": "00:06:16"
+                  },
+                  {
+                    "left": "direct-532",
+                    "right": "base-532",
+                    "test": "Lamps off",
+                    "after": "Lamps on",
+                    "key": "direct",
+                    "tab": "Lamps",
+                    "name": "Direct light",
+                    "watch": "The biggest change is on the blue door.",
+                    "body": "The shader skips fixed and moving lamps on opaque surfaces. The indirect light grid and haze stay active.",
+                    "src": "src/luz.metal",
+                    "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L1753-L1800",
+                    "settings": "Frame 532  ·  24.96 mm  ·  68 samples  ·  24 fps",
+                    "x": 0.752,
+                    "y": 0.42,
+                    "zoom": 2.05,
+                    "n": 532,
+                    "tc": "00:22:03"
+                  },
+                  {
+                    "left": "field-221",
+                    "right": "base-221",
+                    "test": "Stored color off",
+                    "after": "Stored color on",
+                    "key": "field",
+                    "tab": "Stored color",
+                    "name": "Color bleed",
+                    "watch": "The houses on the left pick up color in shadow.",
+                    "body": "The grid starts with zero RGB. It still records where walls block light.",
+                    "src": "src/luz.metal",
+                    "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L84-L106",
+                    "settings": "Frame 221  ·  20.97 mm  ·  68 samples  ·  24 fps",
+                    "x": 0.207,
+                    "y": 0.4,
+                    "zoom": 2.7,
+                    "n": 221,
+                    "tc": "00:09:04"
+                  },
+                  {
+                    "left": "mixing-532",
+                    "right": "base-532",
+                    "test": "Local cells only",
+                    "after": "Six passes",
+                    "key": "mixing",
+                    "tab": "Neighboring cells",
+                    "name": "Diffusion",
+                    "watch": "The shaded walls beyond the railing pick up a violet tint.",
+                    "body": "Each cell keeps its initial color. The grid still tracks where walls block light.",
+                    "src": "src/luz.metal",
+                    "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L97-L106",
+                    "settings": "Frame 532  ·  24.96 mm  ·  68 samples  ·  24 fps",
+                    "x": 0.445,
+                    "y": 0.4,
+                    "zoom": 2.55,
+                    "n": 532,
+                    "tc": "00:22:03"
+                  },
+                  {
+                    "left": "tracing-532",
+                    "right": "base-532",
+                    "test": "Local rays off",
+                    "after": "Local rays on",
+                    "key": "tracing",
+                    "tab": "Local rays",
+                    "name": "Ray tracing",
+                    "watch": "Fine shadows appear along the seams of the cabin.",
+                    "body": "The test disables short shadow, bounce and reflection rays together.",
+                    "src": "src/luz.metal",
+                    "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L1743-L1840",
+                    "settings": "Frame 532  ·  24.96 mm  ·  68 samples  ·  24 fps",
+                    "x": 0.765,
+                    "y": 0.45,
+                    "zoom": 2.38,
+                    "n": 532,
+                    "tc": "00:22:03"
+                  },
+                  {
+                    "left": "deck-52",
+                    "right": "bridge-52",
+                    "test": "No orange fill",
+                    "after": "With fill",
+                    "key": "deck",
+                    "tab": "Marigolds",
+                    "name": "Marigold bridge",
+                    "watch": "The petals stay bright on both sides.",
+                    "body": "The orange fill fades from 21 cm to 3.06 m above the flowers. The test removes that fill.",
+                    "src": "src/luz.metal",
+                    "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L1682-L1688",
+                    "settings": "Frame 52  ·  27.79 mm  ·  68 samples  ·  24 fps",
+                    "x": 0.482,
+                    "y": 0.687,
+                    "zoom": 2.58,
+                    "n": 52,
+                    "tc": "00:02:03"
+                  },
+                  {
+                    "left": "base-1036",
+                    "right": "wax-1036",
+                    "test": "Base materials",
+                    "after": "Lit wax",
+                    "key": "wax",
+                    "tab": "Candle",
+                    "name": "Candlelight",
+                    "watch": "The glow reaches below the lip of the candle.",
+                    "body": "The full candle shader changes wax transmission, flame color and surface texture together.",
+                    "src": "impressions/cera.py",
+                    "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/impressions/cera.py#L14-L35",
+                    "settings": "Frame 1,036  ·  40.78 mm  ·  147 samples  ·  24 fps",
+                    "x": 0.775,
+                    "y": 0.532,
+                    "zoom": 2.85,
+                    "n": 1036,
+                    "tc": "00:43:03"
+                  },
+                  {
+                    "left": "base-1242",
+                    "right": "cool-1242",
+                    "test": "Cool rim off",
+                    "after": "Cool rim on",
+                    "key": "cool",
+                    "tab": "Petal",
+                    "name": "Cool rim",
+                    "watch": "A thin blue line catches Miguel’s hair.",
+                    "body": "The skylight fades out within 62 cm of the head. The petal still lights the palm in both renders.",
+                    "src": "impressions/azul.inc",
+                    "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/impressions/azul.inc#L1-L20",
+                    "settings": "Frame 1,242  ·  45.26 mm  ·  133 samples  ·  24 fps",
+                    "x": 0.415,
+                    "y": 0.424,
+                    "zoom": 2.04,
+                    "n": 1242,
+                    "tc": "00:51:17"
+                  },
+                  {
+                    "left": "long-221",
+                    "right": "base-221",
+                    "test": "180° shutter",
+                    "after": "52.56° shutter",
+                    "key": "flight",
+                    "tab": "Rooftops",
+                    "name": "Flight shutter",
+                    "watch": "The nearest roof tiles show the difference.",
+                    "body": "Both renders use 68 samples at the same frame center. The shutter covers 50% or 14.6% of a frame.",
+                    "src": "impressions/reel.py",
+                    "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/impressions/reel.py#L71-L79",
+                    "settings": "Frame 221  ·  20.97 mm  ·  68 samples  ·  24 fps",
+                    "x": 0.189,
+                    "y": 0.34,
+                    "zoom": 3.16,
+                    "n": 221,
+                    "tc": "00:09:04"
+                  },
+                  {
+                    "left": "long-712",
+                    "right": "base-712",
+                    "test": "180° shutter",
+                    "after": "65.16° shutter",
+                    "key": "train",
+                    "tab": "Tram",
+                    "name": "Tram shutter",
+                    "watch": "The camera tracks the tram. The rails blur beneath it.",
+                    "body": "Both cameras follow the same track. The shorter shutter covers 18.1% of a frame.",
+                    "src": "impressions/reel.py",
+                    "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/impressions/reel.py#L71-L79",
+                    "settings": "Frame 712  ·  26.66 mm  ·  62 samples  ·  24 fps",
+                    "x": 0.79,
+                    "y": 0.742,
+                    "zoom": 3.34,
+                    "n": 712,
+                    "tc": "00:29:15"
+                  },
+                  {
+                    "left": "flashes-1844",
+                    "right": "base-1844",
+                    "test": "Trails only",
+                    "after": "Light on the city",
+                    "key": "flashes",
+                    "tab": "Fireworks",
+                    "name": "Fireworks",
+                    "watch": "The trails stay the same. The light on the roofs changes.",
+                    "body": "The test skips the flash in the air and on surfaces. Particle motion stays fixed.",
+                    "src": "src/luz.metal",
+                    "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L1942-L1959",
+                    "settings": "Frame 1,844  ·  21.57 mm  ·  60 samples  ·  24 fps",
+                    "x": 0.24,
+                    "y": 0.68,
+                    "zoom": 2.5,
+                    "n": 1844,
+                    "tc": "01:16:19"
+                  }
+                ]
+              </script>
+              <span aria-hidden="true" class="test-mark" id="test-clear"></span
+              ><span aria-hidden="true" class="test-mark" id="test-scatter"></span
+              ><span aria-hidden="true" class="test-mark" id="test-points"></span
+              ><span aria-hidden="true" class="test-mark" id="test-bloom"></span
+              ><span aria-hidden="true" class="test-mark" id="test-city"></span
+              ><span aria-hidden="true" class="test-mark" id="test-direct"></span
+              ><span aria-hidden="true" class="test-mark" id="test-field"></span
+              ><span aria-hidden="true" class="test-mark" id="test-mixing"></span
+              ><span aria-hidden="true" class="test-mark" id="test-tracing"></span
+              ><span aria-hidden="true" class="test-mark" id="test-deck"></span
+              ><span aria-hidden="true" class="test-mark" id="test-wax"></span
+              ><span aria-hidden="true" class="test-mark" id="test-cool"></span
+              ><span aria-hidden="true" class="test-mark" id="test-flight"></span
+              ><span aria-hidden="true" class="test-mark" id="test-train"></span
+              ><span aria-hidden="true" class="test-mark" id="test-flashes"></span>
+              <div class="stage">
+                <div class="compare" style="--pos: 49%">
+                  <div class="frames">
+                    <img
+                      class="layer after"
+                      loading="lazy"
+                      decoding="async"
+                      width="1280"
+                      height="536"
+                      src="/studies/base-439-1280.webp"
+                      srcset="/studies/base-439-1280.webp 1280w, /studies/base-439-2560.webp 2560w"
+                      sizes="(min-width:1650px) 1550px, 96vw"
+                      alt="The same arch, with and without haze."
+                    />
+                    <div class="cutout">
+                      <img
+                        class="layer before"
+                        loading="lazy"
+                        decoding="async"
+                        width="1280"
+                        height="536"
+                        src="/studies/clear-439-1280.webp"
+                        srcset="/studies/clear-439-1280.webp 1280w, /studies/clear-439-2560.webp 2560w"
+                        sizes="(min-width:1650px) 1550px, 96vw"
+                        alt="No haze · Lighting tests"
+                      />
+                    </div>
+                  </div>
+                  <span class="flag a" aria-hidden="true">No haze</span
+                  ><span class="flag b" aria-hidden="true">With haze</span>
+                  <div class="track">
+                    <span
+                      ><svg class="icon drag" aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="m8.5 7.7-4.3 4.3 4.3 4.3m7-8.6 4.3 4.3-4.3 4.3" /></svg
+                    ></span>
+                  </div>
+                  <input
+                    class="wipe"
+                    type="range"
+                    aria-label="Lighting tests. Percentage of the left image"
+                    min="0"
+                    max="100"
+                    step="1"
+                    value="49"
+                  />
+                </div>
+                <button
+                  class="expand-view"
+                  type="button"
+                  title="Enlarge comparison"
+                  aria-label="Enlarge comparison"
+                >
+                  <svg class="icon expand" aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M3.5 9V3.5H9m6 0h5.5V9m0 6v5.5H15m-6 0H3.5V15" />
+                  </svg>
+                </button>
+              </div>
+              <figcaption>
+                <div class="switchrow">
+                  <label class="compare-choice"
+                    >Compare
+                    <span class="scene-pick"
+                      ><span class="effect-name" aria-hidden="true">Viaduct haze</span
+                      ><svg class="icon chevron" aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M5 9l7 7 7-7" /></svg
+                      ><select class="effect-select" aria-label="Choose a comparison">
+                        <option value="0">Viaduct haze</option>
+                        <option value="1">Light in the mist</option>
+                        <option value="2">Light points</option>
+                        <option value="3">Bloom</option>
+                        <option value="4">Skyline haze</option>
+                        <option value="5">Lamps</option>
+                        <option value="6">Stored color</option>
+                        <option value="7">Neighboring cells</option>
+                        <option value="8">Local rays</option>
+                        <option value="9">Marigolds</option>
+                        <option value="10">Candle</option>
+                        <option value="11">Petal</option>
+                        <option value="12">Rooftops</option>
+                        <option value="13">Tram</option>
+                        <option value="14">Fireworks</option>
+                      </select></span
+                    ></label
+                  ><a
+                    href="/media/film.mp4#t=18.25"
+                    class="where"
+                    aria-label="00:18:06"
+                    data-play="film"
+                    data-frame="439"
+                    ><svg class="icon play" aria-hidden="true" viewBox="0 0 24 24">
+                      <path
+                        fill="currentColor"
+                        stroke="none"
+                        d="M5.9 4.08c0-.94 1.04-1.52 1.83-1.02L21 11.02a1.15 1.15 0 0 1 0 1.96L7.73 20.94c-.79.5-1.83-.08-1.83-1.02Z"
+                      /></svg
+                    ><span>00:18:06</span></a
+                  >
+                </div>
+                <p class="look" aria-live="polite">The same arch, with and without haze.</p>
+                <details class="tech">
+                  <summary>
+                    <svg class="icon plus" aria-hidden="true" viewBox="0 0 24 24">
+                      <path d="M2 12h20M12 2v20" /></svg
+                    >Render settings
+                  </summary>
+                  <p class="test-text">
+                    The test sets the air to full transmission and zero scattered light. The sky stays in place.
+                  </p>
+                  <div class="params">
+                    <span class="test-settings">Frame 439 · 25.27 mm · 68 samples · 24 fps</span
+                    ><a href="#test-clear" class="test-link line-link">Link to this test</a
+                    ><a
+                      class="test-code line-link"
+                      href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L683-L886"
+                      rel="noopener"
+                      target="_blank"
+                      ><span>src/luz.metal</span
+                      ><svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg
+                    ></a>
+                  </div>
+                </details>
+              </figcaption>
+            </figure>
+            <h3>Reproducing the tests on the cable car</h3>
+            <p>
+              Build Luz on a compatible Apple silicon Mac and render the four variants below. The camera,
+              geometry and shutter sequence stay fixed. Each variant starts with clean source, so the changes do
+              not accumulate.
             </p>
             <pre class="math" tabindex="0"><code>cd luz
 ./make-film build

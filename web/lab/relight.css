@@ -190,8 +190,7 @@
 .light-tools .icon {
   width: 19px;
 }
-.light-tools [aria-pressed="true"],
-.lighting .air-tests[open] > summary {
+.light-tools [aria-pressed="true"] {
   color: var(--gold);
 }
 #relight figcaption {
@@ -213,7 +212,6 @@
   gap: clamp(18px, 2vw, 27px);
   font-size: 15px;
 }
-#relight .where,
 .light-links .line-link {
   font-variant-numeric: tabular-nums;
   gap: 0.5em;
@@ -221,13 +219,6 @@
 }
 .light-links .icon {
   width: 18px;
-}
-#relight .where {
-  display: inline-flex;
-  align-items: center;
-}
-#relight .where .icon {
-  width: 14px;
 }
 #link-feedback:not(:has(input)) {
   position: absolute;
@@ -242,25 +233,6 @@
 }
 #relight :disabled {
   cursor: wait;
-}
-.air-tests {
-  margin-top: 12px;
-}
-.air-tests > summary {
-  display: flex;
-  gap: 0.57em;
-  font-size: 17px;
-  align-items: center;
-  color: var(--ink);
-}
-.air-tests .plus {
-  height: 1.08em;
-}
-.air-tests[open] > summary .plus {
-  transform: rotate(45deg);
-}
-.air-tests .exhibit {
-  margin-top: 14px;
 }
 .compare-choice {
   gap: 8px;
@@ -391,9 +363,6 @@
     width: 100%;
     justify-content: space-between;
   }
-  .light-links .where {
-    margin-right: auto;
-  }
   .light-links .line-link {
     padding: 0 3px;
   }
@@ -478,15 +447,8 @@
   #relight .pick-view {
     min-height: 46px;
   }
-  #relight .where,
   .light-links .line-link {
     font-size: 15px;
-  }
-  .air-tests > summary {
-    font-size: 16px;
-  }
-  .air-tests .exhibit {
-    margin-top: 8px;
   }
 }
 @media (max-width: 374px) {

@@ -129,7 +129,6 @@ function setupLights(wireRange, enlarge) {
     copy.querySelector("span").textContent = "Copy link";
     status.replaceChildren();
     copy.disabled = expand.disabled = true;
-    get("#save-light").removeAttribute("href");
     try {
       await Promise.all([test.decode(), film.decode()]);
       if (id !== serial) return;
@@ -153,14 +152,6 @@ function setupLights(wireRange, enlarge) {
         zoom: 2.3,
         watch: note,
       };
-      const timecode = [0, Math.floor((s.frame - 1) / 24), (s.frame - 1) % 24]
-        .map((x) => String(x).padStart(2, "0"))
-        .join(":");
-      const play = get(".where");
-      play.dataset.frame = s.frame;
-      play.href = "/media/film.mp4#t=" + ((s.frame - 1) / 24).toFixed(4);
-      play.querySelector("span").textContent = timecode;
-      play.setAttribute("aria-label", "Play the film from " + timecode);
       committed = s;
       board.dataset.view = s.frame;
       board.dataset.lights = s.mask;
@@ -180,9 +171,6 @@ function setupLights(wireRange, enlarge) {
         panel.removeAttribute("aria-busy");
         copy.disabled = false;
         expand.disabled = !selection;
-        const save = get("#save-light");
-        save.href = file(stem(committed.frame, committed.mask), 2560);
-        save.download = "Luz-" + committed.frame + "-" + committed.mask + ".webp";
       }
     }
   }

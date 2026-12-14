@@ -2,7 +2,7 @@
 
 # Land of the Dead
 
-[Watch the film](https://coco.krish.sh/) · [Relight the city](https://coco.krish.sh/lighting/) · [Technical breakdown](https://coco.krish.sh/lighting/#technical) · [Download the project](https://github.com/krishnerkar/coco-land-of-the-dead/releases/tag/v1.0.0)
+[Watch the film](https://coco.krish.sh/) · [How the city was lit](https://coco.krish.sh/lighting/) · [Technical breakdown](https://coco.krish.sh/lighting/#technical) · [Download the project](https://github.com/krishnerkar/coco-land-of-the-dead/releases/tag/v1.0.0)
 
 **El hilo de oro** (*The Golden Thread*) is a 90-second fan film set in the world of Disney and Pixar’s *Coco*. The opening takes 23½ seconds to travel from the marigold bridge to Miguel’s guitar in a single shot.
 

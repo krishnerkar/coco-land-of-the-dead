@@ -277,8 +277,6 @@ if (engineering) {
     document.body.classList.toggle("reading-tech", technical);
     toggle.setAttribute("aria-checked", String(technical));
     document.querySelector(".to-top").href = technical ? "#technical" : "#top";
-    const fold = anchor?.closest("details.air-tests");
-    if (fold) fold.open = true;
     if (technical && !started) {
       started = true;
       startLab();

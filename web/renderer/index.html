@@ -945,6 +945,43 @@ roof  = (15.8 × exp(−5.5 × t) + 3.662 × exp(−1.28 × t))
             The audio comparison moves the first impact forward by 11,040 samples at 48 kHz. That is 5.52
             picture frames. The film keeps the full 230 ms delay.
           </p>
+          <figure class="burst">
+            <video
+              id="explosion"
+              controls
+              playsinline
+              preload="none"
+              width="1280"
+              height="536"
+              poster="/media/burst.webp"
+              aria-label="Fireworks over the arena with isolated sound effects"
+              src="/media/burst-far.mp4"
+            >
+              <track kind="captions" label="English" srclang="en" src="/media/burst-far.vtt" />
+            </video>
+            <figcaption>
+              <div class="modes" role="group" aria-label="Sound timing">
+                <button data-burst="far" aria-pressed="true">
+                  <svg class="icon play" aria-hidden="true" viewBox="0 0 24 24">
+                    <path
+                      fill="currentColor"
+                      stroke="none"
+                      d="M5.9 4.08c0-.94 1.04-1.52 1.83-1.02L21 11.02a1.15 1.15 0 0 1 0 1.96L7.73 20.94c-.79.5-1.83-.08-1.83-1.02Z"
+                    /></svg
+                  >Film timing</button
+                ><button data-burst="near" aria-pressed="false">
+                  <svg class="icon play" aria-hidden="true" viewBox="0 0 24 24">
+                    <path
+                      fill="currentColor"
+                      stroke="none"
+                      d="M5.9 4.08c0-.94 1.04-1.52 1.83-1.02L21 11.02a1.15 1.15 0 0 1 0 1.96L7.73 20.94c-.79.5-1.83-.08-1.83-1.02Z"
+                    /></svg
+                  >No delay
+                </button>
+              </div>
+              <span id="impact" class="assist" aria-live="polite"></span>
+            </figcaption>
+          </figure>
           <div class="links sources-link">
             <a
               class="line-link"
@@ -1353,9 +1390,443 @@ share(t) = count(D ≥ t) / (2560 × 1072)</code></pre>
           <span class="number">14</span>
           <h2>Repeat the lighting tests</h2>
           <p>
-            Start with the cable car. Build Luz on a compatible Apple silicon Mac and render the four variants
-            below. The camera, geometry and shutter sequence stay fixed. Each variant starts with clean source,
-            so the changes do not accumulate.
+            Each comparison changes one part of the render. Choose a test to inspect the two images and the
+            corresponding shader settings.
+          </p>
+          <figure class="exhibit wide" data-collection="studies" aria-label="Lighting tests">
+            <script type="application/json" class="choices">
+              [
+                {
+                  "left": "clear-439",
+                  "right": "base-439",
+                  "test": "No haze",
+                  "after": "With haze",
+                  "key": "clear",
+                  "tab": "Viaduct haze",
+                  "name": "Atmosphere",
+                  "watch": "The same arch, with and without haze.",
+                  "body": "The test sets the air to full transmission and zero scattered light. The sky stays in place.",
+                  "src": "src/luz.metal",
+                  "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L683-L886",
+                  "settings": "Frame 439  ·  25.27 mm  ·  68 samples  ·  24 fps",
+                  "x": 0.56,
+                  "y": 0.67,
+                  "zoom": 2.05,
+                  "n": 439,
+                  "tc": "00:18:06"
+                },
+                {
+                  "left": "scatter-439",
+                  "right": "base-439",
+                  "test": "Base mist",
+                  "after": "Lit mist",
+                  "key": "scatter",
+                  "tab": "Light in the mist",
+                  "name": "Light in mist",
+                  "watch": "The blue patch below the tracks comes from the streets.",
+                  "body": "Only the scattered streetlight drops out. The density, base tint and transmission stay fixed.",
+                  "src": "src/luz.metal",
+                  "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L881-L885",
+                  "settings": "Frame 439  ·  25.27 mm  ·  68 samples  ·  24 fps",
+                  "x": 0.65,
+                  "y": 0.31,
+                  "zoom": 2.63,
+                  "n": 439,
+                  "tc": "00:18:06"
+                },
+                {
+                  "left": "points-161",
+                  "right": "base-161",
+                  "test": "Points off",
+                  "after": "Points on",
+                  "key": "points",
+                  "tab": "Light points",
+                  "name": "Light points",
+                  "watch": "The windows go dark. The walls stay lit.",
+                  "body": "The test hides the bright dots and floating motes. Lamps and glowing materials stay active.",
+                  "src": "src/luz.metal",
+                  "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L2203-L2217",
+                  "settings": "Frame 161  ·  21.61 mm  ·  68 samples  ·  24 fps",
+                  "x": 0.795,
+                  "y": 0.49,
+                  "zoom": 2.95,
+                  "n": 161,
+                  "tc": "00:06:16"
+                },
+                {
+                  "left": "bloom-161",
+                  "right": "base-161",
+                  "test": "Bloom off",
+                  "after": "Bloom on",
+                  "key": "bloom",
+                  "tab": "Bloom",
+                  "name": "Bloom",
+                  "watch": "The core of each bulb stays the same size.",
+                  "body": "The test skips the bloom pyramid. Exposure, surface shading and the highlight curve stay fixed.",
+                  "src": "src/luz.metal",
+                  "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L2222-L2272",
+                  "settings": "Frame 161  ·  21.61 mm  ·  68 samples  ·  24 fps",
+                  "x": 0.735,
+                  "y": 0.39,
+                  "zoom": 3.1,
+                  "n": 161,
+                  "tc": "00:06:16"
+                },
+                {
+                  "left": "clear-161",
+                  "right": "base-161",
+                  "test": "Haze off",
+                  "after": "With haze",
+                  "key": "city",
+                  "tab": "Skyline haze",
+                  "name": "Air over the city",
+                  "watch": "The smaller bridges recede into the haze.",
+                  "body": "The camera looks through 104 layers of air. The test bypasses all 104.",
+                  "src": "src/luz.metal",
+                  "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L683-L886",
+                  "settings": "Frame 161  ·  21.61 mm  ·  68 samples  ·  24 fps",
+                  "x": 0.536,
+                  "y": 0.58,
+                  "zoom": 2.46,
+                  "n": 161,
+                  "tc": "00:06:16"
+                },
+                {
+                  "left": "direct-532",
+                  "right": "base-532",
+                  "test": "Lamps off",
+                  "after": "Lamps on",
+                  "key": "direct",
+                  "tab": "Lamps",
+                  "name": "Direct light",
+                  "watch": "The biggest change is on the blue door.",
+                  "body": "The shader skips fixed and moving lamps on opaque surfaces. The indirect light grid and haze stay active.",
+                  "src": "src/luz.metal",
+                  "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L1753-L1800",
+                  "settings": "Frame 532  ·  24.96 mm  ·  68 samples  ·  24 fps",
+                  "x": 0.752,
+                  "y": 0.42,
+                  "zoom": 2.05,
+                  "n": 532,
+                  "tc": "00:22:03"
+                },
+                {
+                  "left": "field-221",
+                  "right": "base-221",
+                  "test": "Stored color off",
+                  "after": "Stored color on",
+                  "key": "field",
+                  "tab": "Stored color",
+                  "name": "Color bleed",
+                  "watch": "The houses on the left pick up color in shadow.",
+                  "body": "The grid starts with zero RGB. It still records where walls block light.",
+                  "src": "src/luz.metal",
+                  "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L84-L106",
+                  "settings": "Frame 221  ·  20.97 mm  ·  68 samples  ·  24 fps",
+                  "x": 0.207,
+                  "y": 0.4,
+                  "zoom": 2.7,
+                  "n": 221,
+                  "tc": "00:09:04"
+                },
+                {
+                  "left": "mixing-532",
+                  "right": "base-532",
+                  "test": "Local cells only",
+                  "after": "Six passes",
+                  "key": "mixing",
+                  "tab": "Neighboring cells",
+                  "name": "Diffusion",
+                  "watch": "The shaded walls beyond the railing pick up a violet tint.",
+                  "body": "Each cell keeps its initial color. The grid still tracks where walls block light.",
+                  "src": "src/luz.metal",
+                  "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L97-L106",
+                  "settings": "Frame 532  ·  24.96 mm  ·  68 samples  ·  24 fps",
+                  "x": 0.445,
+                  "y": 0.4,
+                  "zoom": 2.55,
+                  "n": 532,
+                  "tc": "00:22:03"
+                },
+                {
+                  "left": "tracing-532",
+                  "right": "base-532",
+                  "test": "Local rays off",
+                  "after": "Local rays on",
+                  "key": "tracing",
+                  "tab": "Local rays",
+                  "name": "Ray tracing",
+                  "watch": "Fine shadows appear along the seams of the cabin.",
+                  "body": "The test disables short shadow, bounce and reflection rays together.",
+                  "src": "src/luz.metal",
+                  "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L1743-L1840",
+                  "settings": "Frame 532  ·  24.96 mm  ·  68 samples  ·  24 fps",
+                  "x": 0.765,
+                  "y": 0.45,
+                  "zoom": 2.38,
+                  "n": 532,
+                  "tc": "00:22:03"
+                },
+                {
+                  "left": "deck-52",
+                  "right": "bridge-52",
+                  "test": "No orange fill",
+                  "after": "With fill",
+                  "key": "deck",
+                  "tab": "Marigolds",
+                  "name": "Marigold bridge",
+                  "watch": "The petals stay bright on both sides.",
+                  "body": "The orange fill fades from 21 cm to 3.06 m above the flowers. The test removes that fill.",
+                  "src": "src/luz.metal",
+                  "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L1682-L1688",
+                  "settings": "Frame 52  ·  27.79 mm  ·  68 samples  ·  24 fps",
+                  "x": 0.482,
+                  "y": 0.687,
+                  "zoom": 2.58,
+                  "n": 52,
+                  "tc": "00:02:03"
+                },
+                {
+                  "left": "base-1036",
+                  "right": "wax-1036",
+                  "test": "Base materials",
+                  "after": "Lit wax",
+                  "key": "wax",
+                  "tab": "Candle",
+                  "name": "Candlelight",
+                  "watch": "The glow reaches below the lip of the candle.",
+                  "body": "The full candle shader changes wax transmission, flame color and surface texture together.",
+                  "src": "impressions/cera.py",
+                  "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/impressions/cera.py#L14-L35",
+                  "settings": "Frame 1,036  ·  40.78 mm  ·  147 samples  ·  24 fps",
+                  "x": 0.775,
+                  "y": 0.532,
+                  "zoom": 2.85,
+                  "n": 1036,
+                  "tc": "00:43:03"
+                },
+                {
+                  "left": "base-1242",
+                  "right": "cool-1242",
+                  "test": "Cool rim off",
+                  "after": "Cool rim on",
+                  "key": "cool",
+                  "tab": "Petal",
+                  "name": "Cool rim",
+                  "watch": "A thin blue line catches Miguel’s hair.",
+                  "body": "The skylight fades out within 62 cm of the head. The petal still lights the palm in both renders.",
+                  "src": "impressions/azul.inc",
+                  "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/impressions/azul.inc#L1-L20",
+                  "settings": "Frame 1,242  ·  45.26 mm  ·  133 samples  ·  24 fps",
+                  "x": 0.415,
+                  "y": 0.424,
+                  "zoom": 2.04,
+                  "n": 1242,
+                  "tc": "00:51:17"
+                },
+                {
+                  "left": "long-221",
+                  "right": "base-221",
+                  "test": "180° shutter",
+                  "after": "52.56° shutter",
+                  "key": "flight",
+                  "tab": "Rooftops",
+                  "name": "Flight shutter",
+                  "watch": "The nearest roof tiles show the difference.",
+                  "body": "Both renders use 68 samples at the same frame center. The shutter covers 50% or 14.6% of a frame.",
+                  "src": "impressions/reel.py",
+                  "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/impressions/reel.py#L71-L79",
+                  "settings": "Frame 221  ·  20.97 mm  ·  68 samples  ·  24 fps",
+                  "x": 0.189,
+                  "y": 0.34,
+                  "zoom": 3.16,
+                  "n": 221,
+                  "tc": "00:09:04"
+                },
+                {
+                  "left": "long-712",
+                  "right": "base-712",
+                  "test": "180° shutter",
+                  "after": "65.16° shutter",
+                  "key": "train",
+                  "tab": "Tram",
+                  "name": "Tram shutter",
+                  "watch": "The camera tracks the tram. The rails blur beneath it.",
+                  "body": "Both cameras follow the same track. The shorter shutter covers 18.1% of a frame.",
+                  "src": "impressions/reel.py",
+                  "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/impressions/reel.py#L71-L79",
+                  "settings": "Frame 712  ·  26.66 mm  ·  62 samples  ·  24 fps",
+                  "x": 0.79,
+                  "y": 0.742,
+                  "zoom": 3.34,
+                  "n": 712,
+                  "tc": "00:29:15"
+                },
+                {
+                  "left": "flashes-1844",
+                  "right": "base-1844",
+                  "test": "Trails only",
+                  "after": "Light on the city",
+                  "key": "flashes",
+                  "tab": "Fireworks",
+                  "name": "Fireworks",
+                  "watch": "The trails stay the same. The light on the roofs changes.",
+                  "body": "The test skips the flash in the air and on surfaces. Particle motion stays fixed.",
+                  "src": "src/luz.metal",
+                  "code": "https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L1942-L1959",
+                  "settings": "Frame 1,844  ·  21.57 mm  ·  60 samples  ·  24 fps",
+                  "x": 0.24,
+                  "y": 0.68,
+                  "zoom": 2.5,
+                  "n": 1844,
+                  "tc": "01:16:19"
+                }
+              ]
+            </script>
+            <span aria-hidden="true" class="test-mark" id="test-clear"></span
+            ><span aria-hidden="true" class="test-mark" id="test-scatter"></span
+            ><span aria-hidden="true" class="test-mark" id="test-points"></span
+            ><span aria-hidden="true" class="test-mark" id="test-bloom"></span
+            ><span aria-hidden="true" class="test-mark" id="test-city"></span
+            ><span aria-hidden="true" class="test-mark" id="test-direct"></span
+            ><span aria-hidden="true" class="test-mark" id="test-field"></span
+            ><span aria-hidden="true" class="test-mark" id="test-mixing"></span
+            ><span aria-hidden="true" class="test-mark" id="test-tracing"></span
+            ><span aria-hidden="true" class="test-mark" id="test-deck"></span
+            ><span aria-hidden="true" class="test-mark" id="test-wax"></span
+            ><span aria-hidden="true" class="test-mark" id="test-cool"></span
+            ><span aria-hidden="true" class="test-mark" id="test-flight"></span
+            ><span aria-hidden="true" class="test-mark" id="test-train"></span
+            ><span aria-hidden="true" class="test-mark" id="test-flashes"></span>
+            <div class="stage">
+              <div class="compare" style="--pos: 49%">
+                <div class="frames">
+                  <img
+                    class="layer after"
+                    loading="lazy"
+                    decoding="async"
+                    width="1280"
+                    height="536"
+                    src="/studies/base-439-1280.webp"
+                    srcset="/studies/base-439-1280.webp 1280w, /studies/base-439-2560.webp 2560w"
+                    sizes="(min-width:1650px) 1550px, 96vw"
+                    alt="The same arch, with and without haze."
+                  />
+                  <div class="cutout">
+                    <img
+                      class="layer before"
+                      loading="lazy"
+                      decoding="async"
+                      width="1280"
+                      height="536"
+                      src="/studies/clear-439-1280.webp"
+                      srcset="/studies/clear-439-1280.webp 1280w, /studies/clear-439-2560.webp 2560w"
+                      sizes="(min-width:1650px) 1550px, 96vw"
+                      alt="No haze · Lighting tests"
+                    />
+                  </div>
+                </div>
+                <span class="flag a" aria-hidden="true">No haze</span
+                ><span class="flag b" aria-hidden="true">With haze</span>
+                <div class="track">
+                  <span
+                    ><svg class="icon drag" aria-hidden="true" viewBox="0 0 24 24">
+                      <path d="m8.5 7.7-4.3 4.3 4.3 4.3m7-8.6 4.3 4.3-4.3 4.3" /></svg
+                  ></span>
+                </div>
+                <input
+                  class="wipe"
+                  type="range"
+                  aria-label="Lighting tests. Percentage of the left image"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="49"
+                />
+              </div>
+              <button
+                class="expand-view"
+                type="button"
+                title="Enlarge comparison"
+                aria-label="Enlarge comparison"
+              >
+                <svg class="icon expand" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M3.5 9V3.5H9m6 0h5.5V9m0 6v5.5H15m-6 0H3.5V15" />
+                </svg>
+              </button>
+            </div>
+            <figcaption>
+              <div class="switchrow">
+                <label class="compare-choice"
+                  >Compare
+                  <span class="scene-pick"
+                    ><span class="effect-name" aria-hidden="true">Viaduct haze</span
+                    ><svg class="icon chevron" aria-hidden="true" viewBox="0 0 24 24">
+                      <path d="M5 9l7 7 7-7" /></svg
+                    ><select class="effect-select" aria-label="Choose a comparison">
+                      <option value="0">Viaduct haze</option>
+                      <option value="1">Light in the mist</option>
+                      <option value="2">Light points</option>
+                      <option value="3">Bloom</option>
+                      <option value="4">Skyline haze</option>
+                      <option value="5">Lamps</option>
+                      <option value="6">Stored color</option>
+                      <option value="7">Neighboring cells</option>
+                      <option value="8">Local rays</option>
+                      <option value="9">Marigolds</option>
+                      <option value="10">Candle</option>
+                      <option value="11">Petal</option>
+                      <option value="12">Rooftops</option>
+                      <option value="13">Tram</option>
+                      <option value="14">Fireworks</option>
+                    </select></span
+                  ></label
+                ><a
+                  href="/media/film.mp4#t=18.25"
+                  class="where"
+                  aria-label="00:18:06"
+                  data-play="film"
+                  data-frame="439"
+                  ><svg class="icon play" aria-hidden="true" viewBox="0 0 24 24">
+                    <path
+                      fill="currentColor"
+                      stroke="none"
+                      d="M5.9 4.08c0-.94 1.04-1.52 1.83-1.02L21 11.02a1.15 1.15 0 0 1 0 1.96L7.73 20.94c-.79.5-1.83-.08-1.83-1.02Z"
+                    /></svg
+                  ><span>00:18:06</span></a
+                >
+              </div>
+              <p class="look" aria-live="polite">The same arch, with and without haze.</p>
+              <details class="tech">
+                <summary>
+                  <svg class="icon plus" aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M2 12h20M12 2v20" /></svg
+                  >Render settings
+                </summary>
+                <p class="test-text">
+                  The test sets the air to full transmission and zero scattered light. The sky stays in place.
+                </p>
+                <div class="params">
+                  <span class="test-settings">Frame 439 · 25.27 mm · 68 samples · 24 fps</span
+                  ><a href="#test-clear" class="test-link line-link">Link to this test</a
+                  ><a
+                    class="test-code line-link"
+                    href="https://github.com/krishnerkar/coco-land-of-the-dead/blob/main/luz/src/luz.metal#L683-L886"
+                    rel="noopener"
+                    target="_blank"
+                    ><span>src/luz.metal</span
+                    ><svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                      <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg
+                  ></a>
+                </div>
+              </details>
+            </figcaption>
+          </figure>
+          <h3>Reproducing the tests on the cable car</h3>
+          <p>
+            Build Luz on a compatible Apple silicon Mac and render the four variants below. The camera, geometry
+            and shutter sequence stay fixed. Each variant starts with clean source, so the changes do not
+            accumulate.
           </p>
           <pre class="math" tabindex="0"><code>cd luz
 ./make-film build

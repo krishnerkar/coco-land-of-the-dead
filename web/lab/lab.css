@@ -919,3 +919,21 @@ code {
     margin-top: 19px;
   }
 }
+
+.lab .exhibit.wide {
+  width: 100%;
+}
+.lab .burst {
+  max-width: 696px;
+  margin: 32px auto 20px;
+}
+.lab .switchrow {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+@media (max-width: 670px) {
+  .lab .exhibit figcaption,
+  .lab .burst figcaption {
+    padding-inline: 0;
+  }
+}
