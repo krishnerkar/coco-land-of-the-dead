@@ -967,17 +967,8 @@ html:has(.essay) {
 .spread .plates {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-#story .try-light {
-  margin-top: 0;
-  padding: 0;
-  border: 0;
-}
 #story .intro-text {
   margin-top: clamp(28px, 3.2vw, 50px);
-}
-#story .try-light .prose {
-  border-top: 1px solid var(--line);
-  padding-top: clamp(30px, 3vw, 54px);
 }
 @media (max-width: 720px) {
   #story .chapter h2 {

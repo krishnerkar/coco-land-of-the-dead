@@ -256,15 +256,25 @@
           </p>
         </header>
         <div class="visual-only" id="story">
-          <section class="chapter try-light">
-            <h2 class="assist">Relight the city</h2>
-            <figure class="wide" id="relight" aria-label="Relight the city">
-              <div class="lighting-board">
-                <div class="stage">
-                  <div class="compare single" style="--pos: 50%">
-                    <div class="frames">
+          <figure class="wide" id="relight" aria-labelledby="mix-title">
+            <div class="lighting-board">
+              <div class="stage">
+                <div class="compare single" style="--pos: 50%">
+                  <div class="frames">
+                    <img
+                      class="layer after"
+                      loading="eager"
+                      decoding="async"
+                      width="1280"
+                      height="536"
+                      src="/studies/base-439-1280.webp"
+                      srcset="/studies/base-439-1280.webp 1280w, /studies/base-439-2560.webp 2560w"
+                      sizes="(min-width:1650px) 1550px, 96vw"
+                      alt="The viaduct with all five effects."
+                    />
+                    <div class="cutout">
                       <img
-                        class="layer after"
+                        class="layer before"
                         loading="eager"
                         decoding="async"
                         width="1280"
@@ -272,42 +282,56 @@
                         src="/studies/base-439-1280.webp"
                         srcset="/studies/base-439-1280.webp 1280w, /studies/base-439-2560.webp 2560w"
                         sizes="(min-width:1650px) 1550px, 96vw"
-                        alt="The viaduct with all five effects."
+                        alt="The cable car above the iron viaduct."
                       />
-                      <div class="cutout">
-                        <img
-                          class="layer before"
-                          fetchpriority="high"
-                          loading="eager"
-                          decoding="async"
-                          width="1280"
-                          height="536"
-                          src="/studies/base-439-1280.webp"
-                          srcset="/studies/base-439-1280.webp 1280w, /studies/base-439-2560.webp 2560w"
-                          sizes="(min-width:1650px) 1550px, 96vw"
-                          alt="The cable car above the iron viaduct."
-                        />
-                      </div>
                     </div>
-                    <span class="flag a" aria-hidden="true">Your lighting</span
-                    ><span class="flag b" aria-hidden="true">Film</span>
-                    <div class="track">
-                      <span
-                        ><svg class="icon drag" aria-hidden="true" viewBox="0 0 24 24">
-                          <path d="m8.5 7.7-4.3 4.3 4.3 4.3m7-8.6 4.3 4.3-4.3 4.3" /></svg
-                      ></span>
-                    </div>
-                    <input
-                      class="wipe"
-                      disabled
-                      type="range"
-                      aria-label="Compare lighting. Percentage of the left image"
-                      min="0"
-                      max="100"
-                      step="1"
-                      value="50"
-                    />
                   </div>
+                  <span class="flag a" aria-hidden="true">Your mix</span
+                  ><span class="flag b" aria-hidden="true">Film</span>
+                  <div class="track">
+                    <span
+                      ><svg class="icon drag" aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="m8.5 7.7-4.3 4.3 4.3 4.3m7-8.6 4.3 4.3-4.3 4.3" /></svg
+                    ></span>
+                  </div>
+                  <input
+                    class="wipe"
+                    disabled
+                    type="range"
+                    aria-label="Compare lighting. Percentage of the left image"
+                    min="0"
+                    max="100"
+                    step="1"
+                    value="50"
+                  />
+                </div>
+                <div class="on-film">
+                  <button
+                    type="button"
+                    id="play-lights"
+                    aria-label="Play lighting sequence"
+                    aria-pressed="false"
+                    title="Add one light at a time"
+                  >
+                    <svg class="icon play" aria-hidden="true" viewBox="0 0 24 24">
+                      <path
+                        fill="currentColor"
+                        stroke="none"
+                        d="M5.9 4.08c0-.94 1.04-1.52 1.83-1.02L21 11.02a1.15 1.15 0 0 1 0 1.96L7.73 20.94c-.79.5-1.83-.08-1.83-1.02Z"
+                      /></svg
+                    ><svg class="icon pause" aria-hidden="true" viewBox="0 0 24 24">
+                      <rect x="5.6" y="4" width="4.4" height="16" rx="1" fill="currentColor" stroke="none" />
+                      <rect
+                        x="14"
+                        y="4"
+                        width="4.4"
+                        height="16"
+                        rx="1"
+                        fill="currentColor"
+                        stroke="none"
+                      /></svg
+                    ><span>Play sequence</span>
+                  </button>
                   <button
                     type="button"
                     class="expand-view"
@@ -318,102 +342,233 @@
                       <path d="M3.5 9V3.5H9m6 0h5.5V9m0 6v5.5H15m-6 0H3.5V15" />
                     </svg>
                   </button>
-                  <span id="load-light" role="status" hidden>Loading…</span>
                 </div>
-                <div class="controls">
-                  <div class="pick-view">
-                    <label class="scene-pick"
-                      ><span id="view-name" aria-hidden="true">The viaduct</span
-                      ><svg class="icon chevron" aria-hidden="true" viewBox="0 0 24 24">
-                        <path d="M5 9l7 7 7-7" /></svg
-                      ><select id="lighting-view" aria-label="Camera view">
-                        <option value="161">The skyline</option>
-                        <option value="221">Rooftops</option>
-                        <option value="439" selected>The viaduct</option>
-                        <option value="532">The cable car</option>
-                      </select></label
-                    >
-                    <div class="shot-arrows">
-                      <button type="button" id="earlier" aria-label="Previous view">
-                        <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24">
-                          <path d="M2.5 12h18m-7.4-7.5 7.5 7.5-7.5 7.5" />
-                        </svg></button
-                      ><button type="button" id="later" aria-label="Next view">
-                        <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24">
-                          <path d="M2.5 12h18m-7.4-7.5 7.5 7.5-7.5 7.5" />
-                        </svg>
-                      </button>
-                    </div>
-                  </div>
-                  <div class="switches" role="group" aria-label="Lighting effects">
+                <span id="load-light" role="status" hidden>Loading…</span>
+              </div>
+              <div class="pick-view" role="group" aria-label="Choose a view">
+                <button type="button" data-shot="161" aria-pressed="false" aria-label="Skyline" title="Skyline">
+                  <img
+                    src="/studies/base-161-1280.webp"
+                    fetchpriority="low"
+                    width="1280"
+                    height="536"
+                    alt=""
+                  /><span>Skyline</span></button
+                ><button
+                  type="button"
+                  data-shot="221"
+                  aria-pressed="false"
+                  aria-label="Rooftops"
+                  title="Rooftops"
+                >
+                  <img
+                    src="/studies/base-221-1280.webp"
+                    fetchpriority="low"
+                    width="1280"
+                    height="536"
+                    alt=""
+                  /><span>Rooftops</span></button
+                ><button type="button" data-shot="439" aria-pressed="true" aria-label="Viaduct" title="Viaduct">
+                  <img
+                    src="/studies/base-439-1280.webp"
+                    fetchpriority="low"
+                    width="1280"
+                    height="536"
+                    alt=""
+                  /><span>Viaduct</span></button
+                ><button
+                  type="button"
+                  data-shot="532"
+                  aria-pressed="false"
+                  aria-label="Cable car"
+                  title="Cable car"
+                >
+                  <img
+                    src="/studies/base-532-1280.webp"
+                    fetchpriority="low"
+                    width="1280"
+                    height="536"
+                    alt=""
+                  /><span>Cable car</span>
+                </button>
+              </div>
+              <div class="controls">
+                <div class="panel-title">
+                  <h2 id="mix-title">Relight the city</h2>
+                  <button type="button" id="clear-lights">
+                    <svg class="icon blackout" aria-hidden="true" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="8.5" />
+                      <path d="M12 3.5a8.5 8.5 0 0 0 0 17Z" fill="currentColor" /></svg
+                    ><svg class="icon reset" aria-hidden="true" viewBox="0 0 24 24">
+                      <path d="M4.7 9a8 8 0 1 1-.35 5.6M4 3.7v5.7h5.7" /></svg
+                    ><span>All off</span>
+                  </button>
+                </div>
+                <div class="switches" role="group" aria-label="Lighting effects">
+                  <div class="channel ch-points" style="--amount: 100%">
                     <button
                       type="button"
-                      role="switch"
-                      aria-checked="true"
-                      data-layer="8"
-                      title="Air between the buildings"
-                    >
-                      <span>Haze</span><i aria-hidden="true"></i></button
-                    ><button
-                      type="button"
-                      role="switch"
-                      aria-checked="true"
                       data-layer="1"
-                      title="Bulbs and motes"
-                    >
-                      <span>Light points</span><i aria-hidden="true"></i></button
-                    ><button
-                      type="button"
                       role="switch"
                       aria-checked="true"
-                      data-layer="2"
-                      title="Lamps shining on surfaces"
+                      aria-label="Light points"
+                      title="Toggle light points"
                     >
-                      <span>Direct light</span><i aria-hidden="true"></i></button
-                    ><button
-                      type="button"
-                      role="switch"
-                      aria-checked="true"
-                      data-layer="4"
-                      title="Color stored in the 3D light grid"
-                    >
-                      <span>Bounce light</span><i aria-hidden="true"></i></button
-                    ><button
-                      type="button"
-                      role="switch"
-                      aria-checked="true"
-                      data-layer="16"
-                      title="Halos around the highlights"
-                    >
-                      <span>Bloom</span><i aria-hidden="true"></i>
+                      <svg class="icon points" aria-hidden="true" viewBox="0 0 24 24">
+                        <circle cx="7" cy="7" r="1.25" />
+                        <circle cx="17" cy="17" r="1.25" />
+                        <path
+                          d="M15 1.9c0 3.1-1.2 4.4-4.3 4.4 3.1 0 4.3 1.4 4.3 4.6 0-3.2 1.35-4.6 4.5-4.6C16.35 6.3 15 5 15 1.9ZM8 10c0 4.2-1.8 6-6 6 4.2 0 6 1.8 6 6 0-4.2 1.8-6 6-6-4.2 0-6-1.8-6-6Z"
+                        /></svg
+                      ><span>Light points</span>
                     </button>
+                    <input
+                      type="range"
+                      min="0"
+                      max="100"
+                      step="1"
+                      value="100"
+                      id="mix-points"
+                      aria-label="Light points intensity"
+                      aria-valuetext="100%"
+                      data-mix="1"
+                    />
+                    <span class="percentage" aria-hidden="true">100%</span>
                   </div>
-                  <div class="light-tools">
-                    <button type="button" id="clear-lights">All off</button>
-                    <button type="button" id="compare-lights" aria-pressed="false">
-                      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                        <path d="M12 2v20M9 5H3v14h6M15 5h6v14h-6" /></svg
-                      >Compare
+                  <div class="channel ch-direct" style="--amount: 100%">
+                    <button
+                      type="button"
+                      data-layer="2"
+                      role="switch"
+                      aria-checked="true"
+                      aria-label="Direct light"
+                      title="Toggle direct light"
+                    >
+                      <svg class="icon direct" aria-hidden="true" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="4" />
+                        <path
+                          d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3M4.8 4.8l2.1 2.1m10.2 10.2 2.1 2.1m0-14.4-2.1 2.1M6.9 17.1l-2.1 2.1"
+                        /></svg
+                      ><span>Direct light</span>
                     </button>
+                    <input
+                      type="range"
+                      min="0"
+                      max="100"
+                      step="1"
+                      value="100"
+                      id="mix-direct"
+                      aria-label="Direct light intensity"
+                      aria-valuetext="100%"
+                      data-mix="2"
+                    />
+                    <span class="percentage" aria-hidden="true">100%</span>
+                  </div>
+                  <div class="channel ch-bounce" style="--amount: 100%">
+                    <button
+                      type="button"
+                      data-layer="4"
+                      role="switch"
+                      aria-checked="true"
+                      aria-label="Bounce light"
+                      title="Toggle bounce light"
+                    >
+                      <svg class="icon bounce" aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M2 20h20M3 8l8 9L20 4m-6.5.7L20 4l1 6.3" /></svg
+                      ><span>Bounce light</span>
+                    </button>
+                    <input
+                      type="range"
+                      min="0"
+                      max="100"
+                      step="1"
+                      value="100"
+                      id="mix-bounce"
+                      aria-label="Bounce light intensity"
+                      aria-valuetext="100%"
+                      data-mix="4"
+                    />
+                    <span class="percentage" aria-hidden="true">100%</span>
+                  </div>
+                  <div class="channel ch-haze" style="--amount: 100%">
+                    <button
+                      type="button"
+                      data-layer="8"
+                      role="switch"
+                      aria-checked="true"
+                      aria-label="Haze"
+                      title="Toggle haze"
+                    >
+                      <svg class="icon haze" aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M6 5h13M2 10h12m4 0h4M4 15h2m4 0h11M6 20h10" /></svg
+                      ><span>Haze</span>
+                    </button>
+                    <input
+                      type="range"
+                      min="0"
+                      max="100"
+                      step="1"
+                      value="100"
+                      id="mix-haze"
+                      aria-label="Haze intensity"
+                      aria-valuetext="100%"
+                      data-mix="8"
+                    />
+                    <span class="percentage" aria-hidden="true">100%</span>
+                  </div>
+                  <div class="channel ch-bloom" style="--amount: 100%">
+                    <button
+                      type="button"
+                      data-layer="16"
+                      role="switch"
+                      aria-checked="true"
+                      aria-label="Bloom"
+                      title="Toggle bloom"
+                    >
+                      <svg class="icon bloom" aria-hidden="true" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="2.1" fill="currentColor" />
+                        <circle cx="12" cy="12" r="6" opacity=".78" />
+                        <circle cx="12" cy="12" r="9.8" opacity=".62" stroke-dasharray=".35 2.45" /></svg
+                      ><span>Bloom</span>
+                    </button>
+                    <input
+                      type="range"
+                      min="0"
+                      max="100"
+                      step="1"
+                      value="100"
+                      id="mix-bloom"
+                      aria-label="Bloom intensity"
+                      aria-valuetext="100%"
+                      data-mix="16"
+                    />
+                    <span class="percentage" aria-hidden="true">100%</span>
                   </div>
                 </div>
-              </div>
-              <figcaption>
-                <span id="light-note" aria-live="polite"
-                  >Turn off the haze and look at the arch behind the cable car.</span
-                >
-                <div class="light-links">
-                  <button type="button" class="line-link" id="copy-lights">
-                    <svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24">
-                      <rect x="8" y="8" width="12" height="13" rx="1.7" />
-                      <path d="M5 16H3V3h12v2" /></svg
+                <div class="light-tools">
+                  <button type="button" id="compare-lights" aria-pressed="false">
+                    <svg class="icon split-view" aria-hidden="true" viewBox="0 0 24 24">
+                      <path d="M12 2v20M8.5 5h-5v14h5m7-14h5v14h-5" /></svg
+                    ><span>Compare</span>
+                  </button>
+                  <button type="button" id="copy-lights">
+                    <svg class="icon chain" aria-hidden="true" viewBox="0 0 24 24">
+                      <path
+                        d="m10 14 4-4M8.7 10.9l-3 3a4 4 0 0 0 5.66 5.66l3.04-3.04m.9-3.45 3-3A4 4 0 1 0 12.64 4.4L9.6 7.44"
+                      /></svg
+                    ><svg class="icon check" aria-hidden="true" viewBox="0 0 24 24">
+                      <path d="m4 12 5 5L20 6" /></svg
                     ><span>Copy link</span>
                   </button>
                 </div>
-              </figcaption>
-              <div id="link-feedback" role="status"></div>
-            </figure>
-          </section>
+              </div>
+            </div>
+            <figcaption>
+              <span id="light-note" aria-live="polite"
+                >Drag a slider to change its strength, or tap the name to switch it off.</span
+              ><span id="link-feedback" role="status"></span>
+            </figcaption>
+          </figure>
           <div class="prose intro-text">
             <p class="lede">
               In the opening 23½ seconds of <i>El hilo de oro</i>, the camera flies from a bridge of marigolds

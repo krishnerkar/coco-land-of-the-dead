@@ -6,8 +6,7 @@
 .lighting .headline .lede {
   margin-top: clamp(18px, 1.56vw, 32px);
 }
-#read-technical,
-#relight [role="switch"] {
+#read-technical {
   display: flex;
   gap: 12px;
   align-items: center;
@@ -18,7 +17,7 @@
   font-size: 16px;
   letter-spacing: -0.012em;
 }
-.lighting button[role="switch"] i {
+#read-technical i {
   display: inline-flex;
   width: 36px;
   height: 22px;
@@ -29,7 +28,7 @@
   border-radius: 30px;
   transition: background 0.15s;
 }
-.lighting button[role="switch"] i:after {
+#read-technical i:after {
   content: "";
   width: 16px;
   height: 16px;
@@ -40,11 +39,11 @@
     transform 0.19s var(--ease),
     background 0.14s;
 }
-.lighting button[role="switch"][aria-checked="true"] i {
+#read-technical[aria-checked="true"] i {
   background: var(--gold);
   box-shadow: none;
 }
-.lighting button[role="switch"][aria-checked="true"] i:after {
+#read-technical[aria-checked="true"] i:after {
   transform: translateX(14px);
   background: #231b10;
 }
@@ -52,74 +51,9 @@
   color: var(--gold);
   vertical-align: middle;
 }
-#relight {
-  margin: clamp(24px, 2.4vw, 38px) auto 0;
-  scroll-margin-top: calc(var(--bar) + 18px);
-}
-.lighting-board {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(226px, 19vw, 256px);
-  gap: clamp(22px, 2.45vw, 36px);
-  align-items: center;
-}
-#relight .stage,
-#relight .compare {
-  aspect-ratio: 160/67;
-  height: auto;
-}
-#relight .stage {
-  border-radius: 4px;
-  overflow: hidden;
-}
-#relight .layer {
-  object-fit: fill;
-}
-#relight .compare.single :is(.track, .flag, .wipe, .after) {
-  display: none;
-}
-#relight .compare.single .cutout {
-  clip-path: none;
-}
-#load-light {
-  color: var(--ink);
-  background: #161417dd;
-  border-radius: 3px;
-  position: absolute;
-  left: 12px;
-  bottom: 12px;
-  padding: 7px 10px;
-  max-width: 74%;
-  z-index: 5;
-  font-size: 15px;
-  pointer-events: none;
-}
-#relight .controls {
-  align-self: stretch;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-.pick-view,
-.light-tools,
-.shot-arrows,
-.light-links,
-.light-tools button,
-.scene-pick,
-.compare-choice,
-#relight figcaption {
-  display: flex;
-  align-items: center;
-}
-.pick-view,
-.light-tools,
-#relight figcaption {
-  justify-content: space-between;
-}
-.pick-view {
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 7px;
-}
 .scene-pick {
+  display: flex;
+  align-items: center;
   cursor: pointer;
   position: relative;
   gap: 6px;
@@ -147,94 +81,9 @@
 .scene-pick .chevron {
   width: 0.9em;
 }
-#relight .shot-arrows {
-  gap: 2px;
-}
-.shot-arrows button {
-  width: 36px;
-  min-height: 44px;
-  display: grid;
-  place-items: center;
-}
-.shot-arrows .right {
-  width: 21px;
-}
-#earlier svg {
-  transform: rotate(180deg);
-}
-.switches {
-  display: grid;
-  flex: 1;
-  grid-template-rows: repeat(5, 1fr);
-  padding-block: 4px;
-}
-#relight [role="switch"] {
-  justify-content: space-between;
-  width: 100%;
-  font-size: clamp(16px, 1.32vw, 19px);
-  color: var(--ink);
-  font-weight: 430;
-}
-#relight [aria-checked="false"] {
-  color: var(--note);
-}
-.light-tools {
-  border-top: 1px solid var(--line);
-  padding-top: 7px;
-}
-.light-tools button {
-  min-height: 44px;
-  gap: 7px;
-  font-size: 16px;
-}
-.light-tools .icon {
-  width: 19px;
-}
-.light-tools [aria-pressed="true"] {
-  color: var(--gold);
-}
-#relight figcaption {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 20px;
-  margin-top: 12px;
-  min-height: 52px;
-  color: var(--note);
-  font-size: clamp(16px, 1.15vw, 18px);
-  line-height: 1.43;
-  letter-spacing: 0;
-}
-#light-note {
-  text-wrap: pretty;
-}
-.light-links {
-  color: var(--ink);
-  gap: clamp(18px, 2vw, 27px);
-  font-size: 15px;
-}
-.light-links .line-link {
-  font-variant-numeric: tabular-nums;
-  gap: 0.5em;
-  min-height: 44px;
-}
-.light-links .icon {
-  width: 18px;
-}
-#link-feedback:not(:has(input)) {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-#link-feedback input {
-  width: 100%;
-  padding: 8px;
-}
-#relight :disabled {
-  cursor: wait;
-}
 .compare-choice {
+  display: flex;
+  align-items: center;
   gap: 8px;
   color: var(--note);
   font-size: 17px;
@@ -245,254 +94,6 @@
   font-size: 18px;
   gap: 3px;
 }
-#depth > .prose > h2 {
-  margin-top: 0;
-}
-@media (hover: hover) {
-  #read-technical:hover,
-  #relight button:hover,
-  #relight a:hover,
-  .scene-pick:hover,
-  #relight [role="switch"]:hover {
-    color: var(--gold);
-  }
-}
-@media (max-width: 1140px) {
-  .lighting-board {
-    grid-template-columns: minmax(0, 1fr) 222px;
-    gap: 20px;
-  }
-  .pick-view {
-    padding-bottom: 2px;
-  }
-  .light-tools {
-    padding-top: 2px;
-  }
-  .switches {
-    padding: 0;
-  }
-  #relight [role="switch"] {
-    min-height: 38px;
-  }
-  .shot-arrows button {
-    width: 32px;
-  }
-  #relight .compare,
-  #relight .stage {
-    height: 100%;
-  }
-  #relight .stage {
-    align-self: center;
-    min-height: 286px;
-  }
-  #relight .layer {
-    object-fit: cover;
-  }
-  #relight figcaption {
-    min-height: 58px;
-  }
-}
-@media (max-width: 960px) {
-  .lighting-board {
-    grid-template-columns: 100%;
-    gap: 12px;
-  }
-  #relight .compare,
-  #relight .stage {
-    height: auto;
-    min-height: 0;
-  }
-  #relight .layer {
-    object-fit: fill;
-  }
-  #relight .controls {
-    display: grid;
-    column-gap: 22px;
-    grid-template-columns: 1fr auto;
-  }
-  .switches {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: auto;
-    grid-column: 1/-1;
-    column-gap: 28px;
-  }
-  #relight [role="switch"] {
-    min-height: 46px;
-  }
-  .pick-view {
-    gap: 12px;
-    justify-content: flex-start;
-    border: none;
-    padding: 0;
-  }
-  .light-tools {
-    grid-area: 1/2;
-    gap: 24px;
-    padding: 0;
-    border: none;
-  }
-  .lighting-board .controls:before {
-    grid-column: 1/-1;
-    grid-row: 2;
-    content: "";
-    height: 1px;
-    background: var(--line);
-    margin: 4px 0;
-  }
-  #relight figcaption {
-    border-top: 1px solid var(--line);
-    padding-top: 10px;
-    margin-top: 5px;
-  }
-}
-@media (max-width: 720px) {
-  #read-technical {
-    font-size: 15px;
-    gap: 8px;
-  }
-  #relight figcaption {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-  }
-  #light-note {
-    min-height: 2.86em;
-    width: 100%;
-  }
-  .light-links {
-    width: 100%;
-    justify-content: space-between;
-  }
-  .light-links .line-link {
-    padding: 0 3px;
-  }
-  .lighting-board .controls,
-  .switches {
-    column-gap: 16px;
-  }
-  .light-tools {
-    gap: 15px;
-  }
-  .shot-arrows button {
-    width: 36px;
-  }
-  .compare-choice,
-  .compare-choice .scene-pick {
-    font-size: 16px;
-  }
-}
-@media (max-width: 670px) {
-  #relight .controls,
-  #relight figcaption {
-    margin-inline: var(--gutter);
-  }
-  .lighting-board {
-    gap: 6px;
-  }
-  #relight .stage {
-    border-radius: 0;
-  }
-  .switches {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 clamp(20px, 7vw, 44px);
-  }
-  .lighting-board .controls {
-    grid-template-columns: 1fr;
-  }
-  .pick-view {
-    justify-content: space-between;
-    padding: 0;
-  }
-  .switches {
-    display: contents;
-  }
-  #relight .controls {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 26px;
-  }
-  .pick-view {
-    grid-column: 1/-1;
-  }
-  .light-tools {
-    display: contents;
-  }
-  #relight #clear-lights {
-    grid-column: 2;
-    grid-row: 5;
-    justify-self: end;
-    color: var(--gold);
-  }
-  #relight #compare-lights {
-    grid-column: 2;
-    grid-row: 5;
-    justify-self: start;
-    gap: 4px;
-  }
-  #relight .shot-arrows {
-    gap: 6px;
-  }
-  #relight .shot-arrows button {
-    width: 42px;
-  }
-  #relight [role="switch"] {
-    min-height: 44px;
-    gap: 4px;
-  }
-  #relight .light-tools button {
-    font-size: 15px;
-  }
-  #relight .light-tools .icon {
-    width: 17px;
-  }
-  #relight .pick-view {
-    min-height: 46px;
-  }
-  .light-links .line-link {
-    font-size: 15px;
-  }
-}
-@media (max-width: 374px) {
-  .lighting .headline {
-    padding-top: 32px;
-  }
-  .lighting .headline .lede {
-    font-size: 18px;
-  }
-  #relight .controls {
-    column-gap: 18px;
-  }
-  #relight #compare-lights .icon {
-    display: none;
-  }
-  #relight [role="switch"] {
-    font-size: 15px;
-  }
-  .compare-choice,
-  .compare-choice .scene-pick {
-    font-size: 15px;
-    gap: 2px;
-  }
-  .compare-choice {
-    font-size: 14px;
-    gap: 4px;
-  }
-  .light-links {
-    gap: 12px;
-  }
-  #read-technical {
-    font-size: 14px;
-  }
-  #light-note {
-    min-height: 4.29em;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .lighting button[role="switch"] i,
-  .lighting button[role="switch"] i:after {
-    transition: none;
-  }
-}
-
 .lighting .written {
   gap: clamp(16px, 1.7vw, 24px);
 }
@@ -566,5 +167,656 @@
   }
   .lighting .bar nav.article-tools {
     gap: 9px;
+  }
+}
+
+/* The viewer takes the place of the opening photograph. */
+.lighting .headline .written {
+  min-height: 36px;
+}
+.lighting .headline .written #read-technical {
+  min-height: 38px;
+}
+.lighting .headline {
+  padding-top: clamp(30px, 3.4vw, 56px);
+}
+.lighting .headline h1 {
+  font-size: clamp(52px, 5vw, 68px);
+  margin-bottom: 15px;
+}
+#relight {
+  --fade: cubic-bezier(0.23, 1, 0.32, 1);
+  --corner: 10px;
+  --gap: clamp(8px, 0.9vw, 13px);
+  margin: clamp(21px, 2.3vw, 35px) auto 0;
+  width: min(calc(100% - var(--gutter) * 2), 1200px);
+  scroll-margin-top: calc(var(--bar) + 18px);
+}
+#relight button {
+  touch-action: manipulation;
+  min-height: 40px;
+  transition:
+    transform 0.14s var(--fade),
+    color 0.14s,
+    background-color 0.14s,
+    opacity 0.14s;
+}
+#relight button:active {
+  transform: scale(0.97);
+  opacity: 1;
+}
+#relight button:disabled {
+  cursor: progress;
+}
+#relight button:focus-visible {
+  outline-offset: 2px;
+}
+#relight .lighting-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(258px, 23.5vw, 308px);
+  grid-template-rows: auto auto;
+  column-gap: clamp(20px, 2.25vw, 34px);
+  row-gap: var(--gap);
+  grid-template-areas: "image lights" "shots lights";
+}
+#relight .stage {
+  grid-area: image;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--corner);
+  height: auto;
+  min-height: 288px;
+  aspect-ratio: 160/67;
+  min-width: 0;
+  max-width: 100%;
+  align-self: stretch;
+}
+#relight .stage .compare {
+  aspect-ratio: auto;
+  height: 100%;
+  width: 100%;
+}
+#relight .layer {
+  object-fit: cover;
+  object-position: var(--crop-x, 62%) 50%;
+  transform: none;
+}
+#relight .stage .compare.single :is(.track, .flag, .wipe, .after) {
+  display: none;
+}
+#relight .stage .compare.single .cutout {
+  clip-path: none;
+}
+#relight .light-fade {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+#relight .on-film {
+  position: absolute;
+  inset: auto 14px 14px;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+#relight .on-film button {
+  pointer-events: auto;
+  position: static;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 16px;
+  font-size: 15px;
+  font-weight: 510;
+  border: 1px solid #fffbef26;
+  background: #120f1ad1;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #fffdfa;
+  letter-spacing: -0.01em;
+  border-radius: 25px;
+  box-shadow: 0 1px 6px #0002;
+}
+#relight .on-film .expand-view {
+  padding: 0;
+  width: 40px;
+}
+#relight .expand-view svg {
+  width: 19px;
+  height: 19px;
+}
+#relight .on-film #play-lights svg {
+  width: 14px;
+  height: 14px;
+}
+#play-lights[aria-pressed="false"] .pause,
+#play-lights[aria-pressed="true"] .play,
+#clear-lights:not(.restore) .reset,
+#clear-lights.restore .blackout,
+#copy-lights:not(.copied) .check,
+#copy-lights.copied .chain {
+  display: none;
+}
+#relight .stage .compare:not(.single) + .on-film #play-lights {
+  visibility: hidden;
+}
+#load-light {
+  position: absolute;
+  right: 50%;
+  bottom: 16px;
+  transform: translateX(50%);
+  padding: 6px 12px;
+  color: var(--ink);
+  border-radius: 30px;
+  background: #111018db;
+  font-size: 14px;
+  pointer-events: none;
+  max-width: 74%;
+  z-index: 6;
+}
+#relight .pick-view {
+  grid-area: shots;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+}
+#relight .pick-view button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  aspect-ratio: 2.66;
+  border-radius: 7px;
+  background: #211f23;
+  min-height: 65px;
+  text-align: left;
+  color: var(--ink);
+  font-size: clamp(15px, 1.16vw, 17px);
+  font-weight: 540;
+  letter-spacing: -0.012em;
+}
+#relight .pick-view img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  object-fit: cover;
+  opacity: 0.55;
+  transition:
+    opacity 0.18s var(--fade),
+    transform 0.25s var(--fade);
+}
+#relight .pick-view button::before,
+#relight .pick-view button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+#relight .pick-view button::before {
+  background: linear-gradient(5deg, #07070ce6, transparent 90%);
+  z-index: -1;
+}
+#relight .pick-view button::after {
+  box-shadow: inset 0 0 0 1px #ffffff26;
+}
+#relight .pick-view button[aria-pressed="true"]::after {
+  box-shadow: inset 0 0 0 2px var(--gold);
+}
+#relight .pick-view [aria-pressed="true"] img {
+  opacity: 1;
+}
+#relight .pick-view span {
+  position: absolute;
+  left: 13px;
+  bottom: 9px;
+  text-shadow: 0 1px 6px #0009;
+}
+#relight .controls {
+  grid-area: lights;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(15px, 1.52vw, 22px);
+  background: #1a1a1c;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px #ffffff14;
+  border-radius: var(--corner);
+}
+#relight .panel-title,
+#relight .panel-title button,
+#relight [data-layer],
+#relight .light-tools button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#relight .panel-title {
+  justify-content: space-between;
+  margin-top: -5px;
+}
+#story #relight h2 {
+  margin: 0;
+  font-size: clamp(20px, 1.65vw, 24px);
+  line-height: 1.14;
+  font-weight: 560;
+  letter-spacing: -0.022em;
+}
+#relight #clear-lights {
+  font-size: 14px;
+  gap: 6px;
+  color: var(--note);
+  padding-inline: 3px 0;
+}
+#relight #clear-lights .icon {
+  width: 16px;
+  height: 16px;
+}
+#relight .switches {
+  flex: 1;
+  display: grid;
+  grid-template-rows: repeat(5, minmax(51px, 1fr));
+  margin: 6px 0 13px;
+}
+#relight .channel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 46px;
+  grid-template-rows: 1fr 22px;
+  align-items: center;
+  grid-template-areas: "label percentage" "slide slide";
+  --tone: var(--gold);
+}
+#relight .ch-points {
+  --tone: #ffc966;
+}
+#relight .ch-direct {
+  --tone: #ff9667;
+}
+#relight .ch-bounce {
+  --tone: #ff8aae;
+}
+#relight .ch-haze {
+  --tone: #aca0ff;
+}
+#relight .ch-bloom {
+  --tone: #85dafa;
+}
+#relight [data-layer] {
+  grid-area: label;
+  justify-self: start;
+  font-size: clamp(15px, 1.22vw, 17px);
+  font-weight: 480;
+  letter-spacing: -0.01em;
+  min-height: 30px;
+}
+#relight [data-layer] .icon {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.65;
+  color: var(--tone);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#relight [data-layer][aria-checked="false"],
+#relight [data-layer][aria-checked="false"] .icon {
+  color: #a9a7ad;
+}
+#relight .percentage {
+  grid-area: percentage;
+  text-align: right;
+  font-size: 14px;
+  font-weight: 440;
+  color: #d3d0ce;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+#relight [data-mix] {
+  grid-area: slide;
+  width: 100%;
+  margin: 0;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  touch-action: pan-y;
+  height: 28px;
+  display: block;
+  outline-offset: 0;
+  --track: linear-gradient(90deg, var(--tone) var(--amount), #424146 var(--amount));
+  background: transparent;
+  border-radius: 5px;
+}
+#relight [data-mix]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 10px;
+  background: var(--track);
+}
+#relight [data-mix]::-moz-range-track {
+  height: 4px;
+  border-radius: 10px;
+  background: var(--track);
+}
+#relight [data-mix]::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 100%;
+  border: 0;
+  background: #fffaf2;
+  box-shadow: 0 1px 4px #100f10a8;
+  transition: transform 0.14s var(--fade);
+}
+#relight [data-mix]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 0;
+  box-shadow: 0 1px 4px #0008;
+}
+#relight [data-mix]:active::-webkit-slider-thumb {
+  transform: scale(1.16);
+}
+#relight .light-tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+#relight .light-tools button {
+  font-size: 15px;
+  font-weight: 510;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  color: var(--ink);
+  border-radius: 7px;
+  background: #ffffff0a;
+  box-shadow: inset 0 0 0 1px #ffffff20;
+}
+#relight .light-tools .icon {
+  width: 17px;
+  height: 17px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#relight .light-tools #copy-lights.copied,
+#relight .light-tools #compare-lights[aria-pressed="true"] {
+  background: #ffbd5516;
+  color: var(--gold);
+  box-shadow: inset 0 0 0 1px #ffb44b4d;
+}
+#relight figcaption {
+  margin: 14px 0 0;
+  color: var(--note);
+  font-size: 16px;
+  line-height: 1.45;
+  text-wrap: pretty;
+  font-weight: 430;
+  min-height: 1.5em;
+}
+#link-feedback:not(:has(input)) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#link-feedback input {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  font-size: 16px;
+  padding: 7px;
+}
+@media (hover: hover) and (pointer: fine) {
+  #relight .pick-view button:hover img {
+    transform: scale(1.045);
+    opacity: 0.92;
+  }
+  #relight .on-film button:hover {
+    background: #101014ec;
+  }
+  #relight #clear-lights:hover,
+  .scene-pick:hover {
+    color: var(--ink);
+  }
+  #relight [data-layer]:hover,
+  #relight [data-layer]:hover .icon {
+    color: var(--tone);
+  }
+  #relight .light-tools button:hover {
+    background: #ffffff14;
+  }
+  #relight [data-mix]:hover::-webkit-slider-thumb {
+    transform: scale(1.13);
+  }
+}
+@media (max-width: 1060px) {
+  #relight .stage {
+    aspect-ratio: auto;
+    min-height: 0;
+  }
+  #relight .pick-view button {
+    aspect-ratio: auto;
+    min-height: 62px;
+  }
+  #relight .switches {
+    margin-bottom: 10px;
+  }
+  #relight .light-tools button {
+    font-size: 14px;
+    gap: 6px;
+  }
+  #relight .stage .compare {
+    min-height: 285px;
+  }
+  #relight .lighting-board {
+    column-gap: 16px;
+  }
+}
+@media (max-width: 890px) {
+  #relight {
+    max-width: 710px;
+  }
+  #relight .lighting-board {
+    grid-template-columns: 100%;
+    grid-template-rows: auto auto auto;
+    grid-template-areas: "image" "shots" "lights";
+    gap: 10px;
+  }
+  #relight .stage {
+    aspect-ratio: 160/67;
+  }
+  #relight .stage .compare {
+    min-height: 0;
+  }
+  #relight .controls {
+    padding: 14px 21px 17px;
+    margin-top: 5px;
+  }
+  #relight .channel {
+    grid-template-columns: 148px 1fr 52px;
+    grid-template-rows: 46px;
+    grid-template-areas: "label slide percentage";
+  }
+  #relight .switches {
+    margin: 1px 0 8px;
+    grid-template-rows: repeat(5, auto);
+  }
+  #relight [data-layer] {
+    min-height: 42px;
+    font-size: 17px;
+  }
+  #relight [data-mix] {
+    height: 44px;
+  }
+  #relight [data-mix]::-webkit-slider-thumb {
+    width: 17px;
+    height: 17px;
+    margin-top: -6.5px;
+  }
+  #relight .panel-title {
+    margin-top: 0;
+  }
+  #story #relight h2 {
+    font-size: 23px;
+  }
+  #relight .light-tools button {
+    min-height: 44px;
+    font-size: 16px;
+  }
+  #relight .pick-view button {
+    min-height: 0;
+    aspect-ratio: 2.35;
+  }
+  #relight .pick-view span {
+    left: 10px;
+    bottom: 8px;
+  }
+  #relight .light-tools {
+    gap: 12px;
+  }
+  #relight #clear-lights {
+    min-height: 44px;
+    font-size: 15px;
+  }
+}
+@media (max-width: 670px) {
+  .lighting .headline h1 {
+    font-size: clamp(38px, 8.96vw, 52px);
+    margin-bottom: 11px;
+  }
+  .lighting .headline {
+    padding-top: 25px;
+  }
+  #relight {
+    --gap: 6px;
+    width: 100%;
+    --corner: 0;
+    margin-top: 17px;
+  }
+  #relight .lighting-board {
+    gap: 0;
+  }
+  #relight .stage {
+    aspect-ratio: 1.96;
+  }
+  #relight .on-film {
+    inset: auto 10px 10px;
+  }
+  #relight .on-film button {
+    height: 34px;
+    min-height: 34px;
+    gap: 6px;
+    font-size: 13px;
+    padding: 0 12px;
+  }
+  #relight .on-film .expand-view {
+    width: 34px;
+  }
+  #relight .on-film .expand-view svg {
+    width: 16px;
+    height: 16px;
+  }
+  #relight .on-film #play-lights svg {
+    width: 12px;
+  }
+  #relight .pick-view {
+    margin: 8px var(--gutter) 0;
+  }
+  #relight .pick-view button {
+    aspect-ratio: 1.63;
+    min-height: 48px;
+    border-radius: 5px;
+  }
+  #relight .pick-view span {
+    text-align: center;
+    left: 0;
+    width: 100%;
+    bottom: 6px;
+    font-size: 13px;
+    font-weight: 520;
+  }
+  #relight .pick-view button:before {
+    background: linear-gradient(0deg, #080710e6, transparent);
+  }
+  #relight .controls {
+    margin-top: 12px;
+    padding: 0 var(--gutter);
+    box-shadow: none;
+    background: transparent;
+  }
+  #relight .switches {
+    margin-block: 1px 9px;
+  }
+  #relight .percentage {
+    font-size: 14px;
+  }
+  #relight .channel {
+    grid-template-columns: 133px 1fr 48px;
+    grid-template-rows: 44px;
+  }
+  #relight [data-layer] {
+    font-size: 16px;
+    min-height: 44px;
+  }
+  #relight figcaption {
+    font-size: 15px;
+    margin: 11px var(--gutter) 0;
+    min-height: 2.9em;
+  }
+  #load-light {
+    top: 12px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    bottom: auto;
+  }
+  #relight [data-mix]::-webkit-slider-runnable-track {
+    height: 5px;
+  }
+  #relight [data-mix]::-webkit-slider-thumb {
+    margin-top: -6px;
+  }
+}
+@media (max-width: 370px) {
+  .lighting .headline h1 {
+    font-size: 9.6vw;
+  }
+  #relight .channel {
+    grid-template-columns: 116px 1fr 43px;
+  }
+  #relight [data-layer] {
+    font-size: 15px;
+    gap: 6px;
+  }
+  #relight [data-layer] .icon {
+    width: 17px;
+    height: 17px;
+  }
+  #relight .pick-view span {
+    font-size: 12px;
+  }
+  #relight .percentage {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #relight * {
+    transition: none !important;
+  }
+  #relight button:active,
+  #relight .pick-view button:hover img {
+    transform: none;
   }
 }
