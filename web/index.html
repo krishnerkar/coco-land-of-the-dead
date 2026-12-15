@@ -130,24 +130,9 @@
             <circle r="3" /></svg
           ><span>Coco</span></a
         >
-        <nav aria-label="Main">
-          <a class="line-link" href="/lighting/">Lighting breakdown</a
-          ><a
-            class="line-link"
-            href="https://github.com/krishnerkar/coco-land-of-the-dead"
-            rel="noopener"
-            target="_blank"
-            >GitHub<svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg
-          ></a>
-        </nav>
-      </div>
-      <div class="hero-title">
-        <h1>Land of<br />the Dead</h1>
-        <p>
-          A short film by
-          <a class="byline" href="https://x.com/krishnerkar" target="_blank" rel="noopener">Krish Nerkar</a>
-        </p>
+        <div class="hero-title">
+          <h1>Land of<br />the Dead</h1>
+        </div>
       </div>
       <div class="hero-bottom">
         <a class="watch" href="/media/film.mp4" data-play="film"
@@ -163,10 +148,85 @@
         <a class="further" href="#film" aria-label="Explore the film"
           ><svg class="icon down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v19M4 13l8 8 8-8" /></svg
         ></a>
-        <span class="folio" lang="es">El hilo de oro</span>
+        <nav aria-label="Film links">
+          <a
+            class="line-link original"
+            href="https://x.com/krishnerkar/status/2132613289121382888"
+            rel="noopener"
+            target="_blank"
+            aria-label="Original post on X"
+            ><svg aria-hidden="true" class="icon x-logo" viewBox="0 0 24 24">
+              <path
+                fill="currentColor"
+                stroke="none"
+                d="M18.902 2H22l-7.314 8.36L23.29 22h-6.738l-5.276-7.023L5.248 22H2.141l7.822-8.94L1.708 2h6.908l4.77 6.312L18.902 2Zm-1.075 17.952h1.716L7.683 3.94H5.84l11.987 16.012Z"
+              />
+            </svg>
+            Original post
+            <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg
+          ></a>
+          <a class="line-link lighting-link" href="/lighting/"
+            >Lighting breakdown
+            <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M2.5 12h18m-7.4-7.5 7.5 7.5-7.5 7.5" /></svg
+          ></a>
+          <a
+            class="line-link repo-link"
+            href="https://github.com/krishnerkar/coco-land-of-the-dead"
+            rel="noopener"
+            target="_blank"
+            >GitHub
+            <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg
+          ></a>
+        </nav>
       </div>
     </header>
     <main id="film" class="container">
+      <a
+        class="film-post"
+        href="https://x.com/krishnerkar/status/2132613289121382888"
+        rel="noopener"
+        target="_blank"
+        aria-label="View Krish Nerkar’s original Land of the Dead post on X"
+      >
+        <div class="film-still">
+          <img
+            src="/plates/04-final-960.webp"
+            width="960"
+            height="402"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+          <span
+            ><svg class="icon play" aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                fill="currentColor"
+                stroke="none"
+                d="M5.9 4.08c0-.94 1.04-1.52 1.83-1.02L21 11.02a1.15 1.15 0 0 1 0 1.96L7.73 20.94c-.79.5-1.83-.08-1.83-1.02Z"
+              /></svg
+            >1:30</span
+          >
+        </div>
+        <div class="post-text">
+          <span class="author">Krish Nerkar <span>@krishnerkar</span></span>
+          <p>Recreating <i>Coco’s</i> Land of the Dead</p>
+          <span class="open-post"
+            >View the original post
+            <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M5.5 18.5 18 6M5.5 6H18v12.5" /></svg
+          ></span>
+        </div>
+        <svg aria-hidden="true" class="icon x-logo" viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M18.902 2H22l-7.314 8.36L23.29 22h-6.738l-5.276-7.023L5.248 22H2.141l7.822-8.94L1.708 2h6.908l4.77 6.312L18.902 2Zm-1.075 17.952h1.716L7.683 3.94H5.84l11.987 16.012Z"
+          />
+        </svg>
+      </a>
       <section class="feature unit" id="lighting">
         <div>
           <h2>How the city <br />was lit</h2>
@@ -815,8 +875,20 @@
     </main>
     <footer class="footer container">
       <div>
-        <p>An independent fan film inspired by Disney and Pixar’s <i>Coco</i> (2017).</p>
-        <p><a href="/credits/" class="underline">Credits</a></p>
+        <p>
+          <span lang="es">El hilo de oro</span> is an independent fan film by Krish Nerkar inspired by Disney
+          and Pixar’s <i>Coco</i> (2017).
+        </p>
+        <p>
+          <a href="/credits/" class="underline">Credits</a> <span aria-hidden="true"> · </span>
+          <a
+            href="https://github.com/krishnerkar/coco-land-of-the-dead"
+            class="underline"
+            rel="noopener"
+            target="_blank"
+            >GitHub</a
+          >
+        </p>
       </div>
       <div class="footer-links">
         <a class="line-link" href="https://x.com/krishnerkar" rel="noopener" target="_blank"
